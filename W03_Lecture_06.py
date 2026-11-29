@@ -108,11 +108,10 @@ def _(lk):
         r"$\sigma:\mathbb R\longrightarrow\mathbb M^4$ &nbsp; particle, &nbsp; $m>0$",
         r"$\sigma':\mathbb R\longrightarrow\mathbb V^4$ &nbsp; 4-velocity",
         r"$\sigma'':\mathbb R\longrightarrow\mathbb V^4$ &nbsp; 4-acceleration",
-        r"relativistic equations of motion",
-        lk.aside(
-            r"$$\underbrace{m\,\sigma''=\mk{\kappa}\,\mk{F}(\sigma,\sigma')}_{\text{2nd order system of ODEs}}.$$",
-            r"$\kappa$ = coupling constant (charge)<br>$F$ = force rule",
-        ),
+        r"Relativistic equations of motion:",
+        r"$$\underbrace{m\,\sigma''=\kappa\,F(\sigma,\sigma')}_{\text{2nd order system of ODEs}}$$",
+        r"($\kappa$ = coupling constant / charge, $F$ = force rule).",
+        title="Last time",
         topic="Relativistic dynamics",
     )
     return
@@ -128,18 +127,30 @@ def _(lk):
 
 @app.cell(hide_code=True)
 def _(lk):
+    lk.section("Universality of free fall")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
     # module: universality of free fall
     # remark: different charges give different histories
     lk.remark(
-        r"""
-        For relativistic models of this type (e.g. Maxwell)
-
-        given two particles $\sigma_1,\sigma_2$ with &nbsp; $\begin{cases}\sigma_1(0)=\sigma_2(0)=p\\\sigma_1'(0)=\sigma_2'(0)=v\end{cases}$
-
-        > $\Longrightarrow$ &nbsp; $\sigma_2''(0)-\sigma_1''(0)=\Big(\dfrac{\kappa_2}{m_2}-\dfrac{\kappa_1}{m_1}\Big)F(p,v)$
-
-        > $\Longrightarrow$ &nbsp; different histories
-        """
+        [
+            r"For relativistic models of this type (e.g. Maxwell), given two particles $\sigma_1,\sigma_2$ with",
+            r"""
+            $$
+            \left\{
+            \begin{aligned}
+            \sigma_1(0) &= \sigma_2(0) = p,\\[4pt]
+            \sigma_1'(0) &= \sigma_2'(0) = v,
+            \end{aligned}
+            \right.
+            $$
+            """,
+            r"> $\Longrightarrow$ &nbsp; $\sigma_2''(0)-\sigma_1''(0)=\Big(\dfrac{\kappa_2}{m_2}-\dfrac{\kappa_1}{m_1}\Big)F(p,v)$",
+            r"> $\Longrightarrow$ &nbsp; different histories.",
+        ]
     )
     return
 
@@ -149,19 +160,10 @@ def _(lk):
     # module: universality of free fall
     # for gravity, charge = mass
     lk.prose(
-        lk.aside(
-            r"For gravity, however, &nbsp; <span class='lk-mark'>“charge”</span> $=$ <span class='lk-mark'>mass</span> &nbsp; (weak equivalence principle)",
-            r"“charge” = gravitational mass $\kappa_i$<br>mass = inertial mass $m_i$",
-        ),
-        lk.aside(
-            r"> $\Longrightarrow$ &nbsp; $\sigma_2''(0)-\sigma_1''(0)=\mk{\Big(\dfrac{m_2}{m_2}-\dfrac{m_1}{m_1}\Big)G(p,v)}=0$",
-            r"independent of the specific model<br>we would use for $G$",
-        ),
-        r"""
-        > $\Longrightarrow$ &nbsp; $\sigma_1(s)=\sigma_2(s)\quad\forall s$ &nbsp; (by uniqueness of IVPs)
-
-        > $\Longrightarrow$ &nbsp; gravity defines a special family of histories in spacetime!
-        """,
+        r"For gravity, however, “charge” (gravitational mass $\kappa_i$) $=$ mass (inertial mass $m_i$) (weak equivalence principle):",
+        r"> $\Longrightarrow$ &nbsp; $\sigma_2''(0)-\sigma_1''(0)=\Big(\dfrac{m_2}{m_2}-\dfrac{m_1}{m_1}\Big)G(p,v)=0$, independent of the specific model we use for $G$,",
+        r"> $\Longrightarrow$ &nbsp; $\sigma_1(s)=\sigma_2(s)\quad\forall\,s$ &nbsp; (by uniqueness of IVPs),",
+        r"> $\Longrightarrow$ &nbsp; gravity defines a special family of histories in spacetime!",
     )
     return
 
@@ -183,12 +185,24 @@ def _(lk):
     # what defines a free-falling particle
     lk.prose(
         r"$\leadsto$ &nbsp; in principle defined via",
-        r"$$\begin{cases}\sigma''=G(\sigma,\sigma')\\\sigma(0)=p,\ \sigma'(0)=v\end{cases}$$",
-        lk.aside(
-            r"> for the given gravitational force, <span class='lk-mark'>independent</span> of the particle's “internal structure”",
-            "“universality of free fall”",
-        ),
+        r"""
+        $$
+        \left\{
+        \begin{aligned}
+        \sigma'' &= G(\sigma,\sigma'),\\[4pt]
+        \sigma(0) &= p,\quad \sigma'(0) = v,
+        \end{aligned}
+        \right.
+        $$
+        """,
+        r"> for the given gravitational force, independent of the particle's “internal structure” (“universality of free fall”).",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Einstein's equivalence principle")
     return
 
 
@@ -197,24 +211,44 @@ def _(lk):
     # module: Einstein's thought experiment
     # an observer and a test particle
     lk.prose(
-        lk.aside(
-            r"Einstein's thought experiment",
-            "an observer releases a test particle<br>and observes its evolution",
-        ),
-        r"Consider $\gamma$ (the “observer”) and $\sigma$ (the “test particle”) two particles with &nbsp; $\begin{cases}\sigma(0)=\gamma(0)=p\\\sigma'(0)=\gamma'(0)=v\end{cases}$.",
-        r"Suppose &nbsp; $\begin{aligned}m_\gamma\gamma''&=m_\gamma G(\gamma,\gamma')+\ell_\gamma H(\gamma,\gamma')\\m_\sigma\sigma''&=m_\sigma G(\sigma,\sigma')+\kappa_\sigma F(\sigma,\sigma')\end{aligned}$",
-        r"> $\displaystyle\begin{aligned}\Longrightarrow\quad a(\gamma,\sigma)(p)&=\sigma''(0)-\gamma''(0)\\[0.3em]&=\frac{\kappa_\sigma}{m_\sigma}F(p,v)-\frac{\ell_\gamma}{m_\gamma}H(p,v)\end{aligned}$",
+        r"**Einstein's thought experiment:** an observer releases a test particle and observes its evolution.",
+        r"Consider $\gamma$ (the “observer”) and $\sigma$ (the “test particle”), two particles with",
+        r"""
+        $$
+        \left\{
+        \begin{aligned}
+        \sigma(0) &= \gamma(0) = p,\\[4pt]
+        \sigma'(0) &= \gamma'(0) = v.
+        \end{aligned}
+        \right.
+        $$
+        """,
+        r"Suppose",
+        r"""
+        $$
+        \begin{aligned}
+        m_\gamma\gamma'' &= m_\gamma G(\gamma,\gamma')+\ell_\gamma H(\gamma,\gamma'),\\[4pt]
+        m_\sigma\sigma'' &= m_\sigma G(\sigma,\sigma')+\kappa_\sigma F(\sigma,\sigma'),
+        \end{aligned}
+        $$
+        """,
+        r"""
+        $$
+        \begin{aligned}
+        \Longrightarrow\quad a(\gamma,\sigma)(p) &= \sigma''(0)-\gamma''(0)\\[4pt]
+        &= \frac{\kappa_\sigma}{m_\sigma}F(p,v)-\frac{\ell_\gamma}{m_\gamma}H(p,v).
+        \end{aligned}
+        $$
+        """,
         lk.gap(),
-        r"If $\gamma$ is free-falling, &nbsp; $H(\gamma,\gamma')=0$",
+        r"If $\gamma$ is free-falling, $H(\gamma,\gamma')=0$:",
         r"""
         > $\Longrightarrow$ &nbsp; $a(\gamma,\sigma)(p)=\dfrac{\kappa_\sigma}{m_\sigma}F(p,v)$
 
         > > $\leadsto$ &nbsp; same as for an inertial observer in $\mathbb M^4$
+
+        > > $\leadsto$ &nbsp; we cannot distinguish between free-falling and inertial motion from local (instantaneous) measurements!
         """,
-        lk.aside(
-            r"> > $\leadsto$ &nbsp; we cannot distinguish between free-falling and inertial motion from <span class='lk-mark'>local</span> measurements!",
-            "local = instantaneous",
-        ),
     )
     return
 
@@ -225,13 +259,10 @@ def _(lk):
     # postulate: Einstein's equivalence principle
     lk.postulate(
         [
-            lk.aside(
-                r"$$\mk{\text{Physics}}\text{ in a free-falling lab}=\text{Physics in an inertial lab}$$",
-                "local and non-gravitational physics",
-            ),
-            r"(extending the weak equivalence principle)",
+            r"$$\text{Physics in a free-falling lab}=\text{Physics in an inertial lab}.$$",
+            r"Here “Physics” refers to local and non-gravitational physics (extending the weak equivalence principle).",
         ],
-        title="Einstein's equivalence principle",
+        title="Einstein's Equivalence Principle",
         label="post-eep",
     )
     return
@@ -244,12 +275,16 @@ def _(lk):
     lk.remark(
         [
             r"Einstein's equivalence principle is a physical postulate, not a mathematical theorem!",
-            lk.aside(
-                r"> $\leadsto$ &nbsp; we will take it as a new assumption about the <span class='lk-mark'>structure of spacetime</span>",
-                "the “gravitational force” is universal<br>and not locally observable by any<br>free-falling particle, so it cannot be<br>seen as a force acting on particles<br>but as a property of spacetime itself!",
-            ),
+            r"> $\leadsto$ &nbsp; we will take it as a new assumption about the structure of spacetime:",
+            r"> > the “gravitational force” is universal and not locally observable by any free-falling particle, so it cannot be seen as a force acting on particles, but as a property of spacetime itself!",
         ]
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Tidal effects and loss of parallelism")
     return
 
 
@@ -258,14 +293,19 @@ def _(lk, s_t):
     # module: tidal effects
     # neighboring free-falling particles
     lk.prose(
-        r"Consider now neighboring free-falling particles $\gamma,\sigma$",
+        r"Consider now neighboring free-falling particles $\gamma,\sigma$:",
         r"$$\gamma''=G(\gamma,\gamma'),\qquad\sigma''=G(\sigma,\sigma'),$$",
-        r"> with &nbsp; $\sigma(0)=\gamma(0)+\delta$, &nbsp; $\sigma'(0)=\gamma'(0)=v$ &nbsp; and &nbsp; $\delta\in v^\perp$",
-        lk.aside(
-            r"> $\displaystyle\begin{aligned}\Longrightarrow\quad a(\gamma,\sigma)(0)&=G(p+\delta,v)-G(p,v)\\[0.3em]&=D_1G(p,v)[\delta]+O(\lVert\delta\rVert^2)\\[0.3em]&=\mk{\nu(\gamma,\sigma)'(0)}\quad\text{not zero in general!}\end{aligned}$",
-            r"neighboring particles with zero initial<br>relative velocity may start moving<br>towards or away from each other!<br>$\leadsto$ tidal effects",
-            at="last",
-        ),
+        r"> with $\sigma(0)=\gamma(0)+\delta$, $\sigma'(0)=\gamma'(0)=v$, and $\delta\in v^\perp$:",
+        r"""
+        $$
+        \begin{aligned}
+        \Longrightarrow\quad a(\gamma,\sigma)(0) &= G(p+\delta,v)-G(p,v)\\[4pt]
+        &= D_1G(p,v)[\delta]+O(\lVert\delta\rVert^2)\\[4pt]
+        &= \nu(\gamma,\sigma)'(0) \qquad\text{(not zero in general!)}.
+        \end{aligned}
+        $$
+        """,
+        r"Neighboring particles with zero initial relative velocity may start moving towards or away from each other ($\leadsto$ tidal effects).",
         lk.interactive(lk.frame("L06-tide", 340, 560), controls=[s_t]),
     )
     return
@@ -278,12 +318,10 @@ def _(lk):
     lk.remark(
         [
             r"This is very different from inertial particles!",
-            r"For inertial particles $\gamma,\sigma$ in $\mathbb M^4$ (also in $\mathbb G^4$)",
-            r"> with &nbsp; $\sigma(0)=\gamma(0)+\delta$, &nbsp; $\sigma'(0)=\gamma'(0)=v$, &nbsp; $\delta\in v^\perp$ &nbsp; ($\delta\in\ker\tau$)",
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $a(\gamma,\sigma)(0)=\mk{0=\nu(\gamma,\sigma)'(0)}$",
-                "particles that start moving in the same<br>direction remain parallel forever!",
-            ),
+            r"For inertial particles $\gamma,\sigma$ in $\mathbb M^4$ (and also in $\mathbb G^4$)",
+            r"> with $\sigma(0)=\gamma(0)+\delta$, $\sigma'(0)=\gamma'(0)=v$, and $\delta\in v^\perp$ ($\delta\in\ker\tau$):",
+            r"> $\Longrightarrow$ &nbsp; $a(\gamma,\sigma)(0)=0=\nu(\gamma,\sigma)'(0)$,",
+            r"> > so particles that start moving in the same direction remain parallel forever!",
         ]
     )
     return
@@ -294,14 +332,8 @@ def _(lk):
     # module: tidal effects
     # conclusions: no parallelism, no affine structure
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; in the presence of gravity, spacetime has a family of preferred particles<br>which describe local physics exactly as inertial particles in $\mathbb M^4$,<br>but <span class='lk-mark'>it loses the structure of parallelism</span> between those particles!",
-            "structure of parallelism = the affine structure!",
-        ),
-        lk.aside(
-            r"$\leadsto$ &nbsp; in particular, to be able to formulate a relativistic theory of gravity,<br>we will need to reformulate our description of spacetime<br><span class='lk-mark'>without using affine spaces</span>",
-            "this will lead us to<br>the theory of manifolds!",
-        ),
+        r"$\leadsto$ &nbsp; in the presence of gravity, spacetime has a family of preferred particles which describe local physics exactly as inertial particles in $\mathbb M^4$, but it loses the structure of parallelism between those particles (i.e., the affine structure!).",
+        r"$\leadsto$ &nbsp; in particular, to be able to formulate a relativistic theory of gravity, we will need to reformulate our description of spacetime without using affine spaces; this will lead us to the theory of manifolds!",
     )
     return
 

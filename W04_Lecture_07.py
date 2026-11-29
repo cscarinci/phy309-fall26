@@ -178,15 +178,15 @@ def _(lk, math, np):
         U = sk.shape(6.35, 6.0, 1.3, 1.0, waves=((2, 0.06, 1.0), (3, 0.03, 0.3)), tilt=8)
         V = sk.shape(7.75, 6.1, 1.3, 1.0, waves=((2, 0.06, -0.6), (3, 0.03, 1.9)), tilt=-10)
         sk.overlap(ax, U, V)
-        sk.outline(ax, U, lk.RED, r"$U_\alpha$", sk.rim(U, 130, 0.25), va="bottom")
-        sk.outline(ax, V, lk.BLUE, r"$U_\beta$", sk.rim(V, 50, 0.25), va="bottom")
+        sk.outline(ax, U, lk.RED, r"$\mathcal{U}_\alpha$", sk.rim(U, 130, 0.25), va="bottom")
+        sk.outline(ax, V, lk.BLUE, r"$\mathcal{U}_\beta$", sk.rim(V, 50, 0.25), va="bottom")
         Y = 2.0
         L = sk.shape(2.3, 1.7, 1.75, 1.35, waves=((2, 0.06, 0.4), (3, 0.03, 1.3)))
         R = sk.shape(11.5, 1.7, 1.75, 1.35, waves=((2, 0.06, 2.4), (3, 0.03, 0.2)))
         Lo = sk.shape(3.55, 1.7, 1.75, 1.9, waves=((2, 0.05, 1.1),))
         Ro = sk.shape(10.25, 1.7, 1.75, 1.9, waves=((2, 0.05, -0.8),))
-        for img, other, col, cut, name, ang, x0, page in ((L, Lo, lk.RED, lk.BLUE, r"$V_\alpha$", 128, 0.0, r"page $\alpha$ of a geographical atlas"),
-                                                         (R, Ro, lk.BLUE, lk.RED, r"$V_\beta$", 52, 9.4, r"page $\beta$")):
+        for img, other, col, cut, name, ang, x0, page in ((L, Lo, lk.RED, lk.BLUE, r"$\mathcal{V}_\alpha$", 128, 0.0, r"page $\alpha$ of a geographical atlas"),
+                                                         (R, Ro, lk.BLUE, lk.RED, r"$\mathcal{V}_\beta$", 52, 9.4, r"page $\beta$")):
             sk.axes(ax, x0, -0.55, 4.0, 3.9, r"$\mathbb{R}^2$")
             sk.overlap(ax, other, img)
             sk.outline(ax, img, col, name, sk.rim(img, ang, 0.4))
@@ -248,33 +248,7 @@ def _(lk, math, np):
             bias=0.12,
         )
 
-    def section_figure(lat_deg):
-        # the cross-section: the rays from n and from s through p, meeting the plane z = 0 at u and u~
-        a = math.radians(lat_deg)
-        x, z = math.cos(a), math.sin(a)
-        u, ut = x / (1 - z), x / (1 + z)
-        R = 2.8  # holds the projected points for every latitude of the slider (u <= 2.41 at 45 degrees)
-        fig, ax = sk.sketch((-1.6, R + 0.4), (-1.5, 1.6), scale=0.75)
-        th = np.linspace(0, 2 * np.pi, 200)
-        ax.plot(np.cos(th), np.sin(th), color=lk.GREY, lw=sk.LW)
-        ax.plot([-1.4, R + 0.2], [0, 0], color=sk.INK, lw=1.2)
-        ax.plot([0, x, u], [1, z, 0], color=lk.BLUE, lw=sk.LW)  # the ray from n through p to phi_n(p)
-        ax.plot([0, x, ut], [-1, z, 0], color=lk.RED, lw=sk.LW)  # the ray from s through p to phi_s(p)
-        sk.dot(ax, (0, 1), "$n$", at=(-0.15, 0.05), ha="right")
-        sk.dot(ax, (0, -1), "$s$", at=(-0.15, -0.05), ha="right")
-        sk.dot(ax, (x, z), "$p$", at=(0.12, 0.08) if z >= 0 else (0.12, -0.08), ha="left")
-        sk.dot(ax, (u, 0), "$u$", at=(0.05, 0.12), color=lk.BLUE, ha="left")
-        sk.dot(ax, (ut, 0), r"$\tilde u$", at=(0.05, -0.12), color=lk.RED, ha="left")
-        return fig
-
-    return affine_sketch, atlas_figure, congruence_scene, gravity_sketch, section_figure, stereo_scene, surfaces_scene
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # Controls of the interactive figure (latitude of p, in degrees)
-    s_lat = lk.slider(-45, 45, step=1, value=35, label=r"latitude of $p$", show_value=False)
-    return (s_lat,)
+    return affine_sketch, atlas_figure, congruence_scene, gravity_sketch, stereo_scene, surfaces_scene
 
 
 @app.cell(hide_code=True)
@@ -301,21 +275,7 @@ def _(affine_sketch, gravity_sketch, lk):
         > $\Longrightarrow$ &nbsp; incompatible with congruence!
         """,
         lk.figure(gravity_sketch()),
-        title="So far",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        lk.aside(
-            r"Generalize geometry so that it does <span class='lk-mark'>not need congruence</span>!",
-            "drop the affine structure!",
-        ),
-        title="In this lecture",
+        title="Last time",
     )
     return
 
@@ -324,7 +284,13 @@ def _(lk):
 def _(lk):
     # module: recap
     # references
-    lk.references("Schutz 6.1; Carroll 2.2; Sasane 1.1–1.3")
+    lk.references("Schutz 6.1; Carroll 2.2; Sasane 1.1-1.3")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Manifolds and atlases")
     return
 
 
@@ -333,10 +299,8 @@ def _(lk):
     # module: manifolds
     # what replaces affine spaces
     lk.prose(
-        lk.aside(
-            r"differential geometry $=$ <span class='lk-mark'>manifolds</span> $+$ additional structure",
-            r"manifolds = generalized spaces with points,<br>but no displacement vectors, which look like $\mathbb R^m$,<br>but only locally!",
-        ),
+        r"differential geometry $=$ manifolds $+$ additional structure,",
+        r"> where manifolds are generalized spaces with points (but no displacement vectors) that look like $\mathbb R^m$, only locally!",
     )
     return
 
@@ -346,32 +310,33 @@ def _(lk):
     # module: manifolds
     # charts of affine spaces are global, charts of manifolds only local
     lk.prose(
-        r"In $\mathbb R^m$ we have a preferred point &nbsp; $o=\begin{bmatrix}0\\0\\\vdots\\0\end{bmatrix}$",
-        r"> and a preferred basis of vectors &nbsp; $e_i=\begin{bmatrix}0\\\vdots\\1\\\vdots\\0\end{bmatrix}$",
-        r"In $\mathbb A^m$ each choice of $(o,e_i)\in\mathbb A^m\times\mathbb V^m$ defines",
+        r"In $\mathbb R^m$ we have a preferred point $o=\begin{bmatrix}0\\0\\\vdots\\0\end{bmatrix}$ and a preferred basis of vectors $e_i=\begin{bmatrix}0\\\vdots\\1\\\vdots\\0\end{bmatrix}$.",
+        r"In $\mathbb A^m$, each choice of $(o,e_i)\in\mathbb A^m\times\mathbb V^m$ defines",
         r"$$\varphi_{(o,e_i)}:\mathbb A^m\longrightarrow\mathbb R^m,\qquad p=\underbrace{o+x^ie_i}_{\text{using }-\,:\,\mathbb A\times\mathbb A\to\mathbb V}\longmapsto\begin{bmatrix}x^1\\x^2\\\vdots\\x^m\end{bmatrix}.$$",
         r"""
-        > $\leadsto$ &nbsp; importantly &nbsp; $\varphi_{(o,e_i)}:\mathbb A^m\longrightarrow\mathbb R^m$ &nbsp; is a global bijection!
+        > $\leadsto$ &nbsp; importantly, $\varphi_{(o,e_i)}:\mathbb A^m\longrightarrow\mathbb R^m$ is a global bijection!
 
-        > $\leadsto$ &nbsp; for &nbsp; $\varphi_{(o,e_i)}$, &nbsp; $\varphi_{(\tilde o,\tilde e_i)}$ &nbsp; two such charts
+        > $\leadsto$ &nbsp; for two such charts $\varphi_{(o,e_i)}$ and $\varphi_{(\tilde o,\tilde e_i)}$,
         """,
-        lk.aside(
-            r"$$\begin{aligned}&\varphi_{(\tilde o,\tilde e_i)}\circ\varphi_{(o,e_i)}^{-1}:\mathbb R^m\xrightarrow{\ \sim\ }\mathbb R^m\\[0.3em]&\begin{bmatrix}x^1\\\vdots\\x^m\end{bmatrix}\longmapsto\begin{bmatrix}\tilde x^1\\\vdots\\\tilde x^m\end{bmatrix}=\begin{bmatrix}A^1{}_1&\cdots&A^1{}_m\\\vdots&&\vdots\\A^m{}_1&\cdots&A^m{}_m\end{bmatrix}\begin{bmatrix}x^1\\\vdots\\x^m\end{bmatrix}+\begin{bmatrix}b^1\\\vdots\\b^m\end{bmatrix}\end{aligned}$$",
-            "change of coordinates<br>= linear transformation<br>&plus; constant translation",
-            at="last",
-        ),
+        r"""
+        $$
+        \begin{aligned}
+        \varphi_{(\tilde o,\tilde e_i)}\circ\varphi_{(o,e_i)}^{-1}:\mathbb R^m &\xrightarrow{\ \sim\ } \mathbb R^m,\\[4pt]
+        \begin{bmatrix}x^1\\\vdots\\x^m\end{bmatrix} &\longmapsto \begin{bmatrix}\tilde x^1\\\vdots\\\tilde x^m\end{bmatrix}=\begin{bmatrix}A^1{}_1&\cdots&A^1{}_m\\\vdots&&\vdots\\A^m{}_1&\cdots&A^m{}_m\end{bmatrix}\begin{bmatrix}x^1\\\vdots\\x^m\end{bmatrix}+\begin{bmatrix}b^1\\\vdots\\b^m\end{bmatrix},
+        \end{aligned}
+        $$
+        """,
+        r"so the change of coordinates is a linear transformation plus a constant translation.",
         lk.gap(),
-        r"In a manifold $M^m$ we will keep the ability of producing coordinate charts",
-        r"$$\varphi_\alpha:U_\alpha\subseteq M^m\longrightarrow V_\alpha\subseteq\mathbb R^m.$$",
+        r"In a manifold $\mathcal{M}^m$ we will keep the ability of producing coordinate charts",
+        r"$$\varphi_\alpha:\mathcal{U}_\alpha\subseteq \mathcal{M}^m\longrightarrow \mathcal{V}_\alpha\subseteq\mathbb R^m.$$",
         r"""
         > $\leadsto$ &nbsp; now only local bijections
 
-        > $\leadsto$ &nbsp; for $\varphi_\alpha$ and $\varphi_\beta$
+        > $\leadsto$ &nbsp; for $\varphi_\alpha$ and $\varphi_\beta$,
         """,
-        lk.aside(
-            r"$$\varphi_\beta\circ\varphi_\alpha^{-1}:V_\alpha\subseteq\mathbb R^m\ \mk{\xrightarrow{\ \sim\ }}\ V_\beta\subseteq\mathbb R^m$$",
-            r"bijective at least in some subset of $V_\alpha$",
-        ),
+        r"$$\varphi_\beta\circ\varphi_\alpha^{-1}:\mathcal{V}_\alpha\subseteq\mathbb R^m\xrightarrow{\ \sim\ }\mathcal{V}_\beta\subseteq\mathbb R^m,$$",
+        r"which is bijective at least on some subset of $\mathcal{V}_\alpha$.",
     )
     return
 
@@ -397,17 +362,14 @@ def _(lk):
     # definition: m-manifold
     lk.definition(
         [
-            r"An **$m$-dimensional manifold** ($m$-manifold) is a set of points $M^m\ni p$, with a collection of charts $\mathcal A\ni\varphi_\alpha$",
-            r"$$\varphi_\alpha:U_\alpha\subseteq M\longrightarrow V_\alpha\subseteq\mathbb R^m,$$",
-            r"where",
-            lk.aside(r"> • &nbsp; $U_\alpha$ <span class='lk-mark'>cover</span> $M$", r"$\textstyle\bigcup_\alpha U_\alpha=M$"),
-            lk.aside(r"> • &nbsp; $V_\alpha$ are <span class='lk-mark'>open sets</span> of $\mathbb R^m$", r"given by union of open balls in $\mathbb R^m$"),
-            lk.aside(r"> • &nbsp; $\varphi_\alpha:U_\alpha\xrightarrow{\ \sim\ }V_\alpha$ &nbsp; are <span class='lk-mark'>bijections</span>", r"each $U_\alpha$ “looks like” $V_\alpha=\varphi_\alpha(U_\alpha)$ via $\varphi_\alpha$"),
-            r"> • &nbsp; $\varphi_\alpha(U_\alpha\cap U_\beta)\subseteq V_\alpha$, &nbsp; $\varphi_\beta(U_\alpha\cap U_\beta)\subseteq V_\beta$ &nbsp; are also open",
-            lk.aside(
-                r"> • &nbsp; $\varphi_\beta\circ\varphi_\alpha^{-1}:\underset{\begin{matrix}\cap\\\mathbb R^m\end{matrix}}{\varphi_\alpha(U_\alpha\cap U_\beta)}\xrightarrow{\ \sim\ }\underset{\begin{matrix}\cap\\\mathbb R^m\end{matrix}}{\varphi_\beta(U_\alpha\cap U_\beta)}$ &nbsp; are <span class='lk-mark'>diffeomorphisms</span>",
-                "diffeomorphisms = smooth bijections<br>with smooth inverse",
-            ),
+            r"An **$m$-dimensional manifold** ($m$-manifold) is a set of points $\mathcal{M}^m\ni p$, with a collection of charts $\mathcal{A}\ni\varphi_\alpha$",
+            r"$$\varphi_\alpha:\mathcal{U}_\alpha\subseteq \mathcal{M}\longrightarrow \mathcal{V}_\alpha\subseteq\mathbb R^m,$$",
+            r"where:",
+            r"> • &nbsp; $\mathcal{U}_\alpha$ cover $\mathcal{M}$ (i.e., $\bigcup_\alpha \mathcal{U}_\alpha=\mathcal{M}$),",
+            r"> • &nbsp; $\mathcal{V}_\alpha$ are open sets of $\mathbb R^m$ (unions of open balls in $\mathbb R^m$),",
+            r"> • &nbsp; $\varphi_\alpha:\mathcal{U}_\alpha\xrightarrow{\ \sim\ }\mathcal{V}_\alpha$ are bijections (each $\mathcal{U}_\alpha$ “looks like” $\mathcal{V}_\alpha=\varphi_\alpha(\mathcal{U}_\alpha)$ via $\varphi_\alpha$),",
+            r"> • &nbsp; $\varphi_\alpha(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)\subseteq \mathcal{V}_\alpha$ and $\varphi_\beta(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)\subseteq \mathcal{V}_\beta$ are also open,",
+            r"> • &nbsp; $\varphi_\beta\circ\varphi_\alpha^{-1}:\underset{\begin{matrix}\cap\\\mathbb R^m\end{matrix}}{\varphi_\alpha(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)}\xrightarrow{\ \sim\ }\underset{\begin{matrix}\cap\\\mathbb R^m\end{matrix}}{\varphi_\beta(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)}$ are diffeomorphisms (smooth bijections with smooth inverses).",
         ],
         label="def-manifold",
     )
@@ -435,7 +397,7 @@ def _(lk):
         r"""
         $\varphi_\beta\circ\varphi_\alpha^{-1}$ &nbsp; diffeomorphism
 
-        > $\Longrightarrow$ &nbsp; we can do calculus on each $U_\alpha\subseteq M$ using usual calculus on $V_\alpha\subseteq\mathbb R^m$ and every result agrees on $U_\alpha\cap U_\beta$
+        > $\Longrightarrow$ &nbsp; we can do calculus on each $\mathcal{U}_\alpha\subseteq \mathcal{M}$ using usual calculus on $\mathcal{V}_\alpha\subseteq\mathbb R^m$ and every result agrees on $\mathcal{U}_\alpha\cap \mathcal{U}_\beta$.
         """
     )
     return
@@ -451,11 +413,11 @@ def _(lk):
 
         > $\leadsto$ &nbsp; study properties of $\mathbb R^m$ invariant under continuous deformations
 
-        $\varphi_\alpha:U_\alpha\longrightarrow V_\alpha$ &nbsp; bijection, &nbsp; $V_\alpha$ open, &nbsp; $\varphi_\alpha(U_\alpha\cap U_\beta)$ open
+        $\varphi_\alpha:\mathcal{U}_\alpha\longrightarrow \mathcal{V}_\alpha$ &nbsp; bijection, &nbsp; $\mathcal{V}_\alpha$ open, &nbsp; $\varphi_\alpha(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)$ open
 
-        > $\Longrightarrow$ &nbsp; defines a topology on $M$ with open sets
+        > $\Longrightarrow$ &nbsp; defines a topology on $\mathcal{M}$ with open sets
 
-        > > $\varphi_\alpha^{-1}(V_\alpha\cap W)\subseteq M$, &nbsp; for $W\subseteq\mathbb R^m$ open, &nbsp; and their unions
+        > > $\varphi_\alpha^{-1}(\mathcal{V}_\alpha\cap \mathcal{W})\subseteq \mathcal{M}$, &nbsp; for $\mathcal{W}\subseteq\mathbb R^m$ open, &nbsp; and their unions.
         """
     )
     return
@@ -466,10 +428,7 @@ def _(lk):
     # module: manifolds
     # remark: technical conditions
     lk.remark(
-        lk.aside(
-            r"This topology needs a few <span class='lk-mark'>technical conditions</span>, but they are not too important.",
-            "Hausdorff + second countable",
-        )
+        r"This topology needs a few technical conditions (Hausdorff and second countable), but they are not too important."
     )
     return
 
@@ -486,13 +445,10 @@ def _(lk):
     # definition: smooth function
     lk.definition(
         [
-            r"Given an $m$-manifold &nbsp; $M$, &nbsp; $\mathcal A=\{\varphi_\alpha:U_\alpha\longrightarrow V_\alpha\subseteq\mathbb R^m\}$",
-            r"a function $f:M\longrightarrow\mathbb R$ is called **smooth** if, for every chart $\varphi_\alpha\in\mathcal A$, the composition",
-            lk.aside(
-                r"$$\mk{f\circ\varphi_\alpha^{-1}}:\underset{\begin{matrix}\cap\\\mathbb R^m\end{matrix}}{V_\alpha}\longrightarrow\mathbb R,$$",
-                r"usual scalar function in $\mathbb R^m$",
-            ),
-            r"is smooth",
+            r"Given an $m$-manifold $\mathcal{M}$ with atlas $\mathcal{A}=\{\varphi_\alpha:\mathcal{U}_\alpha\longrightarrow \mathcal{V}_\alpha\subseteq\mathbb R^m\}$,",
+            r"a function $f:\mathcal{M}\longrightarrow\mathbb R$ is called **smooth** if, for every chart $\varphi_\alpha\in\mathcal{A}$, the composition",
+            r"$$f\circ\varphi_\alpha^{-1}:\underset{\begin{matrix}\cap\\\mathbb R^m\end{matrix}}{\mathcal{V}_\alpha}\longrightarrow\mathbb R$$",
+            r"is smooth (as a usual scalar function on $\mathbb R^m$).",
         ],
         label="def-smooth-function",
     )
@@ -504,10 +460,17 @@ def _(lk):
     # module: calculus of scalar functions
     # derivatives in a chart
     lk.prose(
-        r"$\Longrightarrow$ &nbsp; we know how to calculate derivatives with respect to coordinates in $V_\alpha$",
-        r"Let's simplify notation a bit here: &nbsp; $\varphi_\alpha:U_\alpha\longrightarrow V_\alpha$ &nbsp; $\leadsto$ &nbsp; $\varphi:U\longrightarrow V\subseteq\mathbb R^m\ni x$",
-        r"$$\frac{\partial}{\partial x^\mu}(f\circ\varphi^{-1})(x)=\lim_{h\to0}\frac{(f\circ\varphi^{-1})(x+he_\mu)-(f\circ\varphi^{-1})(x)}{h},$$",
-        r"$$\begin{aligned}D_x(f\circ\varphi^{-1})(v)&=\lim_{h\to0}\frac{(f\circ\varphi^{-1})(x+hv)-(f\circ\varphi^{-1})(x)}{h}\\[0.3em]&=v^\mu\frac{\partial}{\partial x^\mu}(f\circ\varphi^{-1})(x).\end{aligned}$$",
+        r"$\Longrightarrow$ &nbsp; we know how to calculate derivatives with respect to coordinates in $\mathcal{V}_\alpha$.",
+        r"Let's simplify notation a bit here: &nbsp; $\varphi_\alpha:\mathcal{U}_\alpha\longrightarrow \mathcal{V}_\alpha$ &nbsp; $\leadsto$ &nbsp; $\varphi:\mathcal{U}\longrightarrow \mathcal{V}\subseteq\mathbb R^m\ni x$:",
+        r"$$\frac{\partial}{\partial x^\mu}(f\circ\varphi^{-1})(x)=\lim_{h\to 0}\frac{(f\circ\varphi^{-1})(x+he_\mu)-(f\circ\varphi^{-1})(x)}{h},$$",
+        r"""
+        $$
+        \begin{aligned}
+        D_x(f\circ\varphi^{-1})(v) &= \lim_{h\to 0}\frac{(f\circ\varphi^{-1})(x+hv)-(f\circ\varphi^{-1})(x)}{h}\\[4pt]
+        &= v^\mu\frac{\partial}{\partial x^\mu}(f\circ\varphi^{-1})(x).
+        \end{aligned}
+        $$
+        """,
     )
     return
 
@@ -517,61 +480,97 @@ def _(lk):
     # module: calculus of scalar functions
     # smoothness does not depend on the chart
     lk.prose(
-        r"$\Longrightarrow$ &nbsp; given two charts &nbsp; $\begin{aligned}\varphi&:U\longrightarrow V\subseteq\mathbb R^m\ni x\\\tilde\varphi&:\tilde U\longrightarrow\tilde V\subseteq\mathbb R^m\ni\tilde x\end{aligned}$",
-        lk.aside(
-            r"$$\left.\begin{aligned}f\circ\varphi^{-1}&:V\longrightarrow\mathbb R\\f\circ\tilde\varphi^{-1}&:\tilde V\longrightarrow\mathbb R\end{aligned}\right\}$$",
-            r"representations of $f$ in each chart",
-        ),
+        r"$\Longrightarrow$ &nbsp; given two charts",
+        r"""
+        $$
+        \begin{aligned}
+        \varphi:\mathcal{U} &\longrightarrow \mathcal{V}\subseteq\mathbb R^m\ni x,\\[4pt]
+        \tilde\varphi:\tilde{\mathcal{U}} &\longrightarrow \tilde{\mathcal{V}}\subseteq\mathbb R^m\ni\tilde x,
+        \end{aligned}
+        $$
+        """,
+        r"the representations of $f$ in each chart,",
+        r"""
+        $$
+        \begin{aligned}
+        f\circ\varphi^{-1}:\mathcal{V} &\longrightarrow \mathbb R,\\[4pt]
+        f\circ\tilde\varphi^{-1}:\tilde{\mathcal{V}} &\longrightarrow \mathbb R,
+        \end{aligned}
+        $$
+        """,
         r"> are related via",
-        r"$$(f\circ\varphi^{-1})(x)=(f\circ\tilde\varphi^{-1})\circ\underbrace{(\tilde\varphi\circ\varphi^{-1})(x)}_{\tilde x(x)},\qquad\text{on }\varphi(U\cap\tilde U)\subseteq V.$$",
-        lk.aside(
-            r"$\displaystyle\begin{aligned}\Longrightarrow\quad\frac{\partial}{\partial x^\mu}(f\circ\varphi^{-1})(x)&=\frac{\partial}{\partial\tilde x^\nu}(f\circ\tilde\varphi^{-1})(\tilde x(x))\,\frac{\partial\tilde x^\nu}{\partial x^\mu}(x)\\[0.3em]&=\underbrace{\frac{\partial\tilde x^\nu}{\partial x^\mu}(x)}_{\footnotesize\begin{matrix}\text{Jacobian matrix of the}\\\text{change of coordinates}\\\tilde x=\tilde\varphi\circ\varphi^{-1}(x)\end{matrix}}\frac{\partial}{\partial\tilde x^\nu}(f\circ\tilde\varphi^{-1})(\tilde x(x))\end{aligned}$",
-            r"smooth by assumption",
-            at="last",
-        ),
-        r"$\therefore$ &nbsp; the notion of smoothness for $f:M\to\mathbb R$ via charts is well-defined because changes of charts are always smooth!",
+        r"$$(f\circ\varphi^{-1})(x)=(f\circ\tilde\varphi^{-1})\circ\underbrace{(\tilde\varphi\circ\varphi^{-1})(x)}_{\tilde x(x)},\qquad\text{on }\varphi(\mathcal{U}\cap\tilde{\mathcal{U}})\subseteq \mathcal{V}.$$",
+        r"""
+        $$
+        \begin{aligned}
+        \Longrightarrow\quad\frac{\partial}{\partial x^\mu}(f\circ\varphi^{-1})(x) &= \frac{\partial}{\partial\tilde x^\nu}(f\circ\tilde\varphi^{-1})(\tilde x(x))\,\frac{\partial\tilde x^\nu}{\partial x^\mu}(x)\\[4pt]
+        &= \underbrace{\frac{\partial\tilde x^\nu}{\partial x^\mu}(x)}_{\mathclap{\footnotesize\begin{matrix}\text{Jacobian matrix of the}\\\text{change of coordinates}\\\tilde x=\tilde\varphi\circ\varphi^{-1}(x)\end{matrix}}}\frac{\partial}{\partial\tilde x^\nu}(f\circ\tilde\varphi^{-1})(\tilde x(x)),
+        \end{aligned}
+        $$
+        """,
+        r"where the Jacobian matrix is smooth since the change of coordinates is a diffeomorphism.",
+        r"$\therefore$ &nbsp; the notion of smoothness for $f:\mathcal{M}\to\mathbb R$ via charts is well-defined because changes of charts are always smooth!",
     )
     return
 
 
 @app.cell(hide_code=True)
-def _(lk, mo, s_lat, section_figure, stereo_scene):
+def _(lk):
+    lk.section("Stereographic charts on the sphere")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk, stereo_scene):
     # module: calculus of scalar functions
     # example: the two stereographic charts of the sphere
     lk.example(
         [
             r"$\mathbb S^2=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$",
             r"""
-            Choose a point &nbsp; $n=(0,0,1)$ &nbsp; (north pole)
+            Choose a point &nbsp; $n=(0,0,1)$ &nbsp; (north pole).
 
-            > Define &nbsp; $\varphi_n:\mathbb S^2-\{n\}\longrightarrow\mathbb R^2$ &nbsp; via stereographic projection
+            > Define stereographic projection from $n$:
 
-            > > $\varphi_n(x,y,z)=(u,v)=\Big(\dfrac{x}{1-z},\ \dfrac{y}{1-z}\Big)$
+            $$
+            \begin{aligned}
+            \varphi_n : \mathcal{U}_n = \mathbb S^2 - \{n\} &\longrightarrow \mathcal{V}_n = \mathbb R^2,\\[4pt]
+            (x,y,z) &\longmapsto \varphi_n(x,y,z) = (u,v) = \left(\frac{x}{1-z},\ \frac{y}{1-z}\right),
+            \end{aligned}
+            $$
+
+            > By triangle similarity (line through $n$ and $p$ in $\mathbb R^3$):
+
+            $$
+            \begin{bmatrix}u\\v\\0\end{bmatrix} = \frac{1}{z}\begin{bmatrix}u-x\\v-y\\0\end{bmatrix}.
+            $$
+
+            > > $\Longrightarrow$ &nbsp; $\varphi_n : \mathcal{U}_n \longrightarrow \mathcal{V}_n$ is a bijection.
             """,
-            lk.figure(stereo_scene()),
-            lk.aside(
-                r"$$\begin{bmatrix}u\\v\\0\end{bmatrix}=\frac{1}{z}\begin{bmatrix}u-x\\v-y\\0\end{bmatrix}$$",
-                r"line through $n$ and $p$ in $\mathbb R^3$,<br>by triangle similarity",
-            ),
-            r"> > > $\Longrightarrow$ &nbsp; $\varphi_n$ is a bijection from $\underset{\substack{\shortparallel\\\textstyle U_n}}{\mathbb S^2-\{n\}}$ to $\underset{\substack{\shortparallel\\\textstyle V_n}}{\mathbb R^2}$",
             lk.gap(),
             r"""
-            Choose &nbsp; $s=(0,0,-1)$ &nbsp; (south pole)
+            Choose &nbsp; $s=(0,0,-1)$ &nbsp; (south pole):
 
-            > $\varphi_s:\overset{\substack{\textstyle U_s\\\shortparallel}}{\mathbb S^2-\{s\}}\longrightarrow\overset{\substack{\textstyle V_s\\\shortparallel}}{\mathbb R^2}$, &nbsp;&nbsp; $(x,y,z)\longmapsto\varphi_s(x,y,z)=(\tilde u,\tilde v)=\Big(\dfrac{x}{1+z},\ \dfrac{y}{1+z}\Big)$
+            $$
+            \begin{aligned}
+            \varphi_s : \mathcal{U}_s = \mathbb S^2 - \{s\} &\longrightarrow \mathcal{V}_s = \mathbb R^2,\\[4pt]
+            (x,y,z) &\longmapsto \varphi_s(x,y,z) = (\tilde u,\tilde v) = \left(\frac{x}{1+z},\ \frac{y}{1+z}\right),
+            \end{aligned}
+            $$
 
-            > is also a bijection
+            > > $\Longrightarrow$ &nbsp; $\varphi_s : \mathcal{U}_s \longrightarrow \mathcal{V}_s$ is a bijection.
+
+            • &nbsp; $\mathcal{U}_n\cup \mathcal{U}_s=(\mathbb S^2-\{n\})\cup(\mathbb S^2-\{s\})=\mathbb S^2$.
+
+            • &nbsp; $\mathcal{V}_n, \mathcal{V}_s = \mathbb R^2$ are open, and $\varphi_n(\mathcal{U}_n\cap \mathcal{U}_s) = \varphi_s(\mathcal{U}_s\cap \mathcal{U}_n) = \mathbb R^2-\{(0,0)\}$ are open.
+
+            • &nbsp; $\varphi_s\circ\varphi_n^{-1}:\mathbb R^2-\{(0,0)\}\longrightarrow\mathbb R^2-\{(0,0)\}$ is smooth with smooth inverse:
+
+            $$
+            (\varphi_s\circ\varphi_n^{-1})(u,v) = \left(\frac{u}{u^2+v^2},\ \frac{v}{u^2+v^2}\right) = (\tilde u,\tilde v).
+            $$
             """,
-            lk.interactive(section_figure(s_lat.value), controls=[s_lat]),
-            r"""
-            • &nbsp; $U_n\cup U_s=(\mathbb S^2-\{n\})\cup(\mathbb S^2-\{s\})=\mathbb S^2$
-
-            $\begin{alignedat}{3}\text{•}\ \ \ &V_n,\,V_s\text{ are open},\ \ &&\varphi_n(U_n\cap U_s)&&=\mathbb R^2-\{(0,0)\}\\&&&\varphi_s(U_s\cap U_n)&&=\mathbb R^2-\{(0,0)\}\quad\text{are open}\end{alignedat}$
-
-            • &nbsp; $\varphi_s\circ\varphi_n^{-1}:\mathbb R^2-\{(0,0)\}\longrightarrow\mathbb R^2-\{(0,0)\}$ &nbsp; is smooth with smooth inverse!
-
-            > $\varphi_s\circ\varphi_n^{-1}(u,v)=\Big(\dfrac{u}{u^2+v^2},\ \dfrac{v}{u^2+v^2}\Big)=(\tilde u,\tilde v)$
-            """,
+            lk.figure(stereo_scene()),
         ],
         label="ex-stereographic",
     )

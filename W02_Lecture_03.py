@@ -236,28 +236,37 @@ def _(central_sketch, galilean_particle_sketch, lk):
         r"$\mathbb G^4=(\mathbb A^4,\mathbb V^4,-)$ &nbsp; 4d affine space",
         r"$\tau:\mathbb V^4\longrightarrow\mathbb R$ &nbsp; universal time function",
         r"$\langle\ ,\ \rangle:\ker\tau\times\ker\tau\longrightarrow\mathbb R$ &nbsp; spatial inner product",
-        lk.aside(
-            r"$\gamma:\mathbb R\longrightarrow\mathbb G^4$, &nbsp; $\tau(\gamma'(t))=1$ &nbsp; <span class='lk-mark'>particle</span>",
-            "parameterized by absolute time",
-        ),
+        r"$\gamma:\mathbb R\longrightarrow\mathbb G^4$, &nbsp; $\tau(\gamma'(t))=1$ &nbsp; particle (parameterized by absolute time)",
         lk.figure(galilean_particle_sketch()),
-        r"Newton's law",
+        r"Newton's law:",
         r"$$\gamma''(t)=\frac{1}{m}\vec F(t),\qquad\vec F(t)\in\ker\tau.$$",
-        lk.aside(r"> $\leadsto$ &nbsp; inertial motion", r"$\vec F(t)=0$"),
-        r"> > $\gamma(t)=p+t\,\vec u$, &nbsp; $\tau(\vec u)=1$",
-        lk.aside(r"> $\leadsto$ &nbsp; uniformly accelerating", r"$\vec F(t)=\vec g$"),
-        r"> > $\gamma(t)=p+t\,\vec u+\tfrac12t^2\,\vec g$, &nbsp; $\tau(\vec u)=1$, &nbsp; $\tau(\vec g)=0$",
-        lk.aside(r"> $\leadsto$ &nbsp; central motion", r"$\vec F(t)=-\kappa\,\dfrac{\gamma(t)-\sigma(t)}{\lVert\gamma(t)-\sigma(t)\rVert^3}$<br>$\sigma(t)=q+t\,\vec u$, &nbsp; $\tau(\vec u)=1$ &nbsp; inertial"),
+        r"> $\leadsto$ &nbsp; inertial motion ($\vec F(t)=0$):",
+        r"> > $\gamma(t)=p+t\,\vec u$, &nbsp; $\tau(\vec u)=1$.",
+        r"> $\leadsto$ &nbsp; uniformly accelerating ($\vec F(t)=m\,\vec g$):",
+        r"> > $\gamma(t)=p+t\,\vec u+\tfrac{1}{2}t^2\,\vec g$, &nbsp; $\tau(\vec u)=1$, &nbsp; $\tau(\vec g)=0$.",
+        r"> $\leadsto$ &nbsp; central motion: &nbsp; $\vec F(t)=-\kappa\,\dfrac{\gamma(t)-\sigma(t)}{\lVert\gamma(t)-\sigma(t)\rVert^3}$, &nbsp; $\sigma(t)=q+t\,\vec u$, &nbsp; $\tau(\vec u)=1$ inertial:",
         r"""
-        > > $\gamma(t)=\sigma(t)+r(t)\big(\vec v\cos\varphi(t)+\vec w\sin\varphi(t)\big)$
-
-        > > <span class='lk-ghost'>$\gamma(t)=$</span>$\tau(\vec v)=\tau(\vec w)=0$, &nbsp; $\langle\vec v,\vec w\rangle=0$, &nbsp; $\lVert\vec v\rVert=\lVert\vec w\rVert=1$
+        $$
+        \begin{aligned}
+        \gamma(t) &= \sigma(t)+r(t)\big(\vec v\cos\varphi(t)+\vec w\sin\varphi(t)\big),\\[4pt]
+        &\text{where } \tau(\vec v)=\tau(\vec w)=0,\quad \langle\vec v,\vec w\rangle=0,\quad \lVert\vec v\rVert=\lVert\vec w\rVert=1,
+        \end{aligned}
+        $$
         """,
-        lk.aside(
-            r"> > > $\leadsto$ &nbsp; $\begin{cases}\varphi'=\dfrac{L}{r^2}\\(r')^2=2\mathcal E+\dfrac{2\kappa}{mr}-\dfrac{L^2}{r^2}\end{cases}$",
-            r"conics in the $\vec v,\vec w$ plane:<br>&emsp;&emsp;$\mathcal E<0$ ellipses<br>&emsp;&emsp;$\mathcal E=0$ parabolas<br>&emsp;&emsp;$\mathcal E>0$ hyperbolas<br>here we are assuming $\kappa>0$,<br>otherwise only hyperbolas!",
-        ),
+        r"""
+        $$
+        \leadsto\quad
+        \left\{
+        \begin{aligned}
+        \varphi' &= \frac{L}{r^2},\\[4pt]
+        (r')^2 &= 2\mathcal{E}+\frac{2\kappa}{mr}-\frac{L^2}{r^2}.
+        \end{aligned}
+        \right.
+        $$
+        """,
+        r"> > Conics in the $\vec v,\vec w$ plane (assuming $\kappa>0$; otherwise only hyperbolas): $\mathcal{E}<0$ ellipses, $\mathcal{E}=0$ parabolas, $\mathcal{E}>0$ hyperbolas.",
         lk.figure(central_sketch()),
+        title="Last time",
         topic="Galilean spacetime",
     )
     return
@@ -267,7 +276,13 @@ def _(central_sketch, galilean_particle_sketch, lk):
 def _(lk):
     # module: recap
     # references
-    lk.references("Schutz 1.1–1.7; Carroll 1.2; Sasane 12.2")
+    lk.references("Schutz 1.1-1.7; Carroll 1.2; Sasane 12.2")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Electrodynamics and Galilean spacetime")
     return
 
 
@@ -276,11 +291,8 @@ def _(lk):
     # module: Maxwell in Galilean spacetime
     # what central forces cover, and what they don't
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; central forces cover Newton's gravity and Coulomb's electrostatics",
-            r"for inertial $\sigma(t)$",
-        ),
-        r"$\leadsto$ &nbsp; in principle, Newton's gravity can have non-inertial sources in Galilean spacetime",
+        r"$\leadsto$ &nbsp; central forces cover Newton's gravity and Coulomb's electrostatics (for inertial $\sigma(t)$).",
+        r"$\leadsto$ &nbsp; in principle, Newton's gravity can have non-inertial sources in Galilean spacetime.",
         r"$\leadsto$ &nbsp; however, Maxwell's electrodynamics is incompatible with Galilean spacetime …",
     )
     return
@@ -291,21 +303,22 @@ def _(lk):
     # module: Maxwell in Galilean spacetime
     # Maxwell's equations in an inertial frame
     lk.prose(
-        r"Fix an inertial frame &nbsp; $\vec e_0,\vec e_i$",
-        lk.aside(
-            r"> $\leadsto$ &nbsp; $\vec F=q\,\big(\mk{\vec E_\sigma+\vec v_\gamma\times\vec B_\sigma}\big)$",
-            "measured in the inertial frame",
-        ),
-        lk.aside(
-            r"$$\begin{aligned}\nabla\cdot\vec E_\sigma&=\rho_\sigma/\varepsilon_0\\\nabla\cdot\vec B_\sigma&=0\\\nabla\times\vec E_\sigma+\partial_t\vec B_\sigma&=\vec0\\\nabla\times\vec B_\sigma-\tfrac{1}{c^2}\partial_t\vec E_\sigma&=\mu_0\vec J_\sigma\end{aligned}$$",
-            "Maxwell's equations:<br>depend on the choice of inertial frame …",
-        ),
-        r"In the vacuum",
+        r"Fix an inertial frame $\vec e_0,\vec e_i$:",
+        r"> $\leadsto$ &nbsp; $\vec F=q\,\big(\vec E_\sigma+\vec v_\gamma\times\vec B_\sigma\big)$, measured in the inertial frame,",
+        r"""
+        $$
+        \begin{aligned}
+        \nabla\cdot\vec E_\sigma &= \rho_\sigma/\varepsilon_0,\\[4pt]
+        \nabla\cdot\vec B_\sigma &= 0,\\[4pt]
+        \nabla\times\vec E_\sigma+\partial_t\vec B_\sigma &= \vec 0,\\[4pt]
+        \nabla\times\vec B_\sigma-\tfrac{1}{c^2}\partial_t\vec E_\sigma &= \mu_0\vec J_\sigma.
+        \end{aligned}
+        $$
+        """,
+        r"These Maxwell's equations depend on the choice of inertial frame.",
+        r"In the vacuum:",
         r"$$\Big(\Delta-\frac{1}{c^2}\partial_t^2\Big)\vec E=0=\Big(\Delta-\frac{1}{c^2}\partial_t^2\Big)\vec B.$$",
-        lk.aside(
-            r"> $\Longrightarrow$ &nbsp; electromagnetic “waves” propagate at a <span class='lk-mark'>constant speed $c$</span> (speed of light)",
-            r"experimentally: $c$ is independent<br>of choice of inertial frame",
-        ),
+        r"> $\Longrightarrow$ &nbsp; electromagnetic “waves” propagate at a constant speed $c$ (the speed of light), which experimentally is independent of the choice of inertial frame.",
     )
     return
 
@@ -314,12 +327,20 @@ def _(lk):
 def _(addition_sketch, lk):
     # module: Maxwell in Galilean spacetime
     # theorem: relative velocities add
-    lk.theorem(
+    lk.proposition(
         [
-            r"Given $\gamma,\sigma,\xi$ any three particles in $\mathbb G^4$",
-            r"$$\begin{aligned}\vec v(\gamma,\xi)&=\xi'-\gamma'=(\xi'-\sigma')+(\sigma'-\gamma')\\[0.3em]&=\vec v(\sigma,\xi)+\vec v(\gamma,\sigma).\end{aligned}$$",
+            r"Given $\gamma,\sigma,\xi$ any three particles in $\mathbb G^4$,",
+            r"""
+            $$
+            \begin{aligned}
+            \vec v(\gamma,\xi) &= \xi'-\gamma'=(\xi'-\sigma')+(\sigma'-\gamma')\\[4pt]
+            &= \vec v(\sigma,\xi)+\vec v(\gamma,\sigma).
+            \end{aligned}
+            $$
+            """,
             lk.figure(addition_sketch()),
         ],
+        title="Galilean Velocity Addition",
         label="thm-galilean-addition",
     )
     return
@@ -330,16 +351,16 @@ def _(lk):
     # module: Maxwell in Galilean spacetime
     # the contradiction with experiment
     lk.prose(
-        r"If $\gamma,\sigma,\xi$ move in the same direction, &nbsp; $\gamma,\sigma$ inertial, &nbsp; $\xi$ particle of light",
-        lk.aside(r"> $\Longrightarrow$ &nbsp; $c=\lVert\vec v(\gamma,\sigma)\rVert+c$", "experimental contradiction"),
-        r"$\leadsto$ &nbsp; our solution will be to consider a new geometry for spacetime",
+        r"If $\gamma,\sigma,\xi$ move in the same direction, with $\gamma,\sigma$ inertial and $\xi$ a particle of light:",
+        r"> $\Longrightarrow$ &nbsp; $c=\lVert\vec v(\gamma,\sigma)\rVert+c$, an experimental contradiction!",
+        r"$\leadsto$ &nbsp; our solution will be to consider a new geometry for spacetime.",
     )
     return
 
 
 @app.cell(hide_code=True)
 def _(lk):
-    lk.section("Minkowski geometry")
+    lk.section("Minkowski spacetime")
     return
 
 
@@ -361,13 +382,18 @@ def _(lk):
             r"$$\mathbb M^4=(\mathbb A^4,\mathbb V^4,-),$$",
             r"together with a **Minkowski inner product**",
             r"$$\eta:\mathbb V^4\times\mathbb V^4\longrightarrow\mathbb R,$$",
-            lk.aside(
-                r"> symmetric, bilinear, <span class='lk-mark'>signature $(3,1)$</span>",
-                "replacement for positive definiteness<br>of the Euclidean inner product",
-            ),
+            r"> symmetric, bilinear, of signature $(3,1)$.",
         ],
         label="def-minkowski",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Minkowski spacetime
+    # remark: signature replaces positive definiteness
+    lk.remark(r"Signature $(3,1)$ is the replacement for the positive definiteness of the Euclidean inner product.")
     return
 
 
@@ -378,13 +404,10 @@ def _(lk):
     lk.definition(
         [
             r"A symmetric bilinear function",
-            r"$$\eta:\mathbb V^4\times\mathbb V^4\longrightarrow\mathbb R,$$",
+            r"$$\eta:\mathbb V^4\times\mathbb V^4\longrightarrow\mathbb R$$",
             r"has **signature $(3,1)$** if",
-            r"> • &nbsp; there exists $\vec u\in\mathbb V$ with $\eta(\vec u,\vec u)<0$",
-            lk.aside(
-                r"> • &nbsp; the restriction of $\eta$ to $\mk{\vec u^\perp}$ is positive definite",
-                r"$\vec u^\perp=\{\vec v\in\mathbb V^4\mid\eta(\vec u,\vec v)=0\}$",
-            ),
+            r"> • &nbsp; there exists $\vec u\in\mathbb V$ with $\eta(\vec u,\vec u)<0$,",
+            r"> • &nbsp; the restriction of $\eta$ to $\vec u^\perp=\{\vec v\in\mathbb V^4\mid\eta(\vec u,\vec v)=0\}$ is positive definite.",
         ],
         label="def-signature",
     )
@@ -397,10 +420,10 @@ def _(lk):
     # copies of Euclidean space
     lk.prose(
         r"$\leadsto$ &nbsp; in $\mathbb G^4$, $\ker(\tau)$ had a Euclidean inner product",
-        r"> $\Longrightarrow$ &nbsp; we had copies of $\mathbb E^3$ through each $p\in\mathbb G^4$ &nbsp;&nbsp; $S_p=p+\ker(\tau)\approx\mathbb E^3$",
+        r"> $\Longrightarrow$ &nbsp; we had copies of $\mathbb E^3$ through each $p\in\mathbb G^4$: &nbsp; $S_p=p+\ker(\tau)\approx\mathbb E^3$.",
         r"$\leadsto$ &nbsp; in $\mathbb M^4$, for each $\vec u\in\mathbb V^4$ with $\eta(\vec u,\vec u)<0$, $\vec u^\perp$ has a Euclidean inner product",
-        r"> $\Longrightarrow$ &nbsp; we get copies of $\mathbb E^3$ through each $p\in\mathbb M^4$, for each such vector $\vec u$",
-        r"$$S_p^{\vec u}=p+\vec u^\perp\approx\mathbb E^3$$",
+        r"> $\Longrightarrow$ &nbsp; we get copies of $\mathbb E^3$ through each $p\in\mathbb M^4$, for each such vector $\vec u$:",
+        r"$$S_p^{\vec u}=p+\vec u^\perp\approx\mathbb E^3.$$",
     )
     return
 
@@ -413,11 +436,16 @@ def _(lk, s_u0, s_u1):
         lk.definition(
             [
                 r"Non-zero 4-vectors $\vec u\in\mathbb V$ are called",
-                lk.aside(
-                    r"$$\begin{array}{lll}\textbf{timelike}&\text{if}&\lVert\vec u\rVert^2<0\\\textbf{spacelike}&\text{if}&\lVert\vec u\rVert^2>0\\\textbf{lightlike}&\text{if}&\lVert\vec u\rVert^2=0.\end{array}$$",
-                    r"$\lVert\vec u\rVert^2=\eta(\vec u,\vec u)$",
-                    at="middle",
-                ),
+                r"""
+                $$
+                \begin{array}{lll}
+                \textbf{timelike} & \text{if} & \lVert\vec u\rVert^2<0,\\[4pt]
+                \textbf{spacelike} & \text{if} & \lVert\vec u\rVert^2>0,\\[4pt]
+                \textbf{lightlike} & \text{if} & \lVert\vec u\rVert^2=0,
+                \end{array}
+                $$
+                """,
+                r"where $\lVert\vec u\rVert^2=\eta(\vec u,\vec u)$.",
             ],
             label="def-causal-character",
         ),
@@ -431,11 +459,17 @@ def _(lk):
     # module: Minkowski spacetime
     # inertial frames and Cartesian coordinates
     lk.prose(
-        r"$\leadsto$ &nbsp; choose &nbsp; $o\in\mathbb M^4$, &nbsp; $\left.\begin{aligned}&\vec e_0\in\mathbb V^4\text{ with }\lVert\vec e_0\rVert^2=-1\\&\vec e_1,\vec e_2,\vec e_3\in\vec e_0^{\,\perp}\text{ with }\eta(\vec e_i,\vec e_j)=\delta_{ij}\end{aligned}\right\}$ &nbsp; inertial frame",
-        r"> $\Longrightarrow$ &nbsp; $p=o+p^0\vec e_0+\underbrace{p^i\vec e_i}_{\footnotesize\begin{matrix}\text{sum over}\\i=1,2,3\end{matrix}}=o+\underbrace{p^\mu\vec e_\mu}_{\footnotesize\begin{matrix}\text{sum over}\\\mu=0,1,2,3\end{matrix}}\in\mathbb M^4$ &nbsp; (Cartesian coordinates)",
+        r"$\leadsto$ &nbsp; choose $o\in\mathbb M^4$ and an inertial frame $\left\{\begin{aligned}\vec e_0 &\in \mathbb V^4 \text{ with } \lVert\vec e_0\rVert^2 = -1,\\\vec e_1,\vec e_2,\vec e_3 &\in \vec e_0^{\,\perp} \text{ with } \eta(\vec e_i,\vec e_j) = \delta_{ij}.\end{aligned}\right.$",
+        r"> $\Longrightarrow$ &nbsp; $p=o+p^0\vec e_0+\underbrace{p^i\vec e_i}_{\mathclap{\footnotesize\begin{matrix}\text{sum over}\\i=1,2,3\end{matrix}}}=o+\underbrace{p^\mu\vec e_\mu}_{\mathclap{\footnotesize\begin{matrix}\text{sum over}\\\mu=0,1,2,3\end{matrix}}}\in\mathbb M^4$ &nbsp; (Cartesian coordinates)",
         r"> $\Longrightarrow$ &nbsp; $\vec u=u^0\vec e_0+u^i\vec e_i=u^\mu\vec e_\mu\in\mathbb V^4$",
-        r"$$\lVert\vec u\rVert^2=\underbrace{-(u^0)^2}_{\footnotesize\begin{matrix}\text{negative sign}\\(\text{signature }(0,1))\end{matrix}}+\underbrace{(u^1)^2+(u^2)^2+(u^3)^2}_{\footnotesize\begin{matrix}\text{same as Euclidean}\\(\text{signature }(3,0))\end{matrix}}$$",
+        r"$$\lVert\vec u\rVert^2=\underbrace{-(u^0)^2}_{\mathclap{\footnotesize\begin{matrix}\text{negative sign}\\(\text{signature }(0,1))\end{matrix}}}+\underbrace{(u^1)^2+(u^2)^2+(u^3)^2}_{\footnotesize\begin{matrix}\text{same as Euclidean}\\(\text{signature }(3,0))\end{matrix}}.$$",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Causal structure and simultaneity")
     return
 
 
@@ -445,11 +479,11 @@ def _(lk):
     # definition: causal structure
     lk.definition(
         r"""
-        • &nbsp; $q$ is **in the future** (past) **of** $p$ &nbsp; if $q-p$ is timelike in “upper” (“lower”) cone
+        • &nbsp; $q$ is **in the future** (past) **of** $p$ &nbsp; if $q-p$ is timelike in the “upper” (“lower”) cone.
 
-        • &nbsp; $p,q$ are **spacelike separated** &nbsp; if $q-p$ is spacelike
+        • &nbsp; $p,q$ are **spacelike separated** &nbsp; if $q-p$ is spacelike.
         """,
-        title=r"Causal structure in $\mathbb M^4$",
+        title=r"Causal Structure in $\mathbb M^4$",
         label="def-causal",
     )
     return
@@ -460,10 +494,7 @@ def _(lk):
     # module: causal structure
     # not a notion of simultaneity
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; not a notion of <span class='lk-mark'>simultaneity</span>!",
-            "will depend on additional choices!",
-        ),
+        r"$\leadsto$ &nbsp; this is not a notion of simultaneity; simultaneity will depend on additional choices!",
     )
     return
 
@@ -474,7 +505,7 @@ def _(lk):
     # definition: proper time and proper distance between events
     lk.definition(
         r"""
-        Given &nbsp; $p,q\in\mathbb M^4$
+        Given &nbsp; $p,q\in\mathbb M^4$:
 
         > • &nbsp; if $q$ is in the future (past) of $p$
 
@@ -495,12 +526,7 @@ def _(lk, particle_sketch):
     # definition: particle
     lk.module(
         lk.definition(
-            [
-                lk.aside(
-                    r"A **particle** in $\mathbb M^4$ is a parameterized curve &nbsp; $\gamma:\mathbb R\longrightarrow\mathbb M^4$ &nbsp; such that $\gamma'(s)$ is timelike and <span class='lk-mark'>future oriented</span>.",
-                    "always pointing to the<br>upper side of the cone",
-                ),
-            ],
+            r"A **particle** in $\mathbb M^4$ is a parameterized curve $\gamma:\mathbb R\longrightarrow\mathbb M^4$ such that $\gamma'(s)$ is timelike and future oriented.",
             label="def-particle",
         ),
         lk.prose(lk.figure(particle_sketch())),
@@ -511,16 +537,18 @@ def _(lk, particle_sketch):
 @app.cell(hide_code=True)
 def _(lk):
     # module: particles and simultaneity
+    # remark: future oriented tangent vector
+    lk.remark(r"Future oriented means that $\gamma'(s)$ always points into the upper side of the light cone.")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: particles and simultaneity
     # inertial particles
     lk.prose(
-        lk.aside(
-            r"An inertial particle is a straight future oriented timelike line &nbsp; $\gamma(s)=p+s\,\mk{\vec u}$",
-            r"$\vec u$ timelike, &nbsp; $\vec u$ future oriented",
-        ),
-        lk.aside(
-            r"> $\Longrightarrow$ &nbsp; simultaneity of events depends on the choice of an <span class='lk-mark'>inertial particle</span>",
-            "inertial particle = inertial observer",
-        ),
+        r"An inertial particle (inertial observer) is a straight future oriented timelike line $\gamma(s)=p+s\,\vec u$, where $\vec u$ is timelike and future oriented.",
+        r"> $\Longrightarrow$ &nbsp; simultaneity of events depends on the choice of an inertial observer.",
     )
     return
 
@@ -531,9 +559,9 @@ def _(lk):
     # definition: events simultaneous to p
     lk.definition(
         [
-            r"Given $p\in\mathbb M^4$, and $\vec u\in\mathbb V^4$ timelike",
+            r"Given $p\in\mathbb M^4$, and $\vec u\in\mathbb V^4$ timelike,",
             r"$$S_p^{\vec u}=\{q\in\mathbb M^4\mid q-p\in\vec u^\perp\},$$",
-            r"is the **set of events simultaneous to $p$** relative to the inertial observer &nbsp; $\gamma(s)=p+s\,\vec u$",
+            r"is the **set of events simultaneous to $p$** relative to the inertial observer $\gamma(s)=p+s\,\vec u$.",
         ],
         label="def-simultaneous",
     )
@@ -545,8 +573,14 @@ def _(lk):
     # module: particles and simultaneity
     # relative simultaneity and Maxwell
     lk.prose(
-        r"$\leadsto$ &nbsp; it will be this relative notion of simultaneity which will allow us to formulate Maxwell's theory<br>consistently with spacetime geometry!"
+        r"$\leadsto$ &nbsp; it will be this relative notion of simultaneity which will allow us to formulate Maxwell's theory consistently with spacetime geometry!"
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Proper time and relative velocity")
     return
 
 
@@ -555,7 +589,7 @@ def _(lk):
     # module: proper time
     # proposition: proper time parameterization
     lk.proposition(
-        r"Every particle $\gamma:\mathbb R\longrightarrow\mathbb M^4$ can be parameterized by a “proper time” parameter $t$ &nbsp; such that &nbsp; $\lVert\gamma'(t)\rVert^2=-1$.",
+        r"Every particle $\gamma:\mathbb R\longrightarrow\mathbb M^4$ can be parameterized by a “proper time” parameter $t$ such that $\lVert\gamma'(t)\rVert^2=-1$.",
         label="prop-proper-time",
     )
     return
@@ -566,8 +600,15 @@ def _(lk):
     # module: proper time
     # recall: absolute time in Galilean spacetime
     lk.prose(
-        r"In $\mathbb G^4$, “absolute time” was defined such that $\tau(\gamma'(t))=1$",
-        r"> $\displaystyle\begin{aligned}\leadsto\quad\mathrm{time}(\gamma(t_1),\gamma(t_2))&=\int_{t_1}^{t_2}\tau(\gamma'(t))\,dt\\[0.3em]&=(t_2-t_1)=\tau(\gamma(t_2)-\gamma(t_1))\end{aligned}$",
+        r"In $\mathbb G^4$, “absolute time” was defined such that $\tau(\gamma'(t))=1$:",
+        r"""
+        $$
+        \begin{aligned}
+        \leadsto\quad\mathrm{time}(\gamma(t_1),\gamma(t_2)) &= \int_{t_1}^{t_2}\tau(\gamma'(t))\,dt\\[4pt]
+        &= t_2-t_1 = \tau(\gamma(t_2)-\gamma(t_1)).
+        \end{aligned}
+        $$
+        """,
     )
     return
 
@@ -579,14 +620,25 @@ def _(lk):
     lk.definition(
         [
             r"The **proper time** along a particle $\gamma:\mathbb R\longrightarrow\mathbb M^4$ is",
-            lk.aside(
-                r"$$\begin{aligned}\mathrm{time}_\gamma(\gamma(t_1),\gamma(t_2))&=\int_{t_1}^{t_2}\sqrt{-\lVert\gamma'(t)\rVert^2}\,dt\\[0.3em]&=t_2-t_1\ \mk{\leq}\ \sqrt{-\lVert\gamma(t_2)-\gamma(t_1)\rVert^2}.\end{aligned}$$",
-                r"$\leq$: with equality iff $\gamma$ is inertial!",
-                at="last",
-            ),
+            r"""
+            $$
+            \begin{aligned}
+            \mathrm{time}_\gamma(\gamma(t_1),\gamma(t_2)) &= \int_{t_1}^{t_2}\sqrt{-\lVert\gamma'(t)\rVert^2}\,dt\\[4pt]
+            &= t_2-t_1 \leq \sqrt{-\lVert\gamma(t_2)-\gamma(t_1)\rVert^2}.
+            \end{aligned}
+            $$
+            """,
         ],
         label="def-proper-time-along",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: proper time
+    # remark: equality iff inertial
+    lk.remark(r"Equality holds in the inequality above iff $\gamma$ is inertial.")
     return
 
 
@@ -597,7 +649,7 @@ def _(lk, relvel_scene):
     lk.module(
         lk.definition(
             [
-                r"Given two particles $\gamma,\sigma$ &nbsp; (with $\lVert\gamma'\rVert^2=\lVert\sigma'\rVert^2=-1$)",
+                r"Given two particles $\gamma,\sigma$ &nbsp; (with $\lVert\gamma'\rVert^2=\lVert\sigma'\rVert^2=-1$),",
                 r"the **relative velocity** of $\sigma$ with respect to $\gamma$ is the spacelike vector orthogonal to $\gamma'$",
                 r"$$\vec v(\gamma,\sigma)=\frac{\sigma'}{-\eta(\gamma',\sigma')}-\gamma'\in(\gamma')^\perp.$$",
             ],
@@ -612,8 +664,15 @@ def _(lk, relvel_scene):
 def _(lk):
     # module: relative velocity
     # theorem: relative speeds are bounded
-    lk.theorem(
-        r"$$\begin{aligned}\lVert\vec v(\gamma,\sigma)\rVert^2&=\frac{\lVert\sigma'\rVert^2}{\eta(\gamma',\sigma')^2}+\lVert\gamma'\rVert^2+\frac{2\,\eta(\gamma',\sigma')}{\eta(\gamma',\sigma')}\\[0.3em]&=1-\Big(\frac{1}{\eta(\gamma',\sigma')}\Big)^2<1\end{aligned}$$",
+    lk.proposition(
+        r"""
+        $$
+        \begin{aligned}
+        \lVert\vec v(\gamma,\sigma)\rVert^2 &= \frac{\lVert\sigma'\rVert^2}{\eta(\gamma',\sigma')^2}+\lVert\gamma'\rVert^2+\frac{2\,\eta(\gamma',\sigma')}{\eta(\gamma',\sigma')}\\[4pt]
+        &= 1-\Big(\frac{1}{\eta(\gamma',\sigma')}\Big)^2<1.
+        \end{aligned}
+        $$
+        """,
         label="thm-speed-bound",
     )
     return

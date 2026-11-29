@@ -57,7 +57,7 @@ def _(Figure, lk, np):
                     texts=[
                         ((r0, 0, 0), r"r_0", "#000000", -60, 8),
                         ((r0 * np.cos(-1.9), r0 * np.sin(-1.9), 0), r"\mathbb S^1\subset\mathbb S^2", lk.GREEN, -120, 10),
-                        ((2.0, 0, 1.2), r"M", "#000000", 0, 0),
+                        ((2.0, 0, 1.2), r"\mathcal{M}", "#000000", 0, 0),
                     ],
                     box=((-1.2, 2.4), (-1.2, 1.2), (-1.5, 1.8)),
                 )
@@ -161,42 +161,41 @@ def _(Figure, lk, np):
 
     def light_rays(m):
         # light passing the source, m = ME/L, L/E = 1: the bent ray r = 1 / (sin theta + m (1 + cos(theta)^2)) (blue)
-        # and, touching it at its closest point on the y-axis, the ray for M = 0 (grey); where the bent ray
-        # crosses the x-axis, its angles with it (about 2ME/L)
-        fig, ax = _plane((-3.6, 3.6), (-1.7, 1.5), 4.6)
-        top = 1 / (1 + m)
-        ax.plot([-3.4, 3.4], [top, top], color=lk.GREY, lw=1.6)
+        # and the unbent ray y = L/E = 1 for M = 0 (grey); where the bent ray crosses the x-axis, its angles (about 2ME/L)
+        fig, ax = _plane((-4.4, 4.4), (-1.8, 1.65), 5.6)
+        top = 1.0
+        ax.plot([-3.5, 3.5], [top, top], color=lk.GREY, lw=1.6)
         lk.arrow(ax, (-1.9, top), (-1.6, top), lk.GREY, lw=1.6)
         lk.arrow(ax, (1.6, top), (1.9, top), lk.GREY, lw=1.6)
-        ax.text(3.45, top, "$M=0$", color=lk.GREY, fontsize=12, va="center")
+        ax.text(3.45, top + 0.12, "$M=0$", color=lk.GREY, fontsize=12, ha="right", va="bottom")
         th = np.linspace(-0.9, np.pi + 0.9, 4000)
         den = np.sin(th) + m * (1 + np.cos(th) ** 2)
         r = np.where(den > 1e-4, 1 / np.maximum(den, 1e-4), np.nan)
         x, y = r * np.cos(th), r * np.sin(th)
-        keep = np.isfinite(r) & (np.abs(x) < 3.4) & (y > -1.6)
+        keep = np.isfinite(r) & (np.abs(x) < 3.5) & (y > -1.65)
         x, y = x[keep][::-1], y[keep][::-1]  # from left to right
         ax.plot(x, y, color=lk.BLUE, lw=1.6)
         for xa in (-1.3, 1.3):
             j = np.argmin(np.abs(x - xa))
             lk.arrow(ax, (x[j - 3], y[j - 3]), (x[j], y[j]), lk.BLUE, lw=1.6)
-        j = np.argmin(np.abs(x - 3.1))
-        ax.text(x[j] - 0.1, y[j] - 0.12, "$M>0$", color=lk.BLUE, fontsize=12, ha="right", va="top")
-        ax.plot([0.12, 0.12], [0.2, top], color=lk.ORANGE, lw=1.6, ls=(0, (1.5, 2)))  # beside the y-axis
-        ax.text(-0.08, 0.5 * (0.2 + top), "$L/E$", color=lk.ORANGE, fontsize=12, ha="right", va="center")
+        j = np.argmin(np.abs(x - 1.1))
+        ax.text(x[j], y[j] - 0.18, "$M>0$", color=lk.BLUE, fontsize=12, ha="center", va="top")
+        ax.plot([0.12, 0.12], [0.0, top], color=lk.ORANGE, lw=1.6, ls=(0, (1.5, 2)))  # beside the y-axis
+        ax.text(-0.08, 0.5 * top, "$L/E$", color=lk.ORANGE, fontsize=12, ha="right", va="center")
         # the angles where the ray crosses the x-axis, when that is in the drawing
         xc = 1 / (2 * m)
-        if xc < 3.0:
+        if xc < 2.85:
             for s in (-1, 1):
                 j = np.argmin(np.abs(x - s * xc) + 10 * np.abs(y))
                 slope = np.arctan2(y[j + 5] - y[j - 5], x[j + 5] - x[j - 5])  # direction of travel
                 if s > 0:
                     a = np.linspace(slope, 0, 20)
-                    label, ha, at = r"$-\frac{2ME}{L}$", "left", (s * xc + 0.45, 0.28)
+                    label, ha, at = r"$-\frac{2ME}{L}$", "left", (s * xc + 0.56, -0.24)
                 else:
                     a = np.linspace(np.pi, np.pi + slope, 20)
-                    label, ha, at = r"$\frac{2ME}{L}$", "right", (s * xc - 0.45, 0.28)
-                ax.plot(s * xc + 0.5 * np.cos(a), 0.5 * np.sin(a), color="#000000", lw=1.0)
-                ax.text(*at, label, fontsize=16, ha=ha, va="center")
+                    label, ha, at = r"$\frac{2ME}{L}$", "right", (s * xc - 0.56, -0.24)
+                ax.plot(s * xc + 0.48 * np.cos(a), 0.48 * np.sin(a), color="#000000", lw=1.0)
+                ax.text(*at, label, fontsize=13, ha=ha, va="center")
         return fig
 
     return light_rays, newton_orbit, newton_scene, precessing_orbit, schwarzschild_scene
@@ -219,16 +218,13 @@ def _(lk):
         r"""
         $$
         \begin{aligned}
-        \nabla:\Gamma(TM)\times\Gamma(TM)&\longrightarrow\Gamma(TM)\\
-        (X,Y)&\longmapsto\nabla_XY\overset{\varphi}{=}X^i\,(\partial_iY^k+\Gamma^k_{ij}\,Y^j)\,\partial_k
+        \nabla:\Gamma(T\mathcal{M})\times\Gamma(T\mathcal{M})&\longrightarrow\Gamma(T\mathcal{M}),\\
+        (X,Y)&\longmapsto\nabla_XY\overset{\varphi}{=}X^i\,(\partial_iY^k+\Gamma^k_{ij}\,Y^j)\,\partial_k.
         \end{aligned}
         $$
-        """,
-        lk.aside(
-            r"• compatibility with &nbsp; $g\overset{\varphi}{=}g_{ij}\,dx^i\mk{dx^j}$",
-            r"simplifying conventions<br>⇝ dropping “$\otimes$” symbols",
-        ),
-        r"""
+
+        • &nbsp; compatibility with $g\overset{\varphi}{=}g_{ij}\,dx^idx^j$ (dropping $\otimes$):
+
         $$
         \begin{aligned}
         X\big(g(Y,Z)\big)&=g(\nabla_XY,Z)+g(Y,\nabla_XZ)\\
@@ -236,7 +232,7 @@ def _(lk):
         \end{aligned}
         $$
 
-        • torsion free
+        • &nbsp; torsion-free:
 
         $$
         \begin{aligned}
@@ -245,27 +241,48 @@ def _(lk):
         \end{aligned}
         $$
 
-        $\Longrightarrow$ &nbsp; $\Gamma^k_{ij}={\large\tfrac12}\,g^{kl}\,(\partial_ig_{lj}+\partial_jg_{il}-\partial_lg_{ij})$
-
-        Given a path $\gamma(t)\overset{\varphi}{=}\varphi^{-1}(x^i(t)\,e_i)$
+        $\Longrightarrow$ &nbsp; $\Gamma^k_{ij}={\large\tfrac12}\,g^{kl}\,(\partial_ig_{lj}+\partial_jg_{il}-\partial_lg_{ij})$.
+        """,
+        lk.gap(),
+        r"""
+        Given a path $\gamma(t)\overset{\varphi}{=}\varphi^{-1}(x^i(t)\,e_i)$,
 
         $$
         \begin{aligned}
-        \leadsto\quad\frac{D}{dt}X_{\gamma(t)}&=\nabla_{\gamma'(t)}X\qquad\text{(covariant derivative)}\\
-        &\overset{\varphi}{=}\big(\dot X^k(t)+\Gamma^k_{ij}(t)\,\dot x^i(t)\,X^j(t)\big)\,\partial_k|_{\gamma(t)}\\[0.5em]
-        \leadsto\quad A(t)&=\frac{D}{dt}\gamma'(t)\qquad\text{(acceleration of }\gamma\text{)}\\
-        &\overset{\varphi}{=}\big(\ddot x^k(t)+\Gamma^k_{ij}(t)\,\dot x^i(t)\,\dot x^j(t)\big)\,\partial_k|_{\gamma(t)}.
+        \leadsto\quad&\frac{D}{dt}X_{\gamma(t)}=\nabla_{\gamma'(t)}X && (\text{covariant derivative})\\
+        &\phantom{\frac{D}{dt}X_{\gamma(t)}}\overset{\varphi}{=}\big(\dot X^k(t)+\Gamma^k_{ij}(t)\,\dot x^i(t)\,X^j(t)\big)\,\partial_k|_{\gamma(t)},\\[0.6em]
+        \leadsto\quad&A(t)=\frac{D}{dt}\gamma'(t) && (\text{acceleration of }\gamma)\\
+        &\phantom{A(t)}\overset{\varphi}{=}\big(\ddot x^k(t)+\Gamma^k_{ij}(t)\,\dot x^i(t)\,\dot x^j(t)\big)\,\partial_k|_{\gamma(t)}.
         \end{aligned}
         $$
-
-        Geodesics on $(M,g)$ = paths with zero acceleration
+        """,
+        lk.gap(),
+        r"""
+        Geodesics on $(\mathcal{M},g)$ are paths with zero acceleration:
 
         $$
         \frac{D}{dt}\gamma'(t)=0\quad\overset{\varphi}{\Longleftrightarrow}\quad\ddot x^k(t)+\Gamma^k_{ij}(t)\,\dot x^i(t)\,\dot x^j(t)=0,\quad\forall\,k=1,\dots,m.
         $$
         """,
+        title="Last time",
         topic="Levi-Civita connection and geodesics",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: recap
+    # references
+    lk.references("Schutz 11.1; Carroll 5.4; Sasane 14.3-14.5")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Schwarzschild geodesics
+    # section
+    lk.section("Geodesic equations in Schwarzschild spacetime")
     return
 
 
@@ -276,30 +293,31 @@ def _(lk, schwarzschild_scene):
     lk.example(
         [
             r"""
-            $M=\mathbb R\times(r_0,+\infty)\times\mathbb S^2$, &nbsp; $\Psi(t,r,p)=(t,r,\phi,\theta)$
+            $\mathcal{M}=\mathbb R\times(r_0,+\infty)\times\mathbb S^2$, &nbsp; $\Psi(t,r,p)=(t,r,\phi,\theta)$.
+
+            For simplicity, restrict to the equator $\phi=\pi/2$ in $\mathbb S^2$.
             """,
-            lk.aside(r"For simplicity: &nbsp; <span class='lk-mark'>$\phi=\pi/2$</span>", r"the equator in $\mathbb S^2$"),
             lk.figure(schwarzschild_scene()),
             r"""
             $$
             \begin{aligned}
-            g_{\mathrm{Sch}}&\overset{\Psi}{=}-\Big(1-\frac{2M}{r}\Big)\,dt\,dt+\frac{dr\,dr}{\big(1-\frac{2M}{r}\big)}+r^2\,d\theta\,d\theta\\
-            g^{-1}_{\mathrm{Sch}}&\overset{\Psi}{=}-\frac{\partial_t\partial_t}{\big(1-\frac{2M}{r}\big)}+\Big(1-\frac{2M}{r}\Big)\,\partial_r\partial_r+\frac{1}{r^2}\,\partial_\theta\partial_\theta
+            g_{\mathrm{Sch}}&\overset{\Psi}{=}-\Big(1-\frac{2M}{r}\Big)\,dt\,dt+\frac{dr\,dr}{\big(1-\frac{2M}{r}\big)}+r^2\,d\theta\,d\theta,\\
+            g^{-1}_{\mathrm{Sch}}&\overset{\Psi}{=}-\frac{\partial_t\partial_t}{\big(1-\frac{2M}{r}\big)}+\Big(1-\frac{2M}{r}\Big)\,\partial_r\partial_r+\frac{1}{r^2}\,\partial_\theta\partial_\theta.
+            \end{aligned}
+            $$
+
+            The only non-zero Christoffel symbols are:
+
+            $$
+            \begin{aligned}
+            \overset{\Psi}{\Longrightarrow}\quad\Gamma^t_{tr}&=\Gamma^t_{rt}=\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)^{-1},&\qquad\Gamma^r_{tt}&=\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big),\\
+            \Gamma^\theta_{r\theta}&=\Gamma^\theta_{\theta r}=\frac1r,&\Gamma^r_{rr}&=-\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)^{-1},\\
+            &&\Gamma^r_{\theta\theta}&=-r\Big(1-\frac{2M}{r}\Big).
             \end{aligned}
             $$
             """,
-            lk.aside(
-                r"""$$
-                \begin{aligned}
-                \overset{\Psi}{\Longrightarrow}\quad\Gamma^t_{tr}&=\Gamma^t_{rt}=\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)^{-1}&\Gamma^r_{tt}&=\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)\\
-                \Gamma^\theta_{r\theta}&=\Gamma^\theta_{\theta r}=\frac1r&\Gamma^r_{rr}&=-\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)^{-1}\\
-                &&\Gamma^r_{\theta\theta}&=-r\Big(1-\frac{2M}{r}\Big)
-                \end{aligned}
-                $$""",
-                "only non-zero<br>Christoffel symbols!",
-            ),
         ],
-        title="Schwarzschild geodesics",
+        title="Schwarzschild Geodesics",
         label="ex-sch",
     )
     return
@@ -311,38 +329,45 @@ def _(lk):
     # consequence: the geodesic equations and their first integrals
     lk.prose(
         r"""
-        Geodesic $\gamma(\tau)\overset{\Psi}{=}\Psi^{-1}\big(t(\tau),r(\tau),\theta(\tau)\big)$
+        For a geodesic $\gamma(\tau)\overset{\Psi}{=}\Psi^{-1}\big(t(\tau),r(\tau),\theta(\tau)\big)$:
 
         $$
         \leadsto\quad\left\lbrace\begin{aligned}
-        &\ddot t+\frac{2M}{r^2}\Big(1-\frac{2M}{r}\Big)^{-1}\dot t\,\dot r=0\\
-        &\ddot\theta+\frac2r\,\dot r\,\dot\theta=0\\
-        &\ddot r+\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)\dot t^2-\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)^{-1}\dot r^2-r\Big(1-\frac{2M}{r}\Big)\dot\theta^2=0
+        &\ddot t+\frac{2M}{r^2}\Big(1-\frac{2M}{r}\Big)^{-1}\dot t\,\dot r=0,\\
+        &\ddot\theta+\frac2r\,\dot r\,\dot\theta=0,\\
+        &\ddot r+\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)\dot t^2-\frac{M}{r^2}\Big(1-\frac{2M}{r}\Big)^{-1}\dot r^2-r\Big(1-\frac{2M}{r}\Big)\dot\theta^2=0,
         \end{aligned}\right.
         $$
 
         $$
         \Longrightarrow\quad\left\lbrace\begin{aligned}
-        &\frac{d}{d\tau}\Big(\Big(1-\frac{2M}{r}\Big)\dot t\Big)=0\\&\qquad\leadsto\quad\frac{d}{d\tau}\big(\underbrace{-g(\partial_t,\gamma'(\tau))}_{E}\big)=0\\
-        &\frac{d}{d\tau}\big(r^2\dot\theta\big)=0\\&\qquad\leadsto\quad\frac{d}{d\tau}\big(\underbrace{g(\partial_\theta,\gamma'(\tau))}_{L}\big)=0\\
+        &\frac{d}{d\tau}\Big(\Big(1-\frac{2M}{r}\Big)\dot t\Big)=0\quad\leadsto\quad\frac{d}{d\tau}\underbrace{\big(-g(\partial_t,\gamma'(\tau))\big)}_{E}=0,\\[10pt]
+        &\frac{d}{d\tau}\big(r^2\dot\theta\big)=0\quad\leadsto\quad\frac{d}{d\tau}\underbrace{\big(g(\partial_\theta,\gamma'(\tau))\big)}_{L}=0,\\[10pt]
         &\frac{d}{d\tau}\Big(-\Big(1-\frac{2M}{r}\Big)\dot t^2+\Big(1-\frac{2M}{r}\Big)^{-1}\dot r^2+r^2\dot\theta^2\Big)=0\\
-        &\qquad\leadsto\quad\frac{d}{d\tau}\big(\underbrace{g(\gamma'(\tau),\gamma'(\tau))}_{\kappa}\big)=0
+        &\qquad\leadsto\quad\frac{d}{d\tau}\underbrace{\big(g(\gamma'(\tau),\gamma'(\tau))\big)}_{\kappa}=0,
         \end{aligned}\right.
         $$
-        """,
-        lk.aside(
-            r"""$$
-            \Longrightarrow\quad\left\lbrace\begin{aligned}
-            \dot t&=\frac{E}{1-\frac{2M}{r}}\\
-            \dot\theta&=\frac{L}{r^2}\\
-            (\dot r)^2&=E^2-\Big(1-\frac{2M}{r}\Big)\Big(\frac{L^2}{r^2}-\kappa\Big)\\
-            &=E^2-1+\frac{2M}{r}-\frac{L^2}{r^2}+\frac{2ML^2}{r^3}
-            \end{aligned}\right.
-            $$""",
-            r"$\kappa=-1$ &nbsp;$\leadsto$&nbsp; timelike geodesic<br><span class='lk-ghost'>$\kappa=-1$ &nbsp;$\leadsto$&nbsp;</span>= free-falling particle",
-            at="last",
-        ),
+
+        $$
+        \Longrightarrow\quad\left\lbrace\begin{aligned}
+        \dot t&=\frac{E}{1-\frac{2M}{r}},\\
+        \dot\theta&=\frac{L}{r^2},\\
+        (\dot r)^2&=E^2-\Big(1-\frac{2M}{r}\Big)\Big(\frac{L^2}{r^2}-\kappa\Big)\\
+        &=E^2-1+\frac{2M}{r}-\frac{L^2}{r^2}+\frac{2ML^2}{r^3}.
+        \end{aligned}\right.
+        $$
+
+        Here $\kappa=-1$ corresponds to a timelike geodesic (a free-falling particle).
+        """
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Newtonian orbits
+    # section
+    lk.section("Comparison with Newtonian orbits")
     return
 
 
@@ -352,29 +377,30 @@ def _(lk, newton_scene):
     # lead-in: Newtonian orbits
     lk.prose(
         r"""
-        Compare with Newtonian orbits (in Galilean spacetime)
+        Compare with Newtonian orbits in Galilean spacetime:
 
-        > $\leadsto$ &nbsp; spherically symmetric inertial source of radius $r_0$ and mass $M$
+        > $\leadsto$ &nbsp; spherically symmetric inertial source of radius $r_0$ and mass $M$,
 
-        > $\leadsto$ &nbsp; $\sigma(\tau)$ history of its center of mass
+        > $\leadsto$ &nbsp; $\sigma(\tau)$ history of its center of mass,
 
-        > $\leadsto$ &nbsp; $\gamma(\tau)$ particle of mass $m$
+        > $\leadsto$ &nbsp; $\gamma(\tau)$ particle of mass $m$,
 
-        > $\Longrightarrow$ &nbsp; $\displaystyle m\,\gamma''(\tau)=-Mm\,\frac{\gamma(\tau)-\sigma(\tau)}{\|\gamma(\tau)-\sigma(\tau)\|^3}=F(\gamma(\tau))$
+        > $\Longrightarrow$ &nbsp; $\displaystyle m\,\gamma''(\tau)=-Mm\,\frac{\gamma(\tau)-\sigma(\tau)}{\|\gamma(\tau)-\sigma(\tau)\|^3}=F(\gamma(\tau)).$
         """,
         lk.figure(newton_scene()),
-        r"$\gamma(\tau)=(\tau,r(\tau),\theta(\tau))$",
-        lk.aside(
-            r"""$$
-            \Longrightarrow\quad\left\lbrace\begin{aligned}
-            \dot\tau&=1\\
-            \dot\theta&=\frac{\mk{L}}{r^2}\\
-            (\dot r)^2&=2\mk{\mathcal E}+\frac{2M}{r}-\frac{L^2}{r^2}
-            \end{aligned}\right.
-            $$""",
-            [(2, r"$L$ = angular momentum"), (3, r"$\mathcal E$ = energy")],
-            rows=3,
-        ),
+        r"""
+        Writing $\gamma(\tau)=(\tau,r(\tau),\theta(\tau))$:
+
+        $$
+        \Longrightarrow\quad\left\lbrace\begin{aligned}
+        \dot\tau&=1,\\
+        \dot\theta&=\frac{L}{r^2},\\
+        (\dot r)^2&=2\mathcal{E}+\frac{2M}{r}-\frac{L^2}{r^2}
+        \end{aligned}\right.
+        $$
+
+        ($L$ = angular momentum, $\mathcal{E}$ = energy).
+        """,
     )
     return
 
@@ -385,12 +411,12 @@ def _(lk):
     # remark: conservation of energy and angular momentum
     lk.remark(
         r"""
-        The two final equations are just conservation of energy and angular momentum
+        The two final equations are just conservation of energy and angular momentum:
 
         $$
         \begin{aligned}
-        \text{Newton:}\quad&L=r^2\dot\theta,\quad\mathcal E=\underbrace{\tfrac12\big((\dot r)^2+r^2\dot\theta^2\big)}_{\footnotesize\text{kinetic}}\underbrace{-\frac{M}{r}}_{\mathclap{\footnotesize\text{potential}}}\\[0.6em]
-        \text{Schwarzschild:}\quad&L=r^2\dot\theta,\quad\underbrace{\frac{E^2-1}{2}}_{=\,\mathcal E}=\tfrac12\big((\dot r)^2+r^2\dot\theta^2\big)-\frac{M}{r}\underbrace{-\frac{ML^2}{r^3}}_{\footnotesize\begin{matrix}\text{relativistic}\\\text{correction}\end{matrix}}.
+        \text{Newton:}\quad&L=r^2\dot\theta,\quad\mathcal{E}=\underbrace{\tfrac12\big((\dot r)^2+r^2\dot\theta^2\big)}_{\footnotesize\text{kinetic}}\underbrace{-\frac{M}{r}}_{\mathclap{\footnotesize\text{potential}}},\\[0.6em]
+        \text{Schwarzschild:}\quad&L=r^2\dot\theta,\quad\underbrace{\frac{E^2-1}{2}}_{=\,\mathcal{E}}=\tfrac12\big((\dot r)^2+r^2\dot\theta^2\big)-\frac{M}{r}\underbrace{-\frac{ML^2}{r^3}}_{\mathclap{\footnotesize\begin{matrix}\text{relativistic}\\\text{correction}\end{matrix}}}.
         \end{aligned}
         $$
 
@@ -401,20 +427,28 @@ def _(lk):
 
 
 @app.cell(hide_code=True)
+def _(lk):
+    # module: orbits
+    # section
+    lk.section("Orbits, precession, and bending of light")
+    return
+
+
+@app.cell(hide_code=True)
 def _(e_s, lk, newton_orbit):
     # module: orbits
     # orbit equation, Newton
     lk.prose(
         r"""
-        Orbit equation: &nbsp; $r=r(\theta)$
+        Orbit equation: &nbsp; $r=r(\theta)\;\Longrightarrow\;\dot r=\dfrac{dr}{d\theta}\,\dot\theta=\dfrac{dr}{d\theta}\,\dfrac{L}{r^2}$.
 
-        > $\Longrightarrow$ &nbsp; $\displaystyle\dot r=\frac{dr}{d\theta}\,\dot\theta=\frac{dr}{d\theta}\,\frac{L}{r^2}$
+        Newton:
 
         $$
         \begin{aligned}
-        \text{Newton:}\quad&\frac{L^2}{r^4}\Big(\frac{dr}{d\theta}\Big)^2=2\mathcal E+\frac{2M}{r}-\frac{L^2}{r^2}\\
-        \Longrightarrow\quad&r(\theta)=\frac{L^2/M}{1+e\cos(\theta-\theta_0)},\qquad e^2=1+\frac{2\mathcal EL^2}{M^2}\\
-        &\leadsto\quad\begin{cases}\text{ellipse},&\text{if }0<e<1,\\\text{parabola},&\text{if }e=1,\\\text{hyperbola},&\text{if }e>1\end{cases}
+        &\frac{L^2}{r^4}\Big(\frac{dr}{d\theta}\Big)^2=2\mathcal{E}+\frac{2M}{r}-\frac{L^2}{r^2}\\[4pt]
+        &\Longrightarrow\quad r(\theta)=\frac{L^2/M}{1+e\cos(\theta-\theta_0)},\qquad e^2=1+\frac{2\mathcal{E}L^2}{M^2}\\[4pt]
+        &\leadsto\quad\begin{cases}\text{ellipse},&\text{if }0\leq e<1,\\\text{parabola},&\text{if }e=1,\\\text{hyperbola},&\text{if }e>1.\end{cases}
         \end{aligned}
         $$
         """,
@@ -429,16 +463,18 @@ def _(lk, ml_s, precessing_orbit):
     # orbit equation, Schwarzschild: perihelion precession
     lk.prose(
         r"""
+        Schwarzschild:
+
         $$
         \begin{aligned}
-        \text{Schwarzschild:}\quad&\frac{L^2}{r^4}\Big(\frac{dr}{d\theta}\Big)^2=\underbrace{E^2-1}_{2\mathcal E}+\frac{2M}{r}-\frac{L^2}{r^2}+\underbrace{\frac{2ML^2}{r^3}}_{\footnotesize\begin{matrix}\text{relativistic}\\\text{correction}\end{matrix}}\\
-        \Longrightarrow\quad&r(\theta)\approx\frac{L^2/M}{1+e\cos\big(\theta-\theta_0-\frac{3M^2}{L^2}\theta\big)},\qquad\text{for }2M\ll r(\theta)\\
-        &\leadsto\quad\begin{cases}\text{“ellipses” with precessing major and minor axes},&\text{if }0<e<1,\\\text{open orbits},&\text{if }e\geq1\end{cases}
+        &\frac{L^2}{r^4}\Big(\frac{dr}{d\theta}\Big)^2=\underbrace{E^2-1}_{2\mathcal{E}}+\frac{2M}{r}-\frac{L^2}{r^2}+\underbrace{\frac{2ML^2}{r^3}}_{\mathclap{\footnotesize\begin{matrix}\text{relativistic}\\\text{correction}\end{matrix}}}\\[1.6em]
+        &\Longrightarrow\quad r(\theta)\approx\frac{L^2/M}{1+e\cos\big(\theta-\theta_0-\frac{3M^2}{L^2}\theta\big)},\qquad\text{for }2M\ll r(\theta)\\[4pt]
+        &\leadsto\quad\begin{cases}\text{“ellipses” with precessing major and minor axes},&\text{if }0<e<1,\\\text{open orbits},&\text{if }e\geq1.\end{cases}
         \end{aligned}
         $$
         """,
         lk.interactive(precessing_orbit(ml_s.value), controls=[ml_s]),
-        lk.aside(r"$\leadsto$ &nbsp; for each cycle, the axes rotate by &nbsp; $\mk{\Delta\theta\approx6\pi\,\dfrac{M^2}{L^2}}$", "perihelion precession"),
+        r"$\leadsto$ &nbsp; for each cycle, the axes rotate by $\Delta\theta\approx 6\pi\,\dfrac{M^2}{L^2}$ (perihelion precession).",
     )
     return
 
@@ -449,23 +485,23 @@ def _(light_rays, lk, me_s):
     # lightlike orbits: bending of light
     lk.prose(
         r"""
-        Lightlike orbits:
+        Lightlike orbits ($\kappa=0$):
 
         $$
-        \frac{L^2}{r^4}\Big(\frac{dr}{d\theta}\Big)^2=E^2-\frac{L^2}{r^2}+\frac{2ML^2}{r^3}\qquad(\kappa=0),
+        \begin{aligned}
+        &\frac{L^2}{r^4}\Big(\frac{dr}{d\theta}\Big)^2=E^2-\frac{L^2}{r^2}+\frac{2ML^2}{r^3}\\[4pt]
+        &\Longrightarrow\quad r(\theta)\approx\frac{L/E}{\sin(\theta)+\frac{ME}{L}\big(1+\cos(\theta)^2\big)},\qquad\text{for }M\ll r(\theta).
+        \end{aligned}
         $$
-        """,
-        lk.aside(
-            r"$$\Longrightarrow\quad\mk{r(\theta)\approx\frac{L/E}{\sin(\theta)+\frac{ME}{L}\big(1+\cos(\theta)^2\big)}},\qquad\text{for }M\ll r(\theta),$$",
-            r"for $M=0$, $r(\theta)={\large\tfrac{L/E}{\sin(\theta)}}$<br>is a straight line",
-        ),
-        r"""
+
+        For $M=0$, $r(\theta)=\dfrac{L/E}{\sin(\theta)}$ is a straight line.
+
         $$
         \leadsto\quad r\to+\infty\quad\Longleftrightarrow\quad\theta\approx-\frac{2ME}{L}\quad\text{or}\quad\theta\approx\pi+\frac{2ME}{L}.
         $$
         """,
         lk.interactive(light_rays(me_s.value), controls=[me_s]),
-        r"$\leadsto$ &nbsp; light rays bend towards the star by an angle &nbsp; $\alpha\approx{\large\tfrac{4ME}{L}}$",
+        r"$\leadsto$ &nbsp; light rays bend towards the star by an angle $\alpha\approx{\large\tfrac{4ME}{L}}$.",
     )
     return
 
@@ -475,10 +511,8 @@ def _(lk):
     # module: orbits
     # remark: first tests of GR
     lk.remark(
-        f"""
-        The {lk.gloss("explanation", "1915")} of Mercury's perihelion precession
-
-        and the {lk.gloss("observation", "1919")} of light bending by the Sun were the first experimental tests of GR!
+        r"""
+        The explanation of Mercury's perihelion precession (1915) and the observation of light bending by the Sun (1919) were the first experimental tests of GR!
         """
     )
     return

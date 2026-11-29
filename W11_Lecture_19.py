@@ -160,16 +160,28 @@ def _(lk):
     # recap
     lk.recap(
         r"""
-        $\gamma(t)\overset{\varphi}{=}\varphi^{-1}\big(x^k(t)\,e_k\big)\overset{\tilde\varphi}{=}\tilde\varphi^{-1}\big(\tilde x^l(t)\,e_l\big)$
+        $\gamma(t)\overset{\varphi}{=}\varphi^{-1}\big(x^k(t)\,e_k\big)\overset{\tilde\varphi}{=}\tilde\varphi^{-1}\big(\tilde x^l(t)\,e_l\big)$,
 
-        $X_{\gamma(t)}\overset{\varphi}{=}X^k(t)\,\partial_k|_{\gamma(t)}\overset{\tilde\varphi}{=}\tilde X^l(t)\,\tilde\partial_l|_{\gamma(t)}$
+        $X_{\gamma(t)}\overset{\varphi}{=}X^k(t)\,\partial_k|_{\gamma(t)}\overset{\tilde\varphi}{=}\tilde X^l(t)\,\tilde\partial_l|_{\gamma(t)}$.
 
-        > $\displaystyle\begin{aligned}\leadsto\quad\frac{D}{dt}X_{\gamma(t)}&\overset{\varphi}{=}\big(\dot X^k(t)+\dot x^i(t)\,X^j(t)\,\Gamma^k_{ij}(t)\big)\,\partial_k|_{\gamma(t)}\\&\overset{\tilde\varphi}{=}\big(\dot{\tilde X}{}^l(t)+\dot{\tilde x}{}^m(t)\,\tilde X^n(t)\,\tilde\Gamma^l_{mn}(t)\big)\,\tilde\partial_l|_{\gamma(t)}\end{aligned}$
+        > $$
+        > \begin{aligned}
+        > \leadsto\quad\frac{D}{dt}X_{\gamma(t)}&\overset{\varphi}{=}\big(\dot X^k(t)+\dot x^i(t)\,X^j(t)\,\Gamma^k_{ij}(t)\big)\,\partial_k|_{\gamma(t)}\\
+        > &\overset{\tilde\varphi}{=}\big(\dot{\tilde X}{}^l(t)+\dot{\tilde x}{}^m(t)\,\tilde X^n(t)\,\tilde\Gamma^l_{mn}(t)\big)\,\tilde\partial_l|_{\gamma(t)},
+        > \end{aligned}
+        > $$
 
-        > $\displaystyle\begin{alignedat}{2}\Longleftrightarrow\quad\tilde x&=\tilde\varphi\circ\varphi^{-1}(x)&\qquad\dot{\tilde x}{}^l&=\frac{\partial\tilde x^l}{\partial x^k}\,\dot x^k\\[0.4em]\tilde X^l&=\frac{\partial\tilde x^l}{\partial x^k}\,X^k&\dot{\tilde X}{}^l&=\frac{\partial\tilde x^l}{\partial x^k}\,\dot X^k+\underbrace{\frac{\partial^2\tilde x^l}{\partial x^i\partial x^j}\,X^i\dot x^j}_{\footnotesize\text{non-tensorial}}\\[0.4em]\tilde\partial_l&=\frac{\partial x^k}{\partial\tilde x^l}\,\partial_k&\Gamma^k_{ij}&=\frac{\partial x^k}{\partial\tilde x^l}\,\tilde\Gamma^l_{mn}\,\frac{\partial\tilde x^m}{\partial x^i}\,\frac{\partial\tilde x^n}{\partial x^j}+\underbrace{\frac{\partial x^k}{\partial\tilde x^l}\,\frac{\partial^2\tilde x^l}{\partial x^i\partial x^j}}_{\footnotesize\text{non-tensorial}}\end{alignedat}$
+        > $$
+        > \begin{alignedat}{2}
+        > \Longleftrightarrow\quad\tilde x&=\tilde\varphi\circ\varphi^{-1}(x),&\qquad\dot{\tilde x}{}^l&=\frac{\partial\tilde x^l}{\partial x^k}\,\dot x^k,\\[0.4em]
+        > \tilde X^l&=\frac{\partial\tilde x^l}{\partial x^k}\,X^k,&\dot{\tilde X}{}^l&=\frac{\partial\tilde x^l}{\partial x^k}\,\dot X^k+\underbrace{\frac{\partial^2\tilde x^l}{\partial x^i\partial x^j}\,X^i\dot x^j}_{\footnotesize\text{non-tensorial}},\\[0.4em]
+        > \tilde\partial_l&=\frac{\partial x^k}{\partial\tilde x^l}\,\partial_k,&\Gamma^k_{ij}&=\frac{\partial x^k}{\partial\tilde x^l}\,\tilde\Gamma^l_{mn}\,\frac{\partial\tilde x^m}{\partial x^i}\,\frac{\partial\tilde x^n}{\partial x^j}+\underbrace{\frac{\partial x^k}{\partial\tilde x^l}\,\frac{\partial^2\tilde x^l}{\partial x^i\partial x^j}}_{\footnotesize\text{non-tensorial}}.
+        > \end{alignedat}
+        > $$
 
-        > $\Longrightarrow$ &nbsp; Christoffel symbols are not components of tensors on $M$.
+        > $\Longrightarrow$ &nbsp; Christoffel symbols are not components of tensors on $\mathcal{M}$.
         """,
+        title="Last time",
         topic="Covariant derivatives on manifolds",
     )
     return
@@ -178,16 +190,16 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: recap
-    # goals
-    lk.goals("Connections on manifolds", title="In this lecture")
+    # references
+    lk.references("Schutz 5.4, 6.3-6.4; Carroll 3.2-3.4; Sasane 6.1-6.4, 7.1-7.2, 8.1-8.3")
     return
 
 
 @app.cell(hide_code=True)
 def _(lk):
-    # module: recap
-    # references
-    lk.references("Schutz 5.4, 6.3–6.4; Carroll 3.2–3.4; Sasane 6.1–6.4, 7.1–7.2, 8.1–8.3")
+    # module: connections
+    # section
+    lk.section("Connections on manifolds")
     return
 
 
@@ -197,29 +209,26 @@ def _(lk):
     # definition: connection
     lk.definition(
         [
-            r"A **connection** on $M$ is an operator",
-            lk.aside(
-                r"""$$
-                \begin{aligned}
-                \nabla:\Gamma(TM)\times\Gamma(TM)&\longrightarrow\Gamma(TM)\\
-                (X,Y)&\longmapsto\mk{\nabla_XY},
-                \end{aligned}
-                $$""",
-                r"derivative of $Y$<br>in the direction of $X$",
-            ),
-            r"satisfying:",
-            lk.aside(
-                r"> i) &nbsp; $\nabla_{fX+gY}Z=f\,\nabla_XZ+g\,\nabla_YZ$ &nbsp; $\forall\,X,Y,Z\in\Gamma(TM)$, &nbsp; $\forall\,f,g\in C^\infty(M,\mathbb R)$",
-                r"$C^\infty(M,\mathbb R)$-linearity",
-            ),
-            lk.aside(
-                r"> ii) &nbsp; $\nabla_X(aY+bZ)=a\,\nabla_XY+b\,\nabla_XZ$ &nbsp; $\forall\,X,Y,Z\in\Gamma(TM)$, &nbsp; $\forall\,a,b\in\mathbb R$",
-                r"$\mathbb R$-linearity",
-            ),
-            lk.aside(
-                r"> iii) &nbsp; $\nabla_X(fY)=X(f)\,Y+f\,\nabla_XY$ &nbsp; $\forall\,X,Y\in\Gamma(TM)$, &nbsp; $\forall\,f\in C^\infty(M,\mathbb R)$",
-                r"Leibniz rule",
-            ),
+            r"A **connection** on $\mathcal{M}$ is an operator",
+            r"""
+            $$
+            \begin{aligned}
+            \nabla:\Gamma(T\mathcal{M})\times\Gamma(T\mathcal{M})&\longrightarrow\Gamma(T\mathcal{M}),\\
+            (X,Y)&\longmapsto\nabla_XY, && (\text{derivative of } Y \text{ in the direction of } X)
+            \end{aligned}
+            $$
+            """,
+            r"satisfying",
+            r"""
+            $$
+            \begin{aligned}
+            \text{i)}\quad &\nabla_{fX+gY}Z=f\,\nabla_XZ+g\,\nabla_YZ, && (C^\infty(\mathcal{M},\mathbb R)\text{-linearity})\\[6pt]
+            \text{ii)}\quad &\nabla_X(aY+bZ)=a\,\nabla_XY+b\,\nabla_XZ, && (\mathbb R\text{-linearity})\\[6pt]
+            \text{iii)}\quad &\nabla_X(fY)=X(f)\,Y+f\,\nabla_XY, && (\text{Leibniz rule})
+            \end{aligned}
+            $$
+            """,
+            r"for all $X,Y,Z\in\Gamma(T\mathcal{M})$, $f,g\in C^\infty(\mathcal{M},\mathbb R)$, and $a,b\in\mathbb R$.",
         ],
         label="def-connection",
     )
@@ -232,21 +241,28 @@ def _(lk):
     # consequence: Christoffel symbols of a connection
     lk.prose(
         r"""
-        $X\overset{\varphi}{=}X^i\,\partial_i$, &nbsp; $Y\overset{\varphi}{=}Y^j\,\partial_j$
+        In a chart $\varphi$, write $X\overset{\varphi}{=}X^i\,\partial_i$ and $Y\overset{\varphi}{=}Y^j\,\partial_j$:
 
-        > $\displaystyle\begin{aligned}\Longrightarrow\quad\nabla_XY&\overset{\varphi}{=}(\nabla_XY)^k\,\partial_k=\nabla_{X^i\partial_i}(Y^j\,\partial_j)=X^i\,\nabla_{\partial_i}(Y^j\,\partial_j)\\&=(X^i\,\partial_iY^j)\,\partial_j+X^iY^j\,\nabla_{\partial_i}\partial_j\end{aligned}$
-        """,
-        lk.aside(
-            r"> $\Longrightarrow$ &nbsp; $\nabla_{\partial_i}\partial_j=\mk{\Gamma^k_{ij}\,\partial_k}$",
-            r"$C^\infty(M,\mathbb R)$-linear combination<br>of coordinate basis vector fields",
-        ),
-        r"""
-        Under a change of charts &nbsp; $\partial_i={\large\tfrac{\partial\tilde x^k}{\partial x^i}}\,\tilde\partial_k$
+        > $$
+        > \begin{aligned}
+        > \Longrightarrow\quad\nabla_XY&\overset{\varphi}{=}(\nabla_XY)^k\,\partial_k=\nabla_{X^i\partial_i}(Y^j\,\partial_j)=X^i\,\nabla_{\partial_i}(Y^j\,\partial_j)\\
+        > &=(X^i\,\partial_iY^j)\,\partial_j+X^iY^j\,\nabla_{\partial_i}\partial_j.
+        > \end{aligned}
+        > $$
 
-        > $\displaystyle\begin{alignedat}{2}\Longrightarrow\quad&\nabla_{\partial_i}\partial_j=\nabla_{\frac{\partial\tilde x^k}{\partial x^i}\tilde\partial_k}\Big(\frac{\partial\tilde x^l}{\partial x^j}\,\tilde\partial_l\Big)\\\Longrightarrow\quad&\Gamma^k_{ij}=\frac{\partial x^k}{\partial\tilde x^l}\,\tilde\Gamma^l_{mn}\,\frac{\partial\tilde x^m}{\partial x^i}\,\frac{\partial\tilde x^n}{\partial x^j}+\frac{\partial x^k}{\partial\tilde x^l}\,\frac{\partial^2\tilde x^l}{\partial x^i\partial x^j}\end{alignedat}$
+        > $\Longrightarrow$ &nbsp; $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\,\partial_k$, a $C^\infty(\mathcal{M},\mathbb R)$-linear combination of coordinate basis vector fields.
+
+        Under a change of charts, $\partial_i={\large\tfrac{\partial\tilde x^k}{\partial x^i}}\,\tilde\partial_k$:
+
+        > $$
+        > \begin{aligned}
+        > &\Longrightarrow\quad\nabla_{\partial_i}\partial_j=\nabla_{\frac{\partial\tilde x^k}{\partial x^i}\tilde\partial_k}\Big(\frac{\partial\tilde x^l}{\partial x^j}\,\tilde\partial_l\Big)\\[4pt]
+        > &\Longrightarrow\quad\Gamma^k_{ij}=\frac{\partial x^k}{\partial\tilde x^l}\,\tilde\Gamma^l_{mn}\,\frac{\partial\tilde x^m}{\partial x^i}\,\frac{\partial\tilde x^n}{\partial x^j}+\frac{\partial x^k}{\partial\tilde x^l}\,\frac{\partial^2\tilde x^l}{\partial x^i\partial x^j}.
+        > \end{aligned}
+        > $$
 
         > > $\leadsto$ &nbsp; Christoffel symbols are components of connections on manifolds!
-        """,
+        """
     )
     return
 
@@ -257,11 +273,19 @@ def _(lk):
     # remark: covariant derivatives along paths
     lk.remark(
         r"""
-        Connections define covariant derivatives along paths
+        Connections define covariant derivatives along paths:
 
-        > For $X\in\Gamma(TM)$ along a path $\gamma(t)$: &nbsp; ${\large\tfrac{D}{dt}}X_{\gamma(t)}=\nabla_{\gamma'(t)}X$
+        > For $X\in\Gamma(T\mathcal{M})$ along a path $\gamma(t)$, ${\large\tfrac{D}{dt}}X_{\gamma(t)}=\nabla_{\gamma'(t)}X$.
         """
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Levi-Civita connection
+    # section
+    lk.section("The Levi-Civita connection")
     return
 
 
@@ -271,14 +295,18 @@ def _(lk):
     # theorem: Levi-Civita connection
     lk.theorem(
         [
+            r"Given a metric field $g\in\Gamma(T\mathcal{M}^0_2)$, there exists a unique connection $\nabla:\Gamma(T\mathcal{M})\times\Gamma(T\mathcal{M})\longrightarrow\Gamma(T\mathcal{M})$ such that",
             r"""
-            Given a metric field $g\in\Gamma(TM^0_2)$, there exists<br>a unique connection $\nabla:\Gamma(TM)\times\Gamma(TM)\longrightarrow\Gamma(TM)$ such that
+            $$
+            \begin{aligned}
+            \text{i)}\quad &X\big(g(Y,Z)\big)=g(\nabla_XY,Z)+g(Y,\nabla_XZ), && (\text{compatible with } g)\\[6pt]
+            \text{ii)}\quad &(\nabla_XY-\nabla_YX)\,f=X(Y(f))-Y(X(f)), && (\text{torsion-free})
+            \end{aligned}
+            $$
             """,
-            lk.aside(r"> • &nbsp; $X\big(g(Y,Z)\big)=g(\nabla_XY,Z)+g(Y,\nabla_XZ)$", r"$\nabla$ is “compatible with $g$”"),
-            lk.aside(r"> • &nbsp; $(\nabla_XY-\nabla_YX)\,f=X(Y(f))-Y(X(f))$", r"$\nabla$ is “torsion-free”"),
-            r"> $\forall\,X,Y,Z\in\Gamma(TM)$, &nbsp; $\forall\,f\in C^\infty(M,\mathbb R)$",
+            r"for all $X,Y,Z\in\Gamma(T\mathcal{M})$ and $f\in C^\infty(\mathcal{M},\mathbb R)$.",
         ],
-        title="Levi-Civita connection",
+        title="Levi-Civita Connection",
         label="thm-levi-civita",
     )
     return
@@ -290,15 +318,15 @@ def _(lk):
     # proof
     lk.proof(
         r"""
-        In a chart, take $X=\partial_i$, $Y=\partial_j$, $Z=\partial_k$
+        In a chart, take $X=\partial_i$, $Y=\partial_j$, $Z=\partial_k$:
 
-        > • &nbsp; $\partial_ig_{jk}=g(\Gamma^l_{ij}\,\partial_l,\partial_k)+g(\partial_j,\Gamma^l_{ik}\,\partial_l)=g_{lk}\,\Gamma^l_{ij}+g_{jl}\,\Gamma^l_{ik}$
+        > • &nbsp; $(\Gamma^k_{ij}-\Gamma^k_{ji})\,\partial_kf=\partial_i(\partial_jf)-\partial_j(\partial_if)=0$ &nbsp; $\Longleftrightarrow$ &nbsp; $\Gamma^k_{ij}=\Gamma^k_{ji}$.
 
-        > > $\leadsto$ &nbsp; $(i,j,k)+(j,i,k)-(k,i,j)$ &nbsp; $\times\,g^{kl}$
+        > • &nbsp; $\partial_ig_{jk}=g(\Gamma^m_{ij}\,\partial_m,\partial_k)+g(\partial_j,\Gamma^m_{ik}\,\partial_m)=g_{mk}\,\Gamma^m_{ij}+g_{jm}\,\Gamma^m_{ik}$.
 
-        > • &nbsp; $(\Gamma^k_{ij}-\Gamma^k_{ji})\,\partial_kf=\partial_i(\partial_jf)-\partial_j(\partial_if)=0$ &nbsp; $\Longleftrightarrow$ &nbsp; $\Gamma^k_{ij}=\Gamma^k_{ji}$
+        > > $\leadsto$ &nbsp; $(i,l,j)+(j,i,l)-(l,i,j)$ &nbsp; $\times\,{\large\tfrac12}\,g^{kl}$
 
-        > > $\Longrightarrow$ &nbsp; $\Gamma^k_{ij}={\large\tfrac12}\,g^{kl}\,(\partial_ig_{lj}+\partial_jg_{il}-\partial_lg_{ij})$
+        > > $\Longrightarrow$ &nbsp; $\Gamma^k_{ij}={\large\tfrac12}\,g^{kl}\,(\partial_ig_{lj}+\partial_jg_{il}-\partial_lg_{ij})$.
         """
     )
     return
@@ -308,7 +336,7 @@ def _(lk):
 def _(lk):
     # module: Levi-Civita connection
     # after the proof: what it shows
-    lk.prose(r"$\leadsto$ &nbsp; this proves uniqueness; existence: this $\Gamma$ satisfies both properties")
+    lk.prose(r"$\leadsto$ &nbsp; this proves uniqueness; for existence, this $\Gamma$ satisfies both properties.")
     return
 
 
@@ -318,18 +346,29 @@ def _(lk):
     # example: the sphere
     lk.example(
         r"""
-        $M=\mathbb S^2$, &nbsp; $g_{\mathbb S^2}\overset{\psi}{=}d\phi\otimes d\phi+(\sin\phi)^2\,d\theta\otimes d\theta=\begin{bmatrix}1&0\\0&(\sin\phi)^2\end{bmatrix}$
+        On $\mathcal{M}=\mathbb S^2$:
 
-        <span class="lk-ghost">$M=\mathbb S^2$, &nbsp; </span>$g^{-1}_{\mathbb S^2}\overset{\psi}{=}\partial_\phi\otimes\partial_\phi+(\sin\phi)^{-2}\,\partial_\theta\otimes\partial_\theta=\begin{bmatrix}1&0\\0&(\sin\phi)^{-2}\end{bmatrix}$
+        $$
+        \begin{aligned}
+        g_{\mathbb S^2}&\overset{\psi}{=}d\phi\otimes d\phi+(\sin\phi)^2\,d\theta\otimes d\theta=\begin{bmatrix}1&0\\0&(\sin\phi)^2\end{bmatrix},\\[6pt]
+        g^{-1}_{\mathbb S^2}&\overset{\psi}{=}\partial_\phi\otimes\partial_\phi+(\sin\phi)^{-2}\,\partial_\theta\otimes\partial_\theta=\begin{bmatrix}1&0\\0&(\sin\phi)^{-2}\end{bmatrix},\\[8pt]
+        \Longrightarrow\quad\Gamma^\phi_{ij}&=\tfrac12\,g^{\phi\phi}(\partial_ig_{\phi j}+\partial_jg_{i\phi}-\partial_\phi g_{ij})=\begin{bmatrix}0&0\\0&-\sin\phi\cos\phi\end{bmatrix},\\[6pt]
+        \Longrightarrow\quad\Gamma^\theta_{ij}&=\tfrac12\,g^{\theta\theta}(\partial_ig_{\theta j}+\partial_jg_{i\theta}-\partial_\theta g_{ij})=\begin{bmatrix}0&\cot\phi\\\cot\phi&0\end{bmatrix}.
+        \end{aligned}
+        $$
 
-        <span class="lk-ghost">$M=\mathbb S^2$, &nbsp; </span>$\Longrightarrow$ &nbsp; $\Gamma^\phi_{ij}={\large\tfrac12}\,g^{\phi\phi}(\partial_ig_{\phi j}+\partial_jg_{i\phi}-\partial_\phi g_{ij})=\begin{bmatrix}0&0\\0&-\sin\phi\cos\phi\end{bmatrix}$
-
-        <span class="lk-ghost">$M=\mathbb S^2$, &nbsp; </span>$\Longrightarrow$ &nbsp; $\Gamma^\theta_{ij}={\large\tfrac12}\,g^{\theta\theta}(\partial_ig_{\theta j}+\partial_jg_{i\theta}-\partial_\theta g_{ij})=\begin{bmatrix}0&\cot\phi\\\cot\phi&0\end{bmatrix}$
-
-        <span class="lk-ghost">$M=\mathbb S^2$, &nbsp; </span>$\leadsto$ &nbsp; $\nabla_{\partial_\phi}\partial_\phi=0$, &nbsp; $\nabla_{\partial_\theta}\partial_\theta=-\sin\phi\cos\phi\,\partial_\phi$, &nbsp; $\nabla_{\partial_\phi}\partial_\theta=\nabla_{\partial_\theta}\partial_\phi=\cot\phi\,\partial_\theta$
+        $\leadsto$ &nbsp; $\nabla_{\partial_\phi}\partial_\phi=0$, &nbsp; $\nabla_{\partial_\theta}\partial_\theta=-\sin\phi\cos\phi\,\partial_\phi$, &nbsp; $\nabla_{\partial_\phi}\partial_\theta=\nabla_{\partial_\theta}\partial_\phi=\cot\phi\,\partial_\theta$.
         """,
         label="ex-sphere-christoffel",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: geodesics
+    # section
+    lk.section("Geodesics")
     return
 
 
@@ -340,22 +379,23 @@ def _(lk, phi0_s):
     lk.module(
         lk.definition(
             [
-                r"Given a path $\gamma$ on $M$, its **acceleration** is the vector field along $\gamma$ given by",
-                lk.aside(
-                    r"""$$
-                    \begin{aligned}
-                    A_{\gamma(t)}&=\frac{D}{dt}\gamma'(t)=\mk{\nabla_{\gamma'(t)}X}\\
-                    &\overset{\varphi}{=}\big(\ddot x^k(t)+\dot x^i(t)\,\dot x^j(t)\,\Gamma^k_{ij}(t)\big)\,\partial_k|_{\gamma(t)}.
-                    \end{aligned}
-                    $$""",
-                    [(1, r"where $\gamma$ is an integral<br>curve of $X\in\Gamma(TM)$")],
-                    rows=2,
-                ),
-                r"A **geodesic** is a path with zero acceleration",
-                lk.aside(
-                    r"$$\frac{D}{dt}\gamma'(t)=0\quad\overset{\varphi}{\Longleftrightarrow}\quad\mk{\ddot x^k+\dot x^i\dot x^j\,\Gamma^k_{ij}=0\quad\forall\,k}.$$",
-                    r"non-linear 2nd order<br>system of ODEs",
-                ),
+                r"Given a path $\gamma$ on $\mathcal{M}$, its **acceleration** is the vector field along $\gamma$ given by",
+                r"""
+                $$
+                \begin{aligned}
+                A_{\gamma(t)}&=\frac{D}{dt}\gamma'(t)=\nabla_{\gamma'(t)}X\\
+                &\overset{\varphi}{=}\big(\ddot x^k(t)+\dot x^i(t)\,\dot x^j(t)\,\Gamma^k_{ij}(t)\big)\,\partial_k|_{\gamma(t)},
+                \end{aligned}
+                $$
+                """,
+                r"where $\gamma$ is an integral curve of $X\in\Gamma(T\mathcal{M})$.",
+                r"A **geodesic** is a path with zero acceleration:",
+                r"""
+                $$
+                \frac{D}{dt}\gamma'(t)=0\quad\overset{\varphi}{\Longleftrightarrow}\quad\ddot x^k+\dot x^i\dot x^j\,\Gamma^k_{ij}=0\quad\forall\,k
+                $$
+                """,
+                r"(non-linear 2nd order system of ODEs).",
             ],
             label="def-geodesic",
         ),
@@ -369,10 +409,7 @@ def _(lk):
     # module: geodesics
     # comment: geodesics as a family of paths
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; they form a special family of paths on Riemannian / <span class='lk-mark'>Lorentzian</span> manifolds",
-            r"particles / photons<br>(if timelike / lightlike)",
-        )
+        r"$\leadsto$ &nbsp; they form a special family of paths on Riemannian / Lorentzian manifolds (particles / photons if timelike / lightlike).",
     )
     return
 
@@ -381,9 +418,9 @@ def _(lk):
 def _(lk):
     # module: geodesics
     # theorem: g(γ', γ') is constant along a geodesic
-    lk.theorem(
+    lk.proposition(
         r"""
-        If $\gamma$ is a geodesic then
+        If $\gamma$ is a geodesic, then
 
         $$
         g_{\gamma(t)}\big(\gamma'(t),\gamma'(t)\big)=\text{constant along }\gamma.
@@ -400,13 +437,19 @@ def _(lk):
     # proof
     lk.proof(
         r"""
-        For any $X_{\gamma(t)}$, $Y_{\gamma(t)}$ vector fields along $\gamma(t)$
+        For any vector fields $X_{\gamma(t)}$, $Y_{\gamma(t)}$ along $\gamma(t)$,
 
-        > $g_{\gamma(t)}(X_{\gamma(t)},Y_{\gamma(t)})\overset{\varphi}{=}g_{ij}(t)\,X^i(t)\,Y^j(t)$
+        > $g_{\gamma(t)}(X_{\gamma(t)},Y_{\gamma(t)})\overset{\varphi}{=}g_{ij}(t)\,X^i(t)\,Y^j(t)$,
 
-        > > $\displaystyle\begin{alignedat}{2}\Longrightarrow\quad&\frac{d}{dt}\big(g_{\gamma(t)}(X_{\gamma(t)},Y_{\gamma(t)})\big)&&\overset{\varphi}{=}\partial_kg_{ij}\,X^iY^j\dot x^k+g_{ij}\dot X^iY^j+g_{ij}X^i\dot Y^j\\&&&=g_{ij}(\dot X^i+\Gamma^i_{kl}\dot x^kX^l)\,Y^j+g_{ij}X^i(\dot Y^j+\Gamma^j_{kl}\dot x^kY^l)\\&&&=g_{\gamma(t)}\Big(\frac{D}{dt}X_{\gamma(t)},Y_{\gamma(t)}\Big)+g_{\gamma(t)}\Big(X_{\gamma(t)},\frac{D}{dt}Y_{\gamma(t)}\Big)\end{alignedat}$
+        > > $$
+        > > \begin{aligned}
+        > > \Longrightarrow\quad\frac{d}{dt}\big(g_{\gamma(t)}(X_{\gamma(t)},Y_{\gamma(t)})\big)&\overset{\varphi}{=}\partial_kg_{ij}\,X^iY^j\dot x^k+g_{ij}\dot X^iY^j+g_{ij}X^i\dot Y^j\\
+        > > &=g_{ij}(\dot X^i+\Gamma^i_{kl}\dot x^kX^l)\,Y^j+g_{ij}X^i(\dot Y^j+\Gamma^j_{kl}\dot x^kY^l)\\
+        > > &=g_{\gamma(t)}\Big(\frac{D}{dt}X_{\gamma(t)},Y_{\gamma(t)}\Big)+g_{\gamma(t)}\Big(X_{\gamma(t)},\frac{D}{dt}Y_{\gamma(t)}\Big).
+        > > \end{aligned}
+        > > $$
 
-        > > $\Longrightarrow$ &nbsp; $\displaystyle \frac{d}{dt}\,g_{\gamma(t)}(\gamma'(t),\gamma'(t))=2\,g_{\gamma(t)}\Big(\frac{D}{dt}\gamma'(t),\gamma'(t)\Big)=0$
+        > > $\Longrightarrow$ &nbsp; $\displaystyle \frac{d}{dt}\,g_{\gamma(t)}(\gamma'(t),\gamma'(t))=2\,g_{\gamma(t)}\Big(\frac{D}{dt}\gamma'(t),\gamma'(t)\Big)=0.$
         """
     )
     return
@@ -418,28 +461,33 @@ def _(L_s, lk, t_s):
     # example: geodesics of the sphere
     lk.example(
         [
-            r"$M=\mathbb S^2$, &nbsp; $\gamma(t)\overset{\psi}{=}(\phi(t),\theta(t))$ geodesic",
-            lk.aside(
-                r"> $\displaystyle\begin{aligned}\Longleftrightarrow\quad&\begin{cases}\ddot\theta+\Gamma^\theta_{ij}\,\dot x^i\dot x^j=0\\\ddot\phi+\Gamma^\phi_{ij}\,\dot x^i\dot x^j=0\end{cases}\quad\Longleftrightarrow\quad\begin{cases}\ddot\theta+2\cot\phi\,\dot\phi\,\dot\theta=0\\\ddot\phi-\sin\phi\cos\phi\,(\dot\theta)^2=0\end{cases}\\[0.6em]\Longleftrightarrow\quad&\begin{cases}\dfrac{d}{dt}\big(\dot\theta\,(\sin\phi)^2\big)=0&\leadsto\quad\dot\theta\,(\sin\phi)^2=L\\[0.8em]\dfrac{d}{dt}\Big(\dot\phi^2+\dfrac{L^2}{(\sin\phi)^2}\Big)=0&\leadsto\quad\dot\phi^2+\dfrac{L^2}{(\sin\phi)^2}=\mk{\kappa}\end{cases}\end{aligned}$",
-                r"$\kappa=g_{\mathbb S^2}(\gamma',\gamma')$",
-                at="last",
-            ),
             r"""
-            Note &nbsp; $\gamma'(t)=(\dot\phi(t),\dot\theta(t))$
+            $\mathcal{M}=\mathbb S^2$, &nbsp; $\gamma(t)\overset{\psi}{=}(\phi(t),\theta(t))$ geodesic:
 
-            > $\Longrightarrow$ &nbsp; $g_{\mathbb S^2}(\gamma',\gamma')=\dot\phi^2+(\sin\phi)^2\,\dot\theta^2=\kappa$
+            > $$
+            > \begin{aligned}
+            > \Longleftrightarrow\quad&\left\{\begin{aligned}\ddot\theta+\Gamma^\theta_{ij}\,\dot x^i\dot x^j&=0,\\\ddot\phi+\Gamma^\phi_{ij}\,\dot x^i\dot x^j&=0\end{aligned}\right.\quad\Longleftrightarrow\quad\left\{\begin{aligned}\ddot\theta+2\cot\phi\,\dot\phi\,\dot\theta&=0,\\\ddot\phi-\sin\phi\cos\phi\,(\dot\theta)^2&=0\end{aligned}\right.\\[8pt]
+            > \Longrightarrow\quad&\left\{\begin{aligned}\frac{d}{dt}\big(\dot\theta\,(\sin\phi)^2\big)&=0&&\leadsto\quad\dot\theta\,(\sin\phi)^2=L,\\[4pt]\frac{d}{dt}\Big(\dot\phi^2+\frac{L^2}{(\sin\phi)^2}\Big)&=0&&\leadsto\quad\dot\phi^2+\frac{L^2}{(\sin\phi)^2}=\kappa.\end{aligned}\right.
+            > \end{aligned}
+            > $$
 
-            For $L=0$ &nbsp; $\Longrightarrow$ &nbsp; $\theta=\theta_0$, &nbsp; $\phi=\sqrt\kappa\,t+\phi_0$ &nbsp; (meridians)
+            Note $\gamma'(t)=(\dot\phi(t),\dot\theta(t))$,
+
+            > $\Longrightarrow$ &nbsp; $g_{\mathbb S^2}(\gamma',\gamma')=\dot\phi^2+(\sin\phi)^2\,\dot\theta^2=\kappa$.
+
+            For $L=0$ &nbsp; $\Longrightarrow$ &nbsp; $\theta=\theta_0$, &nbsp; $\phi=\sqrt\kappa\,t+\phi_0$ (meridians).
+
+            For $L\neq 0$:
+
+            $$
+            \begin{aligned}
+            &\Longrightarrow\quad\cot\phi=\frac{\sqrt{\kappa-L^2}}{L}\cos(\theta-\theta_0) && (\text{implicit solution})\\[6pt]
+            &\Longleftrightarrow\quad z=\frac{\sqrt{\kappa-L^2}}{L}\big(\cos\theta_0\,x+\sin\theta_0\,y\big). && (\text{plane through the origin})
+            \end{aligned}
+            $$
+
+            $\therefore$ &nbsp; the geodesics on $(\mathbb S^2,g_{\mathbb S^2})$ are the great circles of $\mathbb S^2$.
             """,
-            lk.aside(
-                r"For $L\neq0$ &nbsp; $\Longrightarrow$ &nbsp; $\mk{\cot\phi={\large\tfrac{\sqrt{\kappa-L^2}}{L}}\cos(\theta-\theta_0)}$",
-                "implicit solution",
-            ),
-            lk.aside(
-                r"<span class='lk-ghost'>For $L\neq0$ &nbsp; </span>$\Longleftrightarrow$ &nbsp; $\mk{z={\large\tfrac{\sqrt{\kappa-L^2}}{L}}\big(\cos\theta_0\,x+\sin\theta_0\,y\big)}$",
-                "plane through the origin",
-            ),
-            r"$\therefore$ &nbsp; the geodesics on $(\mathbb S^2,g_{\mathbb S^2})$ are the great circles of $\mathbb S^2$.",
             lk.interactive(lk.frame("L19-geodesics", 460), controls=[L_s, t_s]),
         ],
         label="ex-sphere-geodesics",

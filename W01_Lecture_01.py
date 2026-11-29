@@ -161,7 +161,7 @@ def _(lk):
 
 @app.cell(hide_code=True)
 def _(lk):
-    lk.section("Euclidean geometry")
+    lk.section("Affine spaces")
     return
 
 
@@ -170,11 +170,8 @@ def _(lk):
     # module: Euclidean space
     # space and geometry
     lk.prose(
-        lk.aside(r"Space $=$ set of all <span class='lk-mark'>locations</span> $=\mathbb E^3$", "locations: points in space"),
-        lk.aside(
-            r"Geometry $=$ study of the fundamental <span class='lk-mark'>structure of space</span>",
-            "structure of space: relations between its points",
-        ),
+        r"Space $=$ set of all locations $=\mathbb E^3$ (points in space).",
+        r"Geometry $=$ study of the fundamental structure of space (relations between its points).",
     )
     return
 
@@ -185,11 +182,9 @@ def _(displacement_sketch, lk):
     # axiom (i): vectors as differences of points
     lk.prose(
         r"**Fundamental assumptions** (axioms)",
-        lk.aside(
-            r"i) &nbsp; given points $p,q\in\mathbb E^3$, there exists a unique <span class='lk-mark'>“vector” $\vec u$</span> from $p$ to $q$",
-            "here a vector is defined as<br>the “difference” between two points",
-        ),
-        lk.aside(r"$$\vec u:=q-p\in\mk{\mathbb V_p}.$$", r"$\mathbb V_p$ = vectors from $p$"),
+        r"i) &nbsp; given points $p,q\in\mathbb E^3$, there exists a unique “vector” $\vec u$ from $p$ to $q$:",
+        r"$$\vec u:=q-p\in\mathbb V_p,$$",
+        r"where a vector is defined as the “difference” between two points and $\mathbb V_p$ denotes the set of vectors from $p$.",
         lk.figure(displacement_sketch()),
         r"> given $p\in\mathbb E^3$ and $\vec u\in\mathbb V_p$, there exists a unique “end point” $q\in\mathbb E^3$ such that",
         r"$$\vec u=q-p\quad\overset{\text{notation}}{\leadsto}\quad q=p+\vec u.$$",
@@ -203,7 +198,7 @@ def _(lk):
     # points and vectors from p
     lk.prose(
         r"$\leadsto$ &nbsp; once we fix $p\in\mathbb E^3$, we get a well-defined identification",
-        r"$$\underbrace{\mathbb E^3\vphantom{\mathbb V_p^3}}_{\text{points}}\cong\underbrace{\mathbb V_p^3}_{\text{vectors}}$$",
+        r"$$\underbrace{\mathbb E^3\vphantom{\mathbb V_p^3}}_{\text{points}}\cong\underbrace{\mathbb V_p^3}_{\text{vectors}}.$$",
     )
     return
 
@@ -213,14 +208,8 @@ def _(congruent_sketch, lk):
     # module: Euclidean space
     # axiom (ii): congruent vectors
     lk.prose(
-        lk.aside(
-            r"ii) &nbsp; given $p,q\in\mathbb E^3$ and $\vec v\in\mathbb V_p^3$, there exists a unique $\vec v\,'\in\mathbb V_q$ <span class='lk-mark'>“congruent”</span> to $\vec v$",
-            "intuitively “same size and direction”",
-        ),
-        lk.aside(
-            r"> $\overset{\text{notation}}{\leadsto}$ &nbsp; $\vec v\,'=\vec v\in\mathbb V^3$",
-            r"identification between $\mathbb V_p^3$ and $\mathbb V_q^3$",
-        ),
+        r"ii) &nbsp; given $p,q\in\mathbb E^3$ and $\vec v\in\mathbb V_p^3$, there exists a unique $\vec v\,'\in\mathbb V_q$ “congruent” to $\vec v$ (intuitively, same size and direction):",
+        r"> $\overset{\text{notation}}{\leadsto}$ &nbsp; $\vec v\,'=\vec v\in\mathbb V^3$, giving an identification between $\mathbb V_p^3$ and $\mathbb V_q^3$.",
         lk.figure(congruent_sketch()),
     )
     return
@@ -230,7 +219,7 @@ def _(congruent_sketch, lk):
 def _(addition_sketch, lk):
     # module: vector space
     # theorem: addition of vectors
-    lk.theorem(
+    lk.proposition(
         [
             r"Assumptions (i) and (ii) allow us to define",
             r"$$+:\mathbb V^3\times\mathbb V^3\longrightarrow\mathbb V^3.\qquad(\text{addition of vectors})$$",
@@ -246,7 +235,7 @@ def _(lk):
     # module: vector space
     # proof
     lk.proof(
-        r"$\vec u,\vec v\in\mathbb V_p^3$ &nbsp; $\Longrightarrow$ &nbsp; $\vec u+\vec v:=\big(\underbrace{\overbrace{(p+\vec u)}^{q}+\vec v\,'}_{r}\big)-p$"
+        r"$\vec u,\vec v\in\mathbb V_p^3$ &nbsp; $\Longrightarrow$ &nbsp; $\vec u+\vec v:=\underbrace{\big(\overbrace{(p+\vec u)}^{q}+\vec v\,'\big)}_{r}-p$."
     )
     return
 
@@ -257,15 +246,20 @@ def _(lk):
     # remark: scalar multiplication needs more
     lk.remark(
         [
-            r"We need extra assumptions to define",
-            r"$$\cdot:\mathbb R\times\mathbb V^3\longrightarrow\mathbb V^3,\qquad(\text{scalar multiplication})$$",
-            r"idea: &nbsp; $a\in\mathbb R$, &nbsp; $\vec u\in\mathbb V^3$",
-            lk.aside(
-                r"$$\begin{aligned}\text{if }a=n\in\mathbb N\quad&\leadsto\quad n\cdot\vec u=\underbrace{\vec u+\dots+\vec u}_{n\text{ times}}\\[0.3em]a=0\quad&\leadsto\quad0\cdot\vec u=\vec0\ \text{ such that }\ p+\vec0=p\\[0.3em]a=-1\quad&\leadsto\quad(-1)\cdot\vec u=\vec v\ \text{ such that }\ \vec u+\vec v=\vec0\\[0.3em]a=1/n\quad&\leadsto\quad\tfrac1n\cdot\vec u=\vec v\ \text{ such that }\ \mk{\vec u=n\cdot\vec v}.\end{aligned}$$",
-                "here we need more than (i) and (ii)",
-                at=4,
-                rows=4,
-            ),
+            r"We need extra assumptions to define scalar multiplication:",
+            r"$$\cdot:\mathbb R\times\mathbb V^3\longrightarrow\mathbb V^3.$$",
+            r"Idea for $a\in\mathbb R$ and $\vec u\in\mathbb V^3$:",
+            r"""
+            $$
+            \begin{aligned}
+            a = n \in \mathbb N &\leadsto n\cdot\vec u = \underbrace{\vec u + \dots + \vec u}_{n\text{ times}},\\[4pt]
+            a = 0 &\leadsto 0\cdot\vec u = \vec 0 \quad \text{such that } p + \vec 0 = p,\\[4pt]
+            a = -1 &\leadsto (-1)\cdot\vec u = \vec v \quad \text{such that } \vec u + \vec v = \vec 0,\\[4pt]
+            a = 1/n &\leadsto \tfrac{1}{n}\cdot\vec u = \vec v \quad \text{such that } \vec u = n\cdot\vec v.
+            \end{aligned}
+            $$
+            """,
+            r"For $a = 1/n$, we need more than (i) and (ii).",
         ]
     )
     return
@@ -276,24 +270,21 @@ def _(lk, stretch_sketch):
     # module: vector space
     # axiom (iii): a vector space
     lk.prose(
-        r"iii) &nbsp; the space $\mathbb V^3$ forms a 3-dimensional vector space:",
-        lk.aside(
-            r"> $+:\mathbb V^3\times\mathbb V^3\longrightarrow\mathbb V^3$ &nbsp; and &nbsp; <span class='lk-mark'>$\cdot:\mathbb R\times\mathbb V^3\longrightarrow\mathbb V^3$ well-defined</span> &nbsp; with",
-            "the truly new assumptions:<br>– can stretch vectors by real scalars<br>– sum is the diagonal of the parallelogram",
-        ),
+        r"iii) &nbsp; the space $\mathbb V^3$ forms a 3-dimensional vector space: $+:\mathbb V^3\times\mathbb V^3\longrightarrow\mathbb V^3$ and $\cdot:\mathbb R\times\mathbb V^3\longrightarrow\mathbb V^3$ are well-defined with",
         r"""
-        > > • &nbsp; associativity
+        > • &nbsp; associativity
 
-        > > • &nbsp; <span class='lk-mark'>commutativity</span>
+        > • &nbsp; commutativity
 
-        > > • &nbsp; distributivity
+        > • &nbsp; distributivity
 
-        > > • &nbsp; zero vector
+        > • &nbsp; zero vector
 
-        > > • &nbsp; negative vectors
+        > • &nbsp; negative vectors
 
-        > > • &nbsp; identity scalar
+        > • &nbsp; identity scalar
         """,
+        r"Truly new assumptions: can stretch vectors by real scalars, and the sum is the diagonal of the parallelogram.",
         lk.figure(stretch_sketch()),
     )
     return
@@ -335,7 +326,7 @@ def _(lk):
 
         > • &nbsp; $\forall\,p,q,r\in\mathbb A$, &nbsp; $(q-r)+(r-p)=q-p$ &nbsp;&nbsp; (ii)
         """,
-        title="Affine space",
+        title="Affine Space",
         label="def-affine",
     )
     return
@@ -357,12 +348,28 @@ def _(lk):
 
 @app.cell(hide_code=True)
 def _(lk):
+    lk.section("Euclidean inner product")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
     # module: Euclidean inner product
     # axiom (iv): the Euclidean inner product
     lk.prose(
-        r"**Euclidean inner product**",
-        r"iv) &nbsp; there exists a function &nbsp; $\langle\ ,\ \rangle:\mathbb V\times\mathbb V\longrightarrow\mathbb R$ &nbsp; such that",
-        r"$$\begin{array}{ll}\text{bilinear}&\langle a\vec u+b\vec v,\vec w\rangle=a\langle\vec u,\vec w\rangle+b\langle\vec v,\vec w\rangle\\&\langle\vec u,b\vec v+c\vec w\rangle=b\langle\vec u,\vec v\rangle+c\langle\vec u,\vec w\rangle\\[0.5em]\text{symmetric}&\langle\vec u,\vec v\rangle=\langle\vec v,\vec u\rangle\\[0.5em]\text{positive-definite}\quad&\langle\vec u,\vec u\rangle\geq0,\ \text{ with }\ \langle\vec u,\vec u\rangle=0\ \text{ iff }\ \vec u=\vec0.\end{array}$$",
+        r"iv) &nbsp; there exists a function $\langle\ ,\ \rangle:\mathbb V\times\mathbb V\longrightarrow\mathbb R$ satisfying",
+        r"""
+        $$
+        \begin{aligned}
+        &\left\{\begin{aligned}
+        \langle a\vec u+b\vec v,\vec w\rangle &= a\langle\vec u,\vec w\rangle+b\langle\vec v,\vec w\rangle,\\
+        \langle\vec u,b\vec v+c\vec w\rangle &= b\langle\vec u,\vec v\rangle+c\langle\vec u,\vec w\rangle,
+        \end{aligned}\right. \qquad && (\text{bilinear})\\[8pt]
+        &\langle\vec u,\vec v\rangle = \langle\vec v,\vec u\rangle, && (\text{symmetric})\\[6pt]
+        &\langle\vec u,\vec u\rangle \geq 0, \quad \text{with } \langle\vec u,\vec u\rangle = 0 \text{ iff } \vec u = \vec 0. && (\text{positive-definite})
+        \end{aligned}
+        $$
+        """,
     )
     return
 
@@ -373,7 +380,7 @@ def _(lk):
     # definition: Euclidean space
     lk.definition(
         [
-            lk.aside(r"The **Euclidean space** is a <span class='lk-mark'>3-dimensional</span> affine space", r"3-dimensional: $\dim\mathbb V=3$"),
+            r"The **Euclidean space** is a 3-dimensional affine space ($\dim\mathbb{V} = 3$)",
             r"$$\mathbb E^3=(\mathbb A,\mathbb V,-),$$",
             r"together with a Euclidean inner product on $\mathbb V$",
             r"$$\langle\ ,\ \rangle:\mathbb V\times\mathbb V\longrightarrow\mathbb R.$$",
@@ -383,15 +390,32 @@ def _(lk):
     return
 
 
+
 @app.cell(hide_code=True)
 def _(lk, measures_sketch):
     # module: Euclidean inner product
     # measurements
     lk.prose(
-        r"$\leadsto$ &nbsp; every geometric measurement comes from the inner product",
-        r"$$\begin{array}{ll}\text{norms}&\lVert\vec u\rVert=\sqrt{\langle\vec u,\vec u\rangle}\\[0.5em]\text{distances}&d(p,q)=\lVert q-p\rVert\\[0.5em]\text{angles}&\theta(\vec u,\vec v)=\arccos\Big(\dfrac{\langle\vec u,\vec v\rangle}{\lVert\vec u\rVert\,\lVert\vec v\rVert}\Big)\\[1em]\text{areas}&A(\vec u,\vec v)=\dfrac12\left[\det\begin{pmatrix}\lVert\vec u\rVert^2&\langle\vec u,\vec v\rangle\\\langle\vec u,\vec v\rangle&\lVert\vec v\rVert^2\end{pmatrix}\right]^{1/2}\\[1.2em]\text{volumes}\quad&V(\vec u,\vec v,\vec w)=\dfrac16\left[\det\begin{pmatrix}\lVert\vec u\rVert^2&\langle\vec u,\vec v\rangle&\langle\vec u,\vec w\rangle\\\langle\vec u,\vec v\rangle&\lVert\vec v\rVert^2&\langle\vec v,\vec w\rangle\\\langle\vec u,\vec w\rangle&\langle\vec v,\vec w\rangle&\lVert\vec w\rVert^2\end{pmatrix}\right]^{1/2}\end{array}$$",
+        r"$\leadsto$ &nbsp; every geometric measurement comes from the inner product:",
+        r"""
+        $$
+        \begin{aligned}
+        \lVert\vec u\rVert &= \sqrt{\langle\vec u,\vec u\rangle}, && (\text{norms})\\[6pt]
+        d(p,q) &= \lVert q-p\rVert, && (\text{distances})\\[6pt]
+        \theta(\vec u,\vec v) &= \arccos\left(\frac{\langle\vec u,\vec v\rangle}{\lVert\vec u\rVert\,\lVert\vec v\rVert}\right), && (\text{angles})\\[8pt]
+        A(\vec u,\vec v) &= \frac{1}{2}\left[\det\begin{pmatrix}\lVert\vec u\rVert^2&\langle\vec u,\vec v\rangle\\\langle\vec u,\vec v\rangle&\lVert\vec v\rVert^2\end{pmatrix}\right]^{1/2}, && (\text{areas})\\[10pt]
+        V(\vec u,\vec v,\vec w) &= \frac{1}{6}\left[\det\begin{pmatrix}\lVert\vec u\rVert^2&\langle\vec u,\vec v\rangle&\langle\vec u,\vec w\rangle\\\langle\vec u,\vec v\rangle&\lVert\vec v\rVert^2&\langle\vec v,\vec w\rangle\\\langle\vec u,\vec w\rangle&\langle\vec v,\vec w\rangle&\lVert\vec w\rVert^2\end{pmatrix}\right]^{1/2}. && (\text{volumes})
+        \end{aligned}
+        $$
+        """,
         lk.figure(measures_sketch()),
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Cartesian coordinates")
     return
 
 
@@ -400,10 +424,8 @@ def _(lk):
     # module: Cartesian coordinates
     # no origin needed
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; no need to introduce an <span class='lk-mark'>origin</span> or <span class='lk-mark'>special coordinate axes</span>!",
-            r"but we can if we want to!<br>$\leadsto$ brings us back to $\mathbb R^3$",
-        )
+        r"$\leadsto$ &nbsp; no need to introduce an origin or special coordinate axes!",
+        r"> but we can if we want to, which brings us back to $\mathbb R^3$.",
     )
     return
 
@@ -412,19 +434,17 @@ def _(lk):
 def _(coordinates_sketch, lk):
     # module: Cartesian coordinates
     # theorem: Cartesian coordinates
-    lk.theorem(
+    lk.proposition(
         [
-            lk.aside(r"Choosing &nbsp; $\mk{o}\in\mathbb E^3$ &nbsp; and &nbsp; $\vec e_1,\vec e_2,\vec e_3\in\mathbb V$ &nbsp; such that", r"$o$ = origin"),
-            lk.aside(
-                r"$$\langle\vec e_i,\vec e_j\rangle=\delta_{ij}=\begin{cases}1,&\text{if }i=j,\\0,&\text{if }i\neq j,\end{cases}$$",
-                "orthonormal basis",
-            ),
+            r"Choosing an origin $o\in\mathbb E^3$ and an orthonormal basis $\vec e_1,\vec e_2,\vec e_3\in\mathbb V$ satisfying",
+            r"$$\langle\vec e_i,\vec e_j\rangle=\delta_{ij}=\begin{cases}1,&\text{if }i=j,\\0,&\text{if }i\neq j,\end{cases}$$",
             r"we can define Cartesian coordinates",
             r"$$x^i:\mathbb E^3\longrightarrow\mathbb R,\qquad p\longmapsto x^i(p)=\langle\vec e_i,p-o\rangle,$$",
-            r"and identify &nbsp; $\mathbb R^3\approx\mathbb E^3$",
+            r"and identify $\mathbb R^3\approx\mathbb E^3$ via",
             r"$$(x,y,z)\longleftrightarrow p=o+x\,\vec e_1+y\,\vec e_2+z\,\vec e_3.$$",
             lk.figure(coordinates_sketch()),
         ],
+        title="Cartesian Coordinates",
         label="thm-euclidean-coordinates",
     )
     return

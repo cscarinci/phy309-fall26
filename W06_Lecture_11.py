@@ -123,13 +123,13 @@ def _(Figure, lk, math, np):
         g = np.linspace(-2.2, 2.2, 160)
         k = -2.2 + 0 * g
         lines = [(g, k, h(g, k), "#000000", 1.2), (g, -k, h(g, -k), "#000000", 1.2), (k, g, h(k, g), "#000000", 1.2), (-k, g, h(-k, g), "#000000", 1.2)]
-        arrows, points, texts = [], [], [((-2.2, -2.2, h(-2.2, -2.2)), "M", "#000000", -150, 10)]
+        arrows, points, texts = [], [], [((-2.2, -2.2, h(-2.2, -2.2)), r"\mathcal{M}", "#000000", -150, 10)]
         surfaces = [lk.sheet(X, Y, h(X, Y))]  # smooth surface, no wire grid
-        spots = {"W_r": (-1.15, 0.4, 180), "Z_q": (0.9, 0.62, 45), r"T_q M": (0.0, 0.8, 90), r"T_r M": (0.75, -0.7, -60), "Y_p": (0.22, 0.4, 0)}
+        spots = {"W_r": (-1.15, 0.4, 180), "Z_q": (0.9, 0.62, 45), r"T_q \mathcal{M}": (0.0, 0.8, 90), r"T_r \mathcal{M}": (0.75, -0.7, -60), "Y_p": (0.22, 0.4, 0)}
         for (x, y), col, fill, name, tn, vecs in (
-            ((-1.3, -0.2), lk.BLUE, "#dbe8f6", "q", r"T_q M", (((0.3, 0.2), "Z_q"),)),
-            ((1.25, -1.0), lk.RED, "#f4d6d4", "p", r"T_p M", (((0.38, -0.12), "X_p"), ((0.1, 0.38), "Y_p"))),
-            ((0.5, 1.5), lk.ORANGE, "#fde0c8", "r", r"T_r M", (((-0.5, 0.25), "W_r"),)),
+            ((-1.3, -0.2), lk.BLUE, "#dbe8f6", "q", r"T_q \mathcal{M}", (((0.3, 0.2), "Z_q"),)),
+            ((1.25, -1.0), lk.RED, "#f4d6d4", "p", r"T_p \mathcal{M}", (((0.38, -0.12), "X_p"), ((0.1, 0.38), "Y_p"))),
+            ((0.5, 1.5), lk.ORANGE, "#fde0c8", "r", r"T_r \mathcal{M}", (((-0.5, 0.25), "W_r"),)),
         ):
             P = np.array([x, y, h(x, y)])
             hx, hy = dh(x, y)
@@ -182,55 +182,47 @@ def _(lk):
     lk.recap(
         r"Tangent vectors & derivations",
         lk.under(
-            r"$M$ &nbsp; $m$-manifold, &nbsp; $p\in M$",
+            r"$\mathcal{M}$ &nbsp; $m$-manifold, &nbsp; $p\in \mathcal{M}$",
             r"""
-            $T_pM=\{[\gamma]\mid\gamma:\mathbb R\to M,\ \gamma(0)=p\}$
+            $T_p\mathcal{M}=\{[\gamma]\mid\gamma:\mathbb R\to \mathcal{M},\ \gamma(0)=p\}$
 
             > $\gamma\sim\tilde\gamma$ &nbsp; if &nbsp; $(\varphi\circ\gamma)'(0)=(\varphi\circ\tilde\gamma)'(0)$
 
-            $\mathrm{Der}_p(M)=\{X_p:C^\infty(M,\mathbb R)\to\mathbb R\mid\text{linear + Leibniz}\}$
+            $\mathrm{Der}_p(\mathcal{M})=\{X_p:C^\infty(\mathcal{M},\mathbb R)\to\mathbb R\mid\text{linear + Leibniz}\}$
 
             > $X_p(fg)=X_p(f)\,g(p)+f(p)\,X_p(g)$
 
-            $T_pM\simeq\mathrm{Der}_p(M)$
+            $T_p\mathcal{M}\simeq\mathrm{Der}_p(\mathcal{M})$:
 
-            > $[\gamma]\longleftrightarrow X_p$ &nbsp; if &nbsp; $X_p(f)=\dfrac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t)$
-            """,
-            lk.aside(
-                r"> <span class='lk-ghost'>$[\gamma]\longleftrightarrow X_p$ &nbsp; if &nbsp;</span> $\Longleftrightarrow$ &nbsp; $(\varphi\circ\gamma)'(0)=X_p(\mk{x^i})\,e_i$",
-                r"$x^i:U\subseteq M\to\mathbb R$ coordinate functions<br>of $\varphi:U\subseteq M\to\mathbb R^m$",
-            ),
-            r"""
+            $$
+            \begin{aligned}
+            [\gamma] \longleftrightarrow X_p \quad &\text{if} \quad X_p(f) = \frac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t) \\[0.3em]
+            &\Longleftrightarrow \quad (\varphi\circ\gamma)'(0) = X_p(x^i)\,e_i,
+            \end{aligned}
+            $$
+
+            > where $x^i:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R$ are the coordinate functions of $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R^m$.
+
             > $\Longrightarrow$ &nbsp; on manifolds, we can also identify velocity vectors with directional derivatives!
 
-            Corollary: &nbsp; $T_pM$ is an $m$ dimensional vector space!
+            Corollary: &nbsp; $T_p\mathcal{M}$ is an $m$-dimensional vector space!
 
             > • &nbsp; $[\rho]=a[\gamma]+b[\sigma]$ &nbsp; $\Longleftrightarrow$ &nbsp; $Z_p=aX_p+bY_p$
 
-            > • &nbsp; basis: for each $\varphi:U\subseteq M\to\mathbb R^m$ we have
+            > • &nbsp; basis: for each $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R^m$ we have
 
-            > > $\partial_i|_p\in\mathrm{Der}_p(M)$, &nbsp; $\partial_i|_pf=\dfrac{\partial}{\partial x^i}(f\circ\varphi^{-1})\Big|_{\varphi(p)}$
+            > > $\partial_i|_p\in\mathrm{Der}_p(\mathcal{M})$, &nbsp; $\partial_i|_pf=\dfrac{\partial}{\partial x^i}(f\circ\varphi^{-1})\Big|_{\varphi(p)}$
 
             > > > $\leadsto$ &nbsp; every $X_p=X^i(p)\,\partial_i|_p$ &nbsp; with &nbsp; $X^i(p)=X_p(x^i)$.
 
             > > $\partial_i|_p\longleftrightarrow[t\mapsto\varphi^{-1}(\varphi(p)+t\,e_i)]$
 
-            > > > $\leadsto$ &nbsp; velocity with respect to $\varphi$ $=e_i$
+            > > > $\leadsto$ &nbsp; velocity with respect to $\varphi$ equals $e_i$
             """,
         ),
-        lk.aside(
-            r"$\leadsto$ &nbsp; working with manifolds $M$, in place of affine spaces $(\mathbb A,\mathbb V,-)$,<br>the tangent space <span class='lk-mark'>$T_pM$</span> takes the place of the vector space $\mathbb V$",
-            "each point has its own vector space!",
-        ),
+        r"$\leadsto$ &nbsp; working with manifolds $\mathcal{M}$ in place of affine spaces $(\mathbb A,\mathbb V,-)$, the tangent space $T_p\mathcal{M}$ takes the place of the vector space $\mathbb V$: each point has its own vector space!",
+        title="Last time",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals("Vector fields", title="In this lecture")
     return
 
 
@@ -244,33 +236,60 @@ def _(lk):
 
 @app.cell(hide_code=True)
 def _(lk):
+    # module: tangent bundle
+    # section
+    lk.section("The tangent bundle and vector fields")
+    return
+
+
+@app.cell(hide_code=True)
+def _(bundle_scene, lk):
+    # module: tangent bundle
+    # definition: tangent bundle
+    lk.module(
+        lk.definition(
+            [
+                r"The **tangent bundle** of an $m$-manifold $\mathcal{M}$ is",
+                r"""
+                $$
+                \begin{aligned}
+                T\mathcal{M} &= \text{the collection of all tangent spaces} \\[0.3em]
+                &\mathrel{\text{“}{=}\text{”}} \bigcup_{p\in \mathcal{M}} T_p\mathcal{M} \\[0.3em]
+                &= \{(p, X_p) \mid p\in \mathcal{M},\ X_p\in T_p\mathcal{M}\}.
+                \end{aligned}
+                $$
+                """,
+            ],
+            label="def-tangent-bundle",
+        ),
+        lk.prose(lk.figure(bundle_scene())),
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
     # module: vector fields
     # definition: vector field, its local components, smoothness
     lk.definition(
         [
-            r"A **vector field** on $M$ is an assignment of a tangent vector to each point $p\in M$",
-            lk.aside(
-                r"$$X:p\in M\longmapsto \mk{X_p}\in T_pM=\mathrm{Der}_p(M).$$",
-                r"can be viewed as a velocity vector<br>or as a derivation at $p$",
-            ),
-            r"With respect to a chart &nbsp; $\varphi:U\subseteq M\to\mathbb R^m$",
-            lk.aside(
-                r"> $p=\varphi^{-1}(\mk{x^i(p)}\,e_i)$",
-                r"local coordinates of $p$ with respect to $\varphi$<br>$\leadsto$ local coordinates of $\varphi$: &nbsp;$x^i:U\subseteq M\to\mathbb R$",
-            ),
-            lk.aside(
-                r"> $X_p=\mk{X^i(p)}\,\partial_i|_p$",
-                r"local components of $X_p$ with respect to $\varphi$<br>$\leadsto$ local components of $X$: &nbsp;$X^i:U\subseteq M\to\mathbb R$",
-            ),
+            r"A **vector field** on $\mathcal{M}$ is an assignment of a tangent vector (or derivation) to each point $p\in \mathcal{M}$:",
+            r"$$X : p\in \mathcal{M} \longmapsto X_p \in T_p\mathcal{M} = \mathrm{Der}_p(\mathcal{M}).$$",
+            r"With respect to a chart $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R^m$,",
             r"""
-            A vector field $X$ is called **smooth** if all of its local components $X^i:U\subseteq M\to\mathbb R$
-
-            with respect to all charts $\varphi:U\subseteq M\to\mathbb R^m$ are smooth
+            $$
+            \begin{aligned}
+            p &= \varphi^{-1}(x^i(p)\,e_i), && (\text{local coordinates } x^i:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R) \\[0.3em]
+            X_p &= X^i(p)\,\partial_i|_p. && (\text{local components } X^i:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R)
+            \end{aligned}
+            $$
             """,
+            r"A vector field $X$ is called **smooth** if all of its local components $X^i:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R$ with respect to all charts $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R^m$ are smooth.",
         ],
         label="def-vector-field",
     )
     return
+
 
 
 @app.cell(hide_code=True)
@@ -279,38 +298,67 @@ def _(lk):
     # example: a vector field on the sphere in the two stereographic charts, and in spherical coordinates
     lk.example(
         [
-            r"$\mathbb S^2$ &nbsp; $\varphi_n(x,y,z)=\Big(\dfrac{x}{1-z},\ \dfrac{y}{1-z}\Big)=(u,v)$",
-            r"<span class='lk-ghost'>$\mathbb S^2$ &nbsp;</span> $\varphi_s(x,y,z)=\Big(\dfrac{x}{1+z},\ \dfrac{y}{1+z}\Big)=(\tilde u,\tilde v)$",
-            lk.aside(
-                r"$$X:p=(x,y,z)\longmapsto X_p=\begin{cases}-v(p)\,\partial_u|_p+u(p)\,\partial_v|_p,&p\neq(0,0,1),\\[0.3em]-\tilde v(p)\,\partial_{\tilde u}|_p+\tilde u(p)\,\partial_{\tilde v}|_p,&p\neq(0,0,-1)\end{cases}$$",
-                [(1, r"not defined for $p=n$"), (2.2, r"defined for $p=n$, not defined for $p=s$<br>must agree on $\mathbb S^2-\{n,s\}$")],
-                rows=2,
-            ),
-            r"Given &nbsp; $f\in C^\infty(\mathbb S^2,\mathbb R)$",
+            r"On $\mathbb S^2$:",
             r"""
             $$
             \begin{aligned}
-            X_p(f)&=-v(p)\,\partial_u|_pf+u(p)\,\partial_v|_pf\\[0.3em]
-            &=-v(p)\frac{\partial}{\partial u}(f\circ\varphi_n^{-1})\Big|_{\varphi_n(p)}+u(p)\frac{\partial}{\partial v}(f\circ\varphi_n^{-1})\Big|_{\varphi_n(p)}\\[0.3em]
-            &=-\tilde v(p)\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1})\Big|_{\varphi_s(p)}+\tilde u(p)\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1})\Big|_{\varphi_s(p)}.
+            \varphi_n(x,y,z) &= \Big(\frac{x}{1-z},\ \frac{y}{1-z}\Big) = (u,v), \\[0.3em]
+            \varphi_s(x,y,z) &= \Big(\frac{x}{1+z},\ \frac{y}{1+z}\Big) = (\tilde u,\tilde v),
+            \end{aligned}
+            $$
+            """,
+            r"""
+            $$
+            X : p=(x,y,z) \longmapsto X_p = \begin{cases}
+            -v(p)\,\partial_u|_p + u(p)\,\partial_v|_p, & p\neq(0,0,1), \\[0.3em]
+            -\tilde v(p)\,\partial_{\tilde u}|_p + \tilde u(p)\,\partial_{\tilde v}|_p, & p\neq(0,0,-1).
+            \end{cases}
+            $$
+            """,
+            r"> $\leadsto$ &nbsp; first formula undefined at $n$, second undefined at $s$; they must agree on $\mathbb S^2-\{n,s\}$.",
+            r"Given $f\in C^\infty(\mathbb S^2,\mathbb R)$:",
+            r"""
+            $$
+            \begin{aligned}
+            X_p(f) &= -v(p)\,\partial_u|_pf + u(p)\,\partial_v|_pf \\[0.3em]
+            &= -v(p)\frac{\partial}{\partial u}(f\circ\varphi_n^{-1})\Big|_{\varphi_n(p)} + u(p)\frac{\partial}{\partial v}(f\circ\varphi_n^{-1})\Big|_{\varphi_n(p)} \\[0.3em]
+            &= -\tilde v(p)\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1})\Big|_{\varphi_s(p)} + \tilde u(p)\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1})\Big|_{\varphi_s(p)}.
             \end{aligned}
             $$
 
-            > $\leadsto$ &nbsp; do these agree? yes!
+            > $\leadsto$ &nbsp; do these agree? Yes!
 
-            $\varphi_s\circ\varphi_n^{-1}(u,v)=\Big(\dfrac{u}{u^2+v^2},\ \dfrac{v}{u^2+v^2}\Big)=\big(\tilde u(u,v),\ \tilde v(u,v)\big)$
+            Using $\varphi_s\circ\varphi_n^{-1}(u,v)=\Big(\dfrac{u}{u^2+v^2},\ \dfrac{v}{u^2+v^2}\Big)=\big(\tilde u(u,v),\ \tilde v(u,v)\big)$:
 
-            > $\displaystyle\begin{alignedat}{2}\Longrightarrow\quad&\frac{\partial}{\partial u}(f\circ\varphi_n^{-1})&&=\frac{\partial}{\partial u}(f\circ\varphi_s^{-1}\circ\varphi_s\circ\varphi_n^{-1})\\[0.3em]&&&=\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1})\frac{\partial\tilde u}{\partial u}+\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1})\frac{\partial\tilde v}{\partial u}\\[0.3em]&&&=\frac{-u^2+v^2}{(u^2+v^2)^2}\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1})+\frac{-2uv}{(u^2+v^2)^2}\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1})\\[0.6em]&\frac{\partial}{\partial v}(f\circ\varphi_n^{-1})&&=\frac{-2uv}{(u^2+v^2)^2}\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1})+\frac{u^2-v^2}{(u^2+v^2)^2}\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1})\end{alignedat}$
+            $$
+            \begin{aligned}
+            \frac{\partial}{\partial u}(f\circ\varphi_n^{-1}) &= \frac{\partial}{\partial u}(f\circ\varphi_s^{-1}\circ\varphi_s\circ\varphi_n^{-1}) \\[0.3em]
+            &= \frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1})\frac{\partial\tilde u}{\partial u} + \frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1})\frac{\partial\tilde v}{\partial u} \\[0.3em]
+            &= \frac{-u^2+v^2}{(u^2+v^2)^2}\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1}) + \frac{-2uv}{(u^2+v^2)^2}\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1}), \\[0.6em]
+            \frac{\partial}{\partial v}(f\circ\varphi_n^{-1}) &= \frac{-2uv}{(u^2+v^2)^2}\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1}) + \frac{u^2-v^2}{(u^2+v^2)^2}\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1}),
+            \end{aligned}
+            $$
 
-            > > $\displaystyle\Longrightarrow\quad-v\frac{\partial}{\partial u}(f\circ\varphi_n^{-1})+u\frac{\partial}{\partial v}(f\circ\varphi_n^{-1})=\underbrace{\frac{-v(u^2+v^2)}{(u^2+v^2)^2}}_{\footnotesize=-\tilde v}\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1})+\underbrace{\frac{u(u^2+v^2)}{(u^2+v^2)^2}}_{\footnotesize=\tilde u}\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1})$
+            $$
+            \Longrightarrow \quad -v\frac{\partial}{\partial u}(f\circ\varphi_n^{-1}) + u\frac{\partial}{\partial v}(f\circ\varphi_n^{-1}) = \underbrace{\frac{-v(u^2+v^2)}{(u^2+v^2)^2}}_{\footnotesize=-\tilde v}\frac{\partial}{\partial\tilde u}(f\circ\varphi_s^{-1}) + \underbrace{\frac{u(u^2+v^2)}{(u^2+v^2)^2}}_{\footnotesize=\tilde u}\frac{\partial}{\partial\tilde v}(f\circ\varphi_s^{-1}).
+            $$
             """,
             lk.gap(),
             r"""
             $\Longrightarrow$ &nbsp; $X:p\longmapsto X_p=\begin{cases}-v(p)\,\partial_u|_p+u(p)\,\partial_v|_p,&p\neq n,\\-\tilde v(p)\,\partial_{\tilde u}|_p+\tilde u(p)\,\partial_{\tilde v}|_p,&p\neq s\end{cases}$
 
-            > is well-defined and it is smooth since
+            > is well-defined and smooth, since
 
-            > > $\begin{aligned}X^u&=-v:\mathbb S^2-\{n\}\to\mathbb R\\X^v&=u:\mathbb S^2-\{n\}\to\mathbb R\\X^{\tilde u}&=-\tilde v:\mathbb S^2-\{s\}\to\mathbb R\\X^{\tilde v}&=\tilde u:\mathbb S^2-\{s\}\to\mathbb R\end{aligned}$ &nbsp;&nbsp; are all smooth!
+            $$
+            \begin{aligned}
+            X^u &= -v : \mathbb S^2-\{n\}\to\mathbb R, \\
+            X^v &= u : \mathbb S^2-\{n\}\to\mathbb R, \\
+            X^{\tilde u} &= -\tilde v : \mathbb S^2-\{s\}\to\mathbb R, \\
+            X^{\tilde v} &= \tilde u : \mathbb S^2-\{s\}\to\mathbb R
+            \end{aligned}
+            $$
+
+            > are all smooth!
             """,
             lk.gap(),
             r"""
@@ -318,17 +366,15 @@ def _(lk):
 
             > $\psi:\mathbb S^2-\underbrace{\{\text{arc of great circle from }n\text{ to }s\}}_{\footnotesize x\geq0,\ y=0}\longrightarrow(0,\pi)\times(0,2\pi)$
 
-            > $$
-            > \begin{aligned}
-            > \varphi_n\circ\psi^{-1}(\phi,\theta)&=\varphi_n(\cos\theta\sin\phi,\ \sin\theta\sin\phi,\ \cos\phi)\\[0.3em]
-            > &=\big(\cot\tfrac{\phi}{2}\cos\theta,\ \cot\tfrac{\phi}{2}\sin\theta\big)=\big(u(\phi,\theta),\ v(\phi,\theta)\big)
-            > \end{aligned}
-            > $$
+            $$
+            \begin{aligned}
+            \varphi_n\circ\psi^{-1}(\phi,\theta) &= \varphi_n(\cos\theta\sin\phi,\ \sin\theta\sin\phi,\ \cos\phi) \\[0.3em]
+            &= \big(\cot\tfrac{\phi}{2}\cos\theta,\ \cot\tfrac{\phi}{2}\sin\theta\big) = \big(u(\phi,\theta),\ v(\phi,\theta)\big)
+            \end{aligned}
+            $$
+
+            > > $\Longrightarrow$ &nbsp; $X:p\longmapsto X_p=\partial_\theta|_p$, which has smooth components due to the smoothness of $\varphi_n\circ\psi^{-1}$.
             """,
-            lk.aside(
-                r"> > $\Longrightarrow$ &nbsp; $X:p\longmapsto X_p=\partial_\theta|_p$",
-                r"smooth components due to smoothness of $\varphi_n\circ\psi^{-1}$",
-            ),
         ],
         label="ex-sphere-rotation-field",
     )
@@ -338,11 +384,20 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: vector fields as operators
+    # section
+    lk.section("Vector fields as differential operators")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: vector fields as operators
     # remark: X(f)
     lk.remark(
         [
-            r"Given a vector field $X$ and a smooth function $f$ we can define another function $X(f):M\to\mathbb R$ via",
-            lk.aside(r"$$X(f)(p)=X_p(f).$$", r"well-defined since $f$ smooth"),
+            r"Given a vector field $X$ and a smooth function $f$, we can define another function $X(f):\mathcal{M}\to\mathbb R$ via",
+            r"$$X(f)(p)=X_p(f),$$",
+            r"which is well-defined since $f$ is smooth.",
         ]
     )
     return
@@ -354,14 +409,20 @@ def _(lk):
     # theorem: smooth vector fields are linear differential operators
     lk.theorem(
         [
-            r"A vector field $X:p\longmapsto X_p$ is smooth iff it defines a linear differential operator on $M$",
-            r"$$X:C^\infty(M,\mathbb R)\longrightarrow C^\infty(M,\mathbb R),\qquad\underset{\text{smooth}}{f}\longmapsto\underset{\text{smooth}}{X(f)}:p\longmapsto X_p(f).$$",
-            r"$\leadsto$ &nbsp; in a chart &nbsp; $\varphi:U\subseteq M\to\mathbb R^m$",
-            lk.aside(
-                r"> $X(f)\circ\varphi^{-1}=\mk{X^i\circ\varphi^{-1}\,\dfrac{\partial}{\partial x^i}(f\circ\varphi^{-1})}$",
-                r"smooth $\Longleftrightarrow$ $X^i\circ\varphi^{-1}$ is smooth $\forall\,i$",
-            ),
+            r"A vector field $X:p\longmapsto X_p$ is smooth iff it defines a linear differential operator on $\mathcal{M}$:",
+            r"""
+            $$
+            \begin{aligned}
+            X : C^\infty(\mathcal{M},\mathbb R) &\longrightarrow C^\infty(\mathcal{M},\mathbb R), \\[4pt]
+            \underset{\text{smooth}}{f} &\longmapsto \underset{\text{smooth}}{X(f)} : p \mapsto X_p(f).
+            \end{aligned}
+            $$
+            """,
+            r"$\leadsto$ &nbsp; in a chart $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R^m$,",
+            r"$$X(f)\circ\varphi^{-1} = (X^i\circ\varphi^{-1})\,\frac{\partial}{\partial x^i}(f\circ\varphi^{-1}),$$",
+            r"which is smooth for every smooth $f$ iff $X^i\circ\varphi^{-1}$ is smooth for all $i$.",
         ],
+        title="Vector Fields as Differential Operators",
         label="thm-vector-fields-operators",
     )
     return
@@ -373,11 +434,8 @@ def _(lk):
     # definition: the space of smooth vector fields
     lk.definition(
         [
-            r"The space of smooth vector fields on $M$ is denoted",
-            lk.aside(
-                r"$$\Gamma(\mk{TM})=\text{space of smooth vector fields }X:C^\infty(M,\mathbb R)\to C^\infty(M,\mathbb R).$$",
-                r"denotes the “collection” of all tangent<br>spaces of $M$ (the tangent bundle of $M$)",
-            ),
+            r"The space of smooth vector fields on $\mathcal{M}$ is denoted",
+            r"$$\Gamma(T\mathcal{M})=\text{space of smooth vector fields } X:C^\infty(\mathcal{M},\mathbb R)\longrightarrow C^\infty(\mathcal{M},\mathbb R).$$",
         ],
         label="def-gamma-tm",
     )
@@ -390,14 +448,18 @@ def _(lk):
     # remark: local basis
     lk.remark(
         [
-            r"In terms of a chart &nbsp; $\varphi:U\subseteq M\to\mathbb R^m$",
-            lk.aside(r"> $X=X^i\,\partial_i$ &nbsp; where &nbsp; $X^i:U\subseteq M\to\mathbb R$", r"local function on $U$"),
-            lk.aside(
-                r"> <span class='lk-ghost'>$X=X^i\,\partial_i$ &nbsp;</span> and &nbsp; $\mk{\partial_i}\in\Gamma(TM)|_U$",
-                r"local vector field on $U$<br>form a “local basis” of vector fields on $U$<br>$\leadsto$ plays the role of $e_i\in\mathbb R^m$ over $U$",
-            ),
+            r"In terms of a chart $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R^m$, we write $X=X^i\,\partial_i$, where $X^i:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R$ are local functions on $\mathcal{U}$ and $\partial_i\in\Gamma(T\mathcal{M})|_\mathcal{U}$ are local vector fields on $\mathcal{U}$.",
+            r"The fields $\partial_i$ form a “local basis” of vector fields on $\mathcal{U}$, playing the role of $e_i\in\mathbb R^m$ over $\mathcal{U}$.",
         ]
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: integral curves
+    # section
+    lk.section("Integral curves")
     return
 
 
@@ -407,13 +469,13 @@ def _(lk):
     # definition: vector field along a path
     lk.definition(
         r"""
-        Given a smooth path $\gamma:\mathbb R\to M$, a **vector field along** $\gamma$ is an assignment
+        Given a smooth path $\gamma:\mathbb R\to \mathcal{M}$, a **vector field along** $\gamma$ is an assignment
 
         $$
-        X:t\in\mathbb R\longmapsto X_{\gamma(t)}\in T_{\gamma(t)}M,
+        X:t\in\mathbb R\longmapsto X_{\gamma(t)}\in T_{\gamma(t)}\mathcal{M},
         $$
 
-        of a tangent vector at $\gamma(t)$ for each $t\in\mathbb R$
+        of a tangent vector at $\gamma(t)$ for each $t\in\mathbb R$.
         """,
         label="def-field-along",
     )
@@ -426,13 +488,13 @@ def _(lk):
     # example: velocity vector field
     lk.example(
         r"""
-        The velocity vector field of $\gamma:\mathbb R\to M$ (smooth) is the assignment &nbsp; $\gamma':t\in\mathbb R\longmapsto\gamma'(t)\in T_{\gamma(t)}M$ &nbsp; such that
+        The velocity vector field of $\gamma:\mathbb R\to \mathcal{M}$ (smooth) is the assignment $\gamma':t\in\mathbb R\longmapsto\gamma'(t)\in T_{\gamma(t)}\mathcal{M}$ such that
 
         $$
         \gamma'(t)(f)=(f\circ\gamma)'(t).
         $$
 
-        > $\leadsto$ &nbsp; with respect to a chart $\varphi$: &nbsp; $\gamma'(t)=(x^i\circ\gamma)'(t)\,\partial_i|_{\gamma(t)}$
+        > $\leadsto$ &nbsp; with respect to a chart $\varphi$: &nbsp; $\gamma'(t)=(x^i\circ\gamma)'(t)\,\partial_i|_{\gamma(t)}$.
         """,
         label="ex-velocity-field",
     )
@@ -445,11 +507,21 @@ def _(lk):
     # definition: integral curve
     lk.definition(
         [
-            r"Given a vector field $X\in\Gamma(TM)$, a path $\gamma:\mathbb R\to M$ is an **integral curve** of $X$ if",
-            lk.aside(r"$$\gamma'(t)=X_{\gamma(t)}\qquad\forall\,t\in\mathbb R.$$", "the velocity vector equals<br>the vector field along $\\gamma$"),
-            lk.aside(r"> $\leadsto$ &nbsp; with respect to a chart $\varphi$: &nbsp; $(x^i\circ\gamma)'(t)=X^i(\gamma(t))$", "1st order system of ODEs!"),
+            r"Given a vector field $X\in\Gamma(T\mathcal{M})$, a path $\gamma:\mathbb R\to \mathcal{M}$ is an **integral curve** of $X$ if",
+            r"$$\gamma'(t)=X_{\gamma(t)}\qquad\forall\,t\in\mathbb R.$$",
         ],
         label="def-integral-curve",
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: integral curves
+    # consequence: velocity equals vector field, 1st order ODE system in a chart
+    lk.prose(
+        r"> $\leadsto$ &nbsp; the velocity vector equals the vector field along $\gamma$.",
+        r"> $\leadsto$ &nbsp; with respect to a chart $\varphi$, this is the 1st-order system of ODEs $(x^i\circ\gamma)'(t)=X^i(\gamma(t))$.",
     )
     return
 
@@ -460,10 +532,18 @@ def _(lk):
     # theorem: existence and uniqueness
     lk.theorem(
         [
-            lk.aside(r"For each $p\in M$, there exists a unique integral curve $\gamma:I\to M$ of $X\in\Gamma(TM)$", "$I\\subseteq\\mathbb R$ the maximal open interval with $0\\in I$"),
-            lk.aside(r"such that &nbsp; $\mk{\gamma(0)=p}$", "initial condition"),
-            r"> $\leadsto$ &nbsp; $\begin{cases}\gamma'(t)=X_{\gamma(t)}\\\gamma(0)=p\end{cases}$ &nbsp; is a 1st order IVP on $M$",
+            r"For each $p\in \mathcal{M}$, there exists a unique integral curve $\gamma:I\to \mathcal{M}$ of $X\in\Gamma(T\mathcal{M})$, defined on a maximal open interval $I\subseteq\mathbb R$ with $0\in I$, satisfying the initial condition $\gamma(0)=p$.",
+            r"""
+            $$
+            \left\{\begin{aligned}
+            \gamma'(t) &= X_{\gamma(t)}, \\
+            \gamma(0) &= p
+            \end{aligned}\right.
+            \qquad (\text{1st-order IVP on } \mathcal{M}).
+            $$
+            """,
         ],
+        title="Existence and Uniqueness of Integral Curves",
         label="thm-integral-curves",
     )
     return
@@ -475,11 +555,19 @@ def _(curve_chart, lk, mo, s_t, s_u0, s_v0):
     # example: integral curves of the rotation field of the sphere
     lk.example(
         [
-            r"on $\mathbb S^2$, &nbsp; $X=\begin{cases}-v\,\partial_u+u\,\partial_v,&\text{on }\mathbb S^2-\{n\},\\-\tilde v\,\partial_{\tilde u}+\tilde u\,\partial_{\tilde v},&\text{on }\mathbb S^2-\{s\}\end{cases}$",
+            r"On $\mathbb S^2$, &nbsp; $X=\begin{cases}-v\,\partial_u+u\,\partial_v,&\text{on }\mathbb S^2-\{n\},\\-\tilde v\,\partial_{\tilde u}+\tilde u\,\partial_{\tilde v},&\text{on }\mathbb S^2-\{s\}.\end{cases}$",
             r"""
-            > $\gamma:\mathbb R\to\mathbb S^2$ &nbsp; integral curve of $X$
+            > $\gamma:\mathbb R\to\mathbb S^2$ is an integral curve of $X$
 
-            > > $\displaystyle\begin{alignedat}{1}\Longleftrightarrow\quad&\gamma'(t)=X(\gamma(t))\\[0.3em]\Longleftrightarrow\quad&(\varphi\circ\gamma)'(t)=X^i(\gamma(t))\,e_i\\[0.3em]&\begin{bmatrix}u'(t)\\v'(t)\end{bmatrix}=\begin{bmatrix}-v(t)\\u(t)\end{bmatrix}\\[0.3em]\Longleftrightarrow\quad&\begin{bmatrix}u(t)\\v(t)\end{bmatrix}=\begin{bmatrix}u_0\cos(t)-v_0\sin(t)\\u_0\sin(t)+v_0\cos(t)\end{bmatrix}\\[0.3em]\Longleftrightarrow\quad&\gamma(t)=\varphi^{-1}\Big(\begin{bmatrix}u_0\cos(t)-v_0\sin(t)\\u_0\sin(t)+v_0\cos(t)\end{bmatrix}\Big)\end{alignedat}$
+            $$
+            \begin{aligned}
+            &\Longleftrightarrow \quad \gamma'(t) = X(\gamma(t)) \\[0.3em]
+            &\Longleftrightarrow \quad (\varphi\circ\gamma)'(t) = X^i(\gamma(t))\,e_i \\[0.3em]
+            &\Longleftrightarrow \quad \begin{bmatrix}u'(t)\\v'(t)\end{bmatrix} = \begin{bmatrix}-v(t)\\u(t)\end{bmatrix} \\[0.3em]
+            &\Longleftrightarrow \quad \begin{bmatrix}u(t)\\v(t)\end{bmatrix} = \begin{bmatrix}u_0\cos(t)-v_0\sin(t)\\u_0\sin(t)+v_0\cos(t)\end{bmatrix} \\[0.3em]
+            &\Longleftrightarrow \quad \gamma(t) = \varphi^{-1}\!\left(\begin{bmatrix}u_0\cos(t)-v_0\sin(t)\\u_0\sin(t)+v_0\cos(t)\end{bmatrix}\right).
+            \end{aligned}
+            $$
             """,
             lk.interactive(
                 mo.hstack([lk.frame("L11-curve", 340), curve_chart(s_u0.value, s_v0.value, s_t.value)], justify="center", align="center", gap=2),
@@ -487,27 +575,6 @@ def _(curve_chart, lk, mo, s_t, s_u0, s_v0):
             ),
         ],
         label="ex-rotation-curves",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(bundle_scene, lk):
-    # module: tangent bundle
-    # definition: tangent bundle
-    lk.module(
-        lk.definition(
-            [
-                r"The **tangent bundle** of an $m$-manifold $M$ is",
-                lk.aside(
-                    r"$$\begin{aligned}TM&=\text{the collection of all tangent spaces}\\[0.3em]&\mathrel{\text{“}{=}\text{”}}\bigcup_{p\in M}T_pM\\[0.3em]&=\{(p,\mk{X_p})\mid p\in M,\ X_p\in T_pM\}.\end{aligned}$$",
-                    [(3, r"this notation is better than $[\gamma]$<br>equivalence class of paths with same velocity at $p$<br>derivations at $p$")],
-                    rows=3,
-                ),
-            ],
-            label="def-tangent-bundle",
-        ),
-        lk.prose(lk.figure(bundle_scene())),
     )
     return
 

@@ -24,7 +24,7 @@ async def _():
 
 @app.cell(hide_code=True)
 def _(lk):
-    lk.lecture(21, r"Curvature of $(M,g)$")
+    lk.lecture(21, r"Curvature of $(\mathcal{M},g)$")
     return
 
 
@@ -181,12 +181,13 @@ def _(lk):
     # recap
     lk.recap(
         r"""
-        Geodesics of Schwarzschild spacetime
+        Geodesics of Schwarzschild spacetime:
 
-        $\leadsto$ &nbsp; orbits, perihelion precession, and bending light rays
+        $\leadsto$ &nbsp; orbits, perihelion precession, and bending light rays.
 
-        $\leadsto$ &nbsp; gravitational physics beyond Newtonian mechanics (no forces acting on particles!)
-        """
+        $\leadsto$ &nbsp; gravitational physics beyond Newtonian mechanics (no forces acting on particles!).
+        """,
+        title="Last time",
     )
     return
 
@@ -194,14 +195,16 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: recap
-    # goals
-    lk.goals(
-        lk.aside(
-            r"<span class='lk-mark'>Curvature</span> of $(M,g)$",
-            "origin of gravitation in GR",
-        ),
-        title="In this lecture",
-    )
+    # references
+    lk.references("Schutz 6.5-6.6; Carroll 3.6; Sasane 8.1-8.2")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: parallel transport
+    # section
+    lk.section("Parallel transport")
     return
 
 
@@ -211,16 +214,16 @@ def _(lk):
     # definition: parallel vector field
     lk.definition(
         r"""
-        A vector field $X_{\gamma(t)}$ along a path $\gamma(t)$ is called **parallel** if its covariant derivative is zero
+        A vector field $X_{\gamma(t)}$ along a path $\gamma(t)$ is called **parallel** if its covariant derivative is zero:
 
         $$
         \begin{aligned}
         \frac{D}{dt}X_{\gamma(t)}&=0\qquad\leadsto\quad X_{\gamma(t)}\text{ is covariantly constant}\\
-        &\overset{\varphi}{=}\big(\underbrace{\dot X^k(t)+\Gamma^k_{ij}(t)\,\dot x^i(t)\,X^j(t)}_{\mathclap{\footnotesize\text{1st order linear system of ODEs}}}\big)\,\partial_k|_{\gamma(t)}.
+        &\overset{\varphi}{=}\underbrace{\big(\dot X^k(t)+\Gamma^k_{ij}(t)\,\dot x^i(t)\,X^j(t)\big)}_{\mathclap{\footnotesize\text{1st order linear system of ODEs}}}\,\partial_k|_{\gamma(t)}.
         \end{aligned}
         $$
 
-        > > $\Longrightarrow$ &nbsp; $\exists!$ solution with $X_{\gamma(a)}=X_0$, &nbsp; $\forall\,X_0\in T_{\gamma(a)}M$
+        > > $\Longrightarrow$ &nbsp; $\exists!$ solution with $X_{\gamma(a)}=X_0$, &nbsp; $\forall\,X_0\in T_{\gamma(a)}\mathcal{M}$.
         """,
         label="def-parallel",
     )
@@ -234,11 +237,16 @@ def _(lk, transport_sketch):
     lk.module(
         lk.definition(
             [
-                r"Given $\gamma(t)$ path, the **parallel transport** along $\gamma$ from $\gamma(a)$ to $\gamma(b)$ is the map",
-                lk.aside(
-                    r"$$P^\gamma_{a,b}:T_{\gamma(a)}M\longrightarrow T_{\gamma(b)}M,\qquad\mk{X_0}\longmapsto P^\gamma_{a,b}(X_0)=X_{\gamma(b)}.$$",
-                    r"$X_0=X_{\gamma(a)}$",
-                ),
+                r"Given a path $\gamma(t)$, the **parallel transport** along $\gamma$ from $\gamma(a)$ to $\gamma(b)$ is the map",
+                r"""
+                $$
+                \begin{aligned}
+                P^\gamma_{a,b}:T_{\gamma(a)}\mathcal{M}&\longrightarrow T_{\gamma(b)}\mathcal{M},\\
+                X_0&\longmapsto P^\gamma_{a,b}(X_0)=X_{\gamma(b)},
+                \end{aligned}
+                $$
+                """,
+                r"where $X_0=X_{\gamma(a)}$.",
             ],
             label="def-transport",
         ),
@@ -253,25 +261,20 @@ def _(lk):
     # remark: properties of parallel transport
     lk.remark(
         r"""
-        Since ${\large\tfrac{D}{dt}}X_{\gamma(t)}=0$ is a linear ODE, $P^\gamma_{a,b}:T_{\gamma(a)}M\longrightarrow T_{\gamma(b)}M$ is a linear map!
+        Since ${\large\tfrac{D}{dt}}X_{\gamma(t)}=0$ is a linear ODE, $P^\gamma_{a,b}:T_{\gamma(a)}\mathcal{M}\longrightarrow T_{\gamma(b)}\mathcal{M}$ is a linear map!
 
-        $P^\gamma_{b,a}\circ P^\gamma_{a,b}=\mathrm{Id}_{T_{\gamma(a)}M}$ &nbsp; $\Longrightarrow$ &nbsp; $P^\gamma_{a,b}$ is invertible!
-
-        $$
-        g_{\gamma(b)}\big(P^\gamma_{a,b}(X_0),P^\gamma_{a,b}(Y_0)\big)=g_{\gamma(a)}(X_0,Y_0)
-        $$
+        $P^\gamma_{b,a}\circ P^\gamma_{a,b}=\mathrm{Id}_{T_{\gamma(a)}\mathcal{M}}$ &nbsp; $\Longrightarrow$ &nbsp; $P^\gamma_{a,b}$ is invertible!
 
         $$
-        \begin{aligned}
-        \frac{d}{dt}\,g_{\gamma(t)}(X_{\gamma(t)},Y_{\gamma(t)})&=g\Big(\frac{D}{dt}X_{\gamma(t)},Y_{\gamma(t)}\Big)+g\Big(X_{\gamma(t)},\frac{D}{dt}Y_{\gamma(t)}\Big)=0\\
-        &\Longrightarrow\quad g_{\gamma(t)}(X_{\gamma(t)},Y_{\gamma(t)})\text{ is constant}
-        \end{aligned}
+        g_{\gamma(b)}\big(P^\gamma_{a,b}(X_0),P^\gamma_{a,b}(Y_0)\big)=g_{\gamma(a)}(X_0,Y_0),
         $$
+
+        > $\hookrightarrow$ &nbsp; $\dfrac{d}{dt}\,g_{\gamma(t)}(X_{\gamma(t)},Y_{\gamma(t)})=g\Big(\dfrac{D}{dt}X_{\gamma(t)},Y_{\gamma(t)}\Big)+g\Big(X_{\gamma(t)},\dfrac{D}{dt}Y_{\gamma(t)}\Big)=0$, so $g_{\gamma(t)}(X_{\gamma(t)},Y_{\gamma(t)})$ is constant.
 
         > $\Longrightarrow$ &nbsp; $P^\gamma_{a,b}$ preserves the metric!
 
         $$
-        \frac{D}{dt}X_{\gamma(t)}=\lim_{h\to0}\frac{P^\gamma_{t+h,t}(X_{\gamma(t+h)})-X_{\gamma(t)}}{h}
+        \frac{D}{dt}X_{\gamma(t)}=\lim_{h\to0}\frac{P^\gamma_{t+h,t}(X_{\gamma(t+h)})-X_{\gamma(t)}}{h}.
         $$
 
         > $\Longrightarrow$ &nbsp; $P^\gamma_{a,b}$ gives us a notion of congruence along curves on manifolds!
@@ -286,13 +289,16 @@ def _(lk):
     # remark: Euclidean space
     lk.remark(
         r"""
-        In $\mathbb E^m$ with Cartesian coordinates $\Gamma^k_{ij}=0$
+        In $\mathbb E^m$ with Cartesian coordinates, $\Gamma^k_{ij}=0$:
 
-        > $\leadsto$ &nbsp; $X_{\gamma(t)}$ is parallel &nbsp; $\Longleftrightarrow$ &nbsp; has constant components
+        > $$
+        > \begin{aligned}
+        > \leadsto\quad X_{\gamma(t)}\text{ is parallel}&\Longleftrightarrow X_{\gamma(t)}\text{ has constant components}\\
+        > &\Longleftrightarrow X_{\gamma(t)}\text{ is obtained by congruence.}
+        > \end{aligned}
+        > $$
 
-        > <span class="lk-ghost">$\leadsto$ &nbsp; $X_{\gamma(t)}$ is parallel &nbsp;</span>$\Longleftrightarrow$ &nbsp; obtained by congruence
-
-        > > $\Longrightarrow$ &nbsp; we can extend $X_0\in T_{\gamma(a)}\mathbb E^m$ to a “constant” vector field $X_0\in\Gamma(T\mathbb E^m)$
+        > > $\Longrightarrow$ &nbsp; we can extend $X_0\in T_{\gamma(a)}\mathbb E^m$ to a “constant” vector field $X_0\in\Gamma(T\mathbb E^m)$.
         """
     )
     return
@@ -316,40 +322,38 @@ def _(lk, np, phi0_s, t_s):
     lk.example(
         [
             r"""
-            $M=\mathbb S^2$, &nbsp; $\gamma(t)\overset{\psi}{=}(\phi_0,t)$, &nbsp; $t\in[0,2\pi]$
+            $\mathcal{M}=\mathbb S^2$, &nbsp; $\gamma(t)\overset{\psi}{=}(\phi_0,t)$, &nbsp; $t\in[0,2\pi]$.
 
-            $\gamma'(t)\overset{\psi}{=}\partial_\theta|_{\gamma(t)}$, &nbsp; $X_{\gamma(t)}\overset{\psi}{=}X^\phi(t)\,\partial_\phi|_{\gamma(t)}+X^\theta(t)\,\partial_\theta|_{\gamma(t)}$
+            $\gamma'(t)\overset{\psi}{=}\partial_\theta|_{\gamma(t)}$, &nbsp; $X_{\gamma(t)}\overset{\psi}{=}X^\phi(t)\,\partial_\phi|_{\gamma(t)}+X^\theta(t)\,\partial_\theta|_{\gamma(t)}$.
 
-            $\Gamma^\phi_{ij}=\begin{bmatrix}0&0\\0&-\sin\phi\cos\phi\end{bmatrix}$, &nbsp; $\Gamma^\theta_{ij}=\begin{bmatrix}0&\cot\phi\\\cot\phi&0\end{bmatrix}$
+            $\Gamma^\phi_{ij}=\begin{bmatrix}0&0\\0&-\sin\phi\cos\phi\end{bmatrix}$, &nbsp; $\Gamma^\theta_{ij}=\begin{bmatrix}0&\cot\phi\\\cot\phi&0\end{bmatrix}$.
 
-            $X_{\gamma(t)}$ parallel along $\gamma$
+            $X_{\gamma(t)}$ parallel along $\gamma$:
 
             $$
             \begin{aligned}
             \Longleftrightarrow\quad&
-            \begin{cases}
-            \dot X^\phi-\sin\phi_0\cos\phi_0\,X^\theta=0\\
-            \dot X^\theta+\cot\phi_0\,X^\phi=0
-            \end{cases}\\[0.4em]
+            \left\{\begin{aligned}
+            \dot X^\phi-\sin\phi_0\cos\phi_0\,X^\theta&=0,\\
+            \dot X^\theta+\cot\phi_0\,X^\phi&=0,
+            \end{aligned}\right.\\[6pt]
             \Longrightarrow\quad&
-            \begin{cases}
-            X^\phi(t)=A\cos(t\cos\phi_0)+B\sin(t\cos\phi_0)\\
-            X^\theta(t)=-{\large\tfrac{A}{\sin\phi_0}}\sin(t\cos\phi_0)+{\large\tfrac{B}{\sin\phi_0}}\cos(t\cos\phi_0)
-            \end{cases},
+            \left\{\begin{aligned}
+            X^\phi(t)&=A\cos(t\cos\phi_0)+B\sin(t\cos\phi_0),\\
+            X^\theta(t)&=-\frac{A}{\sin\phi_0}\sin(t\cos\phi_0)+\frac{B}{\sin\phi_0}\cos(t\cos\phi_0),
+            \end{aligned}\right.
             \end{aligned}
             $$
 
             $$
             \begin{aligned}
-            \Longrightarrow\quad X^\phi(2\pi)&=A\cos(2\pi\cos\phi_0)+B\sin(2\pi\cos\phi_0)\neq A=X^\phi(0)\\
+            \Longrightarrow\quad X^\phi(2\pi)&=A\cos(2\pi\cos\phi_0)+B\sin(2\pi\cos\phi_0)\neq A=X^\phi(0),\\
             X^\theta(2\pi)&=-\frac{A}{\sin\phi_0}\sin(2\pi\cos\phi_0)+\frac{B}{\sin\phi_0}\cos(2\pi\cos\phi_0)\neq\frac{B}{\sin\phi_0}=X^\theta(0).
             \end{aligned}
             $$
+
+            $\Longrightarrow$ &nbsp; $P^\gamma_{0,2\pi}(X_0)\neq X_0$, unless $\phi_0=\pi/2$ (geodesic!).
             """,
-            lk.aside(
-                r"$\Longrightarrow$ &nbsp; $P^\gamma_{0,2\pi}(X_0)\neq X_0$ &nbsp; (unless <span class='lk-mark'>$\phi_0=\pi/2$</span>!)",
-                "geodesic!",
-            ),
             lk.interactive(lk.frame("L21-latitude", 460), controls=[phi0_s, t_s], readout=rf"$\phi_0={pi_frac(phi0_s.value, 20)},\quad t={pi_frac(t_s.value, 12)}$"),
         ]
     )
@@ -359,16 +363,24 @@ def _(lk, np, phi0_s, t_s):
 @app.cell(hide_code=True)
 def _(lk):
     # module: Riemann tensor
+    # section
+    lk.section("The Riemann curvature tensor")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Riemann tensor
     # definition: Riemann curvature tensor
     lk.definition(
         r"""
-        The **Riemann curvature tensor** of $(M,g)$ is the $(1,3)$-tensor field $\mathrm{Riem}\in\Gamma(TM^1_3)$
+        The **Riemann curvature tensor** of $(\mathcal{M},g)$ is the $(1,3)$-tensor field $\mathrm{Riem}\in\Gamma(T\mathcal{M}^1_3)$
 
         $$
         \mathrm{Riem}(X,Y)\,Z=\nabla_X(\nabla_YZ)-\nabla_Y(\nabla_XZ)-\nabla_{[X,Y]}Z,
         $$
 
-        measuring the non-commutativity of the connection
+        measuring the non-commutativity of the connection.
         """,
         label="def-riem",
     )
@@ -380,12 +392,9 @@ def _(lk):
     # module: Riemann tensor
     # remark: Lie bracket
     lk.remark(
-        [
-            lk.aside(
-                r"Here &nbsp; $\mk{[X,Y]}\overset{\varphi}{=}(X^i\,\partial_iY^k-Y^j\,\partial_jX^k)\,\partial_k\in\Gamma(TM)$",
-                r"Lie bracket of $X$ and $Y$<br>= commutator of $X$ and $Y$",
-            ),
-        ]
+        r"""
+        Here $[X,Y]\overset{\varphi}{=}(X^i\,\partial_iY^k-Y^j\,\partial_jX^k)\,\partial_k\in\Gamma(T\mathcal{M})$ is the Lie bracket (commutator) of $X$ and $Y$.
+        """
     )
     return
 
@@ -399,18 +408,26 @@ def _(lk):
         $$
         \begin{aligned}
         \nabla_X(\nabla_YZ)&\overset{\varphi}{=}X^i\,\nabla_{\partial_i}\big(Y^j\,\nabla_{\partial_j}(Z^l\,\partial_l)\big)=X^i\Big[\cancel{\partial_iY^j\,(\partial_jZ^l+\Gamma^l_{jk}Z^k)}\,\partial_l\\
-        &\qquad+Y^j\,(\cancel{\partial_i\partial_jZ^l}+\partial_i\Gamma^l_{jk}\,Z^k+\cancel{\Gamma^l_{jk}\,\partial_iZ^k})\,\partial_l+Y^j\,(\cancel{\partial_jZ^m}+\Gamma^m_{jk}Z^k)\,\Gamma^l_{im}\,\partial_l\Big]\\[0.6em]
+        &\qquad+Y^j\,(\cancel{\partial_i\partial_jZ^l}+\partial_i\Gamma^l_{jk}\,Z^k+\cancel{\Gamma^l_{jk}\,\partial_iZ^k})\,\partial_l+Y^j\,(\cancel{\partial_jZ^m}+\Gamma^m_{jk}Z^k)\,\Gamma^l_{im}\,\partial_l\Big],\\[0.6em]
         \nabla_Y(\nabla_XZ)&\overset{\varphi}{=}Y^j\,\nabla_{\partial_j}\big(X^i\,\nabla_{\partial_i}(Z^l\,\partial_l)\big)=Y^j\Big[\cancel{\partial_jX^i\,(\partial_iZ^l+\Gamma^l_{ik}Z^k)}\,\partial_l\\
-        &\qquad+X^i\,(\cancel{\partial_j\partial_iZ^l}+\partial_j\Gamma^l_{ik}\,Z^k+\cancel{\Gamma^l_{ik}\,\partial_jZ^k})\,\partial_l+X^i\,(\cancel{\partial_iZ^m}+\Gamma^m_{ik}Z^k)\,\Gamma^l_{jm}\,\partial_l\Big]\\[0.6em]
-        \nabla_{[X,Y]}Z&\overset{\varphi}{=}(\cancel{X^i\,\partial_iY^k}-\cancel{Y^j\,\partial_jX^k})\,(\partial_kZ^l+\Gamma^l_{km}Z^m)\,\partial_l
+        &\qquad+X^i\,(\cancel{\partial_j\partial_iZ^l}+\partial_j\Gamma^l_{ik}\,Z^k+\cancel{\Gamma^l_{ik}\,\partial_jZ^k})\,\partial_l+X^i\,(\cancel{\partial_iZ^m}+\Gamma^m_{ik}Z^k)\,\Gamma^l_{jm}\,\partial_l\Big],\\[0.6em]
+        \nabla_{[X,Y]}Z&\overset{\varphi}{=}(\cancel{X^i\,\partial_iY^k}-\cancel{Y^j\,\partial_jX^k})\,(\partial_kZ^l+\Gamma^l_{km}Z^m)\,\partial_l.
         \end{aligned}
         $$
 
         $$
-        \therefore\quad\mathrm{Riem}(X,Y)\,Z\overset{\varphi}{=}\big(\overbrace{\partial_i\Gamma^k_{jl}-\partial_j\Gamma^k_{il}+\Gamma^k_{im}\Gamma^m_{jl}-\Gamma^k_{jm}\Gamma^m_{il}}^{\footnotesize R^k{}_{lij}\ \text{components of Riem}}\big)\,X^iY^jZ^l\,\partial_k
+        \therefore\quad\mathrm{Riem}(X,Y)\,Z\overset{\varphi}{=}\overbrace{\big(\partial_i\Gamma^k_{jl}-\partial_j\Gamma^k_{il}+\Gamma^k_{im}\Gamma^m_{jl}-\Gamma^k_{jm}\Gamma^m_{il}\big)}^{\mathclap{\footnotesize R^k{}_{lij}\ \text{components of Riem}}}\,X^iY^jZ^l\,\partial_k.
         $$
         """
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: curvature and parallel transport
+    # section
+    lk.section("Curvature and parallel transport")
     return
 
 
@@ -422,19 +439,19 @@ def _(lk, parallelogram_sketch):
         r"""
         How does this relate to parallel transport?
 
-        Given $p\in M$ and $X_p,Y_p\in T_pM$, choose $\varphi$ with $\varphi(p)=0$, $X_p\overset{\varphi}{=}X^i\,\partial_i|_p$, $Y_p\overset{\varphi}{=}Y^j\,\partial_j|_p$,
+        Given $p\in \mathcal{M}$ and $X_p,Y_p\in T_p\mathcal{M}$, choose $\varphi$ with $\varphi(p)=0$, $X_p\overset{\varphi}{=}X^i\,\partial_i|_p$, $Y_p\overset{\varphi}{=}Y^j\,\partial_j|_p$,
         and consider the closed path $\gamma$ following
 
         $$
         \begin{aligned}
-        \gamma_1(t)&=\varphi^{-1}(t\,X^ie_i),&t&\in[0,\varepsilon]\\
-        \gamma_2(t)&=\varphi^{-1}(\varepsilon X^ie_i+t\,Y^je_j),&t&\in[0,\delta]\\
-        \gamma_3(t)&=\varphi^{-1}((\varepsilon-t)\,X^ie_i+\delta\,Y^je_j),&t&\in[0,\varepsilon]\\
+        \gamma_1(t)&=\varphi^{-1}(t\,X^ie_i),&t&\in[0,\varepsilon],\\
+        \gamma_2(t)&=\varphi^{-1}(\varepsilon X^ie_i+t\,Y^je_j),&t&\in[0,\delta],\\
+        \gamma_3(t)&=\varphi^{-1}((\varepsilon-t)\,X^ie_i+\delta\,Y^je_j),&t&\in[0,\varepsilon],\\
         \gamma_4(t)&=\varphi^{-1}((\delta-t)\,Y^je_j),&t&\in[0,\delta],
         \end{aligned}
         $$
 
-        for sufficiently small $\varepsilon,\delta>0$
+        for sufficiently small $\varepsilon,\delta>0$.
         """,
         lk.figure(parallelogram_sketch()),
     )
@@ -447,7 +464,7 @@ def _(lk):
     # theorem: curvature from parallel transport around a loop
     lk.theorem(
         r"""
-        Given $Z_p\in T_pM$, let
+        Given $Z_p\in T_p\mathcal{M}$, let
 
         $$
         Z_1=P^{\gamma_1}_{0,\varepsilon}(Z_p),\quad Z_2=P^{\gamma_2}_{0,\delta}(Z_1),\quad Z_3=P^{\gamma_3}_{0,\varepsilon}(Z_2),\quad Z_4=P^{\gamma_4}_{0,\delta}(Z_3).
@@ -459,6 +476,7 @@ def _(lk):
         \lim_{\varepsilon,\delta\to0}\frac{Z_4-Z_p}{\varepsilon\delta}=-\mathrm{Riem}(X_p,Y_p)\,Z_p.
         $$
         """,
+        title="Curvature and Parallel Transport",
         label="thm-holonomy",
     )
     return
@@ -470,13 +488,13 @@ def _(lk):
     # proof idea
     lk.sketch(
         r"""
-        Taylor expansions in $\varepsilon$ and $\delta$
+        Taylor expansions in $\varepsilon$ and $\delta$:
 
         $$
         \begin{aligned}
         Z_1^k&\approx Z^k-\varepsilon\,\Gamma^k_{il}X^iZ^l+\frac{\varepsilon^2}{2}\big(\Gamma^k_{im}\Gamma^m_{jl}-\partial_i\Gamma^k_{jl}\big)X^iX^jZ^l+\dots\\
         &\ \ \vdots\\
-        Z_4^k&\approx Z^k+\varepsilon\delta\,\big(\Gamma^k_{jm}\Gamma^m_{il}-\Gamma^k_{im}\Gamma^m_{jl}+\partial_j\Gamma^k_{il}-\partial_i\Gamma^k_{jl}\big)X^iY^jZ^l+\dots
+        Z_4^k&\approx Z^k+\varepsilon\delta\,\big(\Gamma^k_{jm}\Gamma^m_{il}-\Gamma^k_{im}\Gamma^m_{jl}+\partial_j\Gamma^k_{il}-\partial_i\Gamma^k_{jl}\big)X^iY^jZ^l+\dots.
         \end{aligned}
         $$
         """
@@ -490,9 +508,9 @@ def _(lk):
     # example: curvature of the sphere
     lk.example(
         r"""
-        $M=\mathbb S^2$, &nbsp; $g\overset{\psi}{=}d\phi\,d\phi+(\sin\phi)^2\,d\theta\,d\theta$
+        $\mathcal{M}=\mathbb S^2$, &nbsp; $g\overset{\psi}{=}d\phi\,d\phi+(\sin\phi)^2\,d\theta\,d\theta$.
 
-        $\Gamma^\phi_{ij}=\begin{bmatrix}0&0\\0&-\sin\phi\cos\phi\end{bmatrix}$, &nbsp; $\Gamma^\theta_{ij}=\begin{bmatrix}0&\cot\phi\\\cot\phi&0\end{bmatrix}$
+        $\Gamma^\phi_{ij}=\begin{bmatrix}0&0\\0&-\sin\phi\cos\phi\end{bmatrix}$, &nbsp; $\Gamma^\theta_{ij}=\begin{bmatrix}0&\cot\phi\\\cot\phi&0\end{bmatrix}$.
 
         $$
         \underbrace{R^k{}_{lij}}_{\mathclap{\footnotesize 2^4\text{ components}}}=\underbrace{\partial_i\Gamma^k_{jl}-\partial_j\Gamma^k_{il}+\Gamma^k_{im}\Gamma^m_{jl}-\Gamma^k_{jm}\Gamma^m_{il}}_{\footnotesize\text{anti-symmetric in }ij\text{!}},
@@ -500,9 +518,9 @@ def _(lk):
 
         $$
         \begin{aligned}
-        \Longrightarrow\quad&R^k{}_{lij}=-R^k{}_{lji}\\
-        \Longrightarrow\quad&R^k{}_{lij}=0,\quad\text{if }i=j\\
-        \Longrightarrow\quad&\underbrace{R^k{}_{l\phi\theta}}_{\mathclap{\footnotesize 2^2\text{ components!}}}=-R^k{}_{l\theta\phi}\quad\text{can be non-zero!}
+        &\Longrightarrow\quad R^k{}_{lij}=-R^k{}_{lji},\\
+        &\Longrightarrow\quad R^k{}_{lij}=0,\quad\text{if }i=j,\\
+        &\Longrightarrow\quad \underbrace{R^k{}_{l\phi\theta}}_{\mathclap{\footnotesize 2^2\text{ components!}}}=-R^k{}_{l\theta\phi}\quad\text{can be non-zero!}
         \end{aligned}
         $$
 
@@ -512,9 +530,9 @@ def _(lk):
 
         $$
         \begin{alignedat}{2}
-        &\leadsto\quad(k,l)=(\phi,\phi):\quad&R^\phi{}_{\phi\phi\theta}&=\partial_\phi\underbrace{\Gamma^\phi_{\theta\phi}}_{0}-\partial_\theta\underbrace{\Gamma^\phi_{\phi\phi}}_{0}+\underbrace{\Gamma^\phi_{\phi m}}_{0}\Gamma^m_{\theta\phi}-\Gamma^\phi_{\theta m}\underbrace{\Gamma^m_{\phi\phi}}_{0}=0\\[1.2em]
-        &\leadsto\quad(k,l)=(\theta,\theta):\quad&R^\theta{}_{\theta\phi\theta}&=\partial_\phi\underbrace{\Gamma^\theta_{\theta\theta}}_{0}-\underbrace{\partial_\theta\Gamma^\theta_{\phi\theta}}_{0}+\underbrace{\Gamma^\theta_{\phi m}\Gamma^m_{\theta\theta}}_{\substack{\Gamma^\theta_{\phi\theta}\Gamma^\theta_{\theta\theta}\\\mathrlap{\;\;=0}\hphantom{\Gamma^\theta_{\phi\theta}\Gamma^\theta_{\theta\theta}}}}-\underbrace{\Gamma^\theta_{\theta m}\Gamma^m_{\phi\theta}}_{\substack{\Gamma^\theta_{\theta\phi}\Gamma^\phi_{\phi\theta}\\\mathrlap{\;\;=0}\hphantom{\Gamma^\theta_{\theta\phi}\Gamma^\phi_{\phi\theta}}}}=0\\[1.2em]
-        &\leadsto\quad(k,l)=(\phi,\theta):\quad&R^\phi{}_{\theta\phi\theta}&=\underbrace{\partial_\phi\Gamma^\phi_{\theta\theta}}_{-(\cos\phi)^2+(\sin\phi)^2}-\partial_\theta\underbrace{\Gamma^\phi_{\phi\theta}}_{0}+\underbrace{\Gamma^\phi_{\phi m}\Gamma^m_{\theta\theta}}_{\substack{\Gamma^\phi_{\phi\phi}\Gamma^\phi_{\theta\theta}\\\mathrlap{\;\;=0}\hphantom{\Gamma^\phi_{\phi\phi}\Gamma^\phi_{\theta\theta}}}}-\underbrace{\Gamma^\phi_{\theta m}\Gamma^m_{\phi\theta}}_{\substack{\Gamma^\phi_{\theta\theta}\Gamma^\theta_{\phi\theta}\\\mathrlap{\;\;=-(\cos\phi)^2}\hphantom{\Gamma^\phi_{\theta\theta}\Gamma^\theta_{\phi\theta}}}}=(\sin\phi)^2\\[1.2em]
+        &\leadsto\quad(k,l)=(\phi,\phi):\quad&R^\phi{}_{\phi\phi\theta}&=\partial_\phi\underbrace{\Gamma^\phi_{\theta\phi}}_{0}-\partial_\theta\underbrace{\Gamma^\phi_{\phi\phi}}_{0}+\underbrace{\Gamma^\phi_{\phi m}}_{0}\Gamma^m_{\theta\phi}-\Gamma^\phi_{\theta m}\underbrace{\Gamma^m_{\phi\phi}}_{0}=0,\\[1.2em]
+        &\leadsto\quad(k,l)=(\theta,\theta):\quad&R^\theta{}_{\theta\phi\theta}&=\partial_\phi\underbrace{\Gamma^\theta_{\theta\theta}}_{0}-\underbrace{\partial_\theta\Gamma^\theta_{\phi\theta}}_{0}+\underbrace{\Gamma^\theta_{\phi m}\Gamma^m_{\theta\theta}}_{\substack{\Gamma^\theta_{\phi\theta}\Gamma^\theta_{\theta\theta}\\\mathrlap{\;\;=0}\hphantom{\Gamma^\theta_{\phi\theta}\Gamma^\theta_{\theta\theta}}}}-\underbrace{\Gamma^\theta_{\theta m}\Gamma^m_{\phi\theta}}_{\substack{\Gamma^\theta_{\theta\phi}\Gamma^\phi_{\phi\theta}\\\mathrlap{\;\;=0}\hphantom{\Gamma^\theta_{\theta\phi}\Gamma^\phi_{\phi\theta}}}}=0,\\[1.2em]
+        &\leadsto\quad(k,l)=(\phi,\theta):\quad&R^\phi{}_{\theta\phi\theta}&=\underbrace{\partial_\phi\Gamma^\phi_{\theta\theta}}_{-(\cos\phi)^2+(\sin\phi)^2}-\partial_\theta\underbrace{\Gamma^\phi_{\phi\theta}}_{0}+\underbrace{\Gamma^\phi_{\phi m}\Gamma^m_{\theta\theta}}_{\substack{\Gamma^\phi_{\phi\phi}\Gamma^\phi_{\theta\theta}\\\mathrlap{\;\;=0}\hphantom{\Gamma^\phi_{\phi\phi}\Gamma^\phi_{\theta\theta}}}}-\underbrace{\Gamma^\phi_{\theta m}\Gamma^m_{\phi\theta}}_{\substack{\Gamma^\phi_{\theta\theta}\Gamma^\theta_{\phi\theta}\\\mathrlap{\;\;=-(\cos\phi)^2}\hphantom{\Gamma^\phi_{\theta\theta}\Gamma^\theta_{\phi\theta}}}}=(\sin\phi)^2,\\[1.2em]
         &\leadsto\quad(k,l)=(\theta,\phi):\quad&R^\theta{}_{\phi\phi\theta}&=\underbrace{\partial_\phi\Gamma^\theta_{\theta\phi}}_{-(\sin\phi)^{-2}}-\partial_\theta\underbrace{\Gamma^\theta_{\phi\phi}}_{0}+\underbrace{\Gamma^\theta_{\phi m}\Gamma^m_{\theta\phi}}_{\substack{\Gamma^\theta_{\phi\theta}\Gamma^\theta_{\theta\phi}\\\mathrlap{\;\;=(\cot\phi)^2}\hphantom{\Gamma^\theta_{\phi\theta}\Gamma^\theta_{\theta\phi}}}}-\Gamma^\theta_{\theta m}\underbrace{\Gamma^m_{\phi\phi}}_{0}=-1.
         \end{alignedat}
         $$
@@ -528,7 +546,7 @@ def _(lk):
     # module: sphere
     # consequence: the curvature of the sphere as a matrix
     lk.prose(
-        r"$$\Longrightarrow\quad R^k{}_{l\phi\theta}=-R^k{}_{l\theta\phi}=\mk{\begin{bmatrix}0&(\sin\phi)^2\\-1&0\end{bmatrix}}$$",
+        r"$$\Longrightarrow\quad R^k{}_{l\phi\theta}=-R^k{}_{l\theta\phi}=\begin{bmatrix}0&(\sin\phi)^2\\-1&0\end{bmatrix}.$$",
     )
     return
 

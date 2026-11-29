@@ -137,6 +137,7 @@ def _(lk):
     lk.recap(
         r"$\gamma:\mathbb R\longrightarrow\mathbb M^4$, &nbsp; $\gamma'(t)$ timelike future oriented",
         r"> $\leadsto$ &nbsp; $\lVert\gamma'(t)\rVert^2=-1$ &nbsp; (proper-time length parameterization)",
+        title="Last time",
         topic="Particles in Minkowski spacetime",
     )
     return
@@ -146,7 +147,13 @@ def _(lk):
 def _(lk):
     # module: recap
     # references
-    lk.references("Schutz 2.3–2.7; Carroll 1.4, 1.9; Sasane 12.3–12.4")
+    lk.references("Schutz 2.3-2.7; Carroll 1.4, 1.9; Sasane 12.3-12.4")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("The Lorentz factor and relative velocity")
     return
 
 
@@ -156,11 +163,11 @@ def _(lk):
     # definition: 4-velocity, space of simultaneity
     lk.definition(
         r"""
-        Given a particle $\gamma:\mathbb R\longrightarrow\mathbb M^4$ we call
+        Given a particle $\gamma:\mathbb R\longrightarrow\mathbb M^4$, we call
 
-        > $u(t)=\gamma'(t)$ &nbsp; the **4-velocity** of $\gamma$ at $\gamma(t)$ &nbsp; (assumed $\lVert u(t)\rVert^2=-1$)
+        > $u(t)=\gamma'(t)$ &nbsp; the **4-velocity** of $\gamma$ at $\gamma(t)$ &nbsp; (assumed $\lVert u(t)\rVert^2=-1$),
 
-        > $S^{u(t)}_{\gamma(t)}=\gamma(t)+u(t)^\perp$ &nbsp; the **space of simultaneity** of $\gamma$ at $\gamma(t)$
+        > $S^{u(t)}_{\gamma(t)}=\gamma(t)+u(t)^\perp$ &nbsp; the **space of simultaneity** of $\gamma$ at $\gamma(t)$.
         """,
         label="def-4-velocity",
     )
@@ -171,12 +178,30 @@ def _(lk):
 def _(lk):
     # module: Lorentz factor
     # theorem: the decomposition of a 4-velocity
-    lk.theorem(
+    lk.proposition(
         [
-            r"Given two particles $\gamma,\sigma$, with &nbsp; $\gamma(t)=\sigma(s)=p$, &nbsp; $\gamma'(t)=u(t)$, &nbsp; $\sigma'(s)=v(s)$",
+            r"Given two particles $\gamma,\sigma$, with $\gamma(t)=\sigma(s)=p$, $\gamma'(t)=u(t)$, and $\sigma'(s)=v(s)$,",
             r"the 4-velocity of $\sigma$ at $p$ decomposes uniquely as",
-            r"$$\begin{aligned}v&=\underbrace{-\eta(u,v)\,u}_{\text{parallel to }u}+\underbrace{\big(v+\eta(u,v)\,u\big)}_{\text{orthogonal to }u}\\[0.4em]&=\underbrace{\Gamma(\gamma,\sigma)}_{\footnotesize\begin{matrix}\text{Lorentz factor}\\\text{of }\sigma\text{ relative }\gamma\end{matrix}}\big(u+\underbrace{\nu(\gamma,\sigma)}_{\footnotesize\begin{matrix}\text{velocity of }\sigma\\\text{relative }\gamma\end{matrix}}\big)\qquad(\text{at }p).\end{aligned}$$",
-            r"> $\leadsto$ &nbsp; $\begin{cases}\Gamma(\gamma,\sigma)=-\eta(u,v)>0\\\nu(\gamma,\sigma)=\dfrac{v}{\Gamma(\gamma,\sigma)}-u\in u^\perp\end{cases}$ &nbsp;&nbsp; (at $p$)",
+            r"""
+            $$
+            \begin{aligned}
+            v &= \underbrace{-\eta(u,v)\,u}_{\text{parallel to }u}+\underbrace{\big(v+\eta(u,v)\,u\big)}_{\text{orthogonal to }u}\\[6pt]
+            &= \overbrace{\Gamma(\gamma,\sigma)}^{\mathclap{\footnotesize\begin{matrix}\text{Lorentz factor}\\\text{of }\sigma\text{ relative }\gamma\end{matrix}}}\big(u+\underbrace{\nu(\gamma,\sigma)}_{\mathclap{\footnotesize\begin{matrix}\text{velocity of }\sigma\\\text{relative }\gamma\end{matrix}}}\big)\qquad(\text{at }p),
+            \end{aligned}
+            $$
+            """,
+            r"""
+            $$
+            \leadsto\quad
+            \left\{
+            \begin{aligned}
+            \Gamma(\gamma,\sigma) &= -\eta(u,v)>0,\\[4pt]
+            \nu(\gamma,\sigma) &= \frac{v}{\Gamma(\gamma,\sigma)}-u\in u^\perp,
+            \end{aligned}
+            \right.
+            \qquad(\text{at }p).
+            $$
+            """,
         ],
         label="thm-decomposition",
     )
@@ -189,19 +214,15 @@ def _(decomposition_scene, lk):
     # example: two inertial particles
     lk.example(
         [
-            r"Suppose &nbsp; $\gamma(t)=p+t\,u$, &nbsp; $\sigma(s)=p+s\,v$ &nbsp; are inertial particles (straight lines)",
+            r"Suppose $\gamma(t)=p+t\,u$ and $\sigma(s)=p+s\,v$ are inertial particles (straight lines).",
             r"""
-            > Choose &nbsp; $o=p\in\mathbb M^4$ &nbsp; origin event
+            > Choose origin event $o=p\in\mathbb M^4$ and inertial frame $\left\{\begin{aligned}e_0 &= u\in\mathbb V,\\ e_i &\in u^\perp\subset\mathbb V.\end{aligned}\right.$
 
-            > > and &nbsp; $\left.\begin{aligned}e_0&=u\in\mathbb V\\e_i&\in u^\perp\subset\mathbb V\end{aligned}\right\}$ &nbsp; inertial frame
-
-            > $\Longrightarrow$ &nbsp; $\gamma(t)=\begin{bmatrix}t\\0\\0\\0\end{bmatrix}$, &nbsp;&nbsp; $\sigma(s)=\begin{bmatrix}s\,v^0\\s\,v^1\\s\,v^2\\s\,v^3\end{bmatrix}$
+            > $\Longrightarrow$ &nbsp; $\gamma(t)=\begin{bmatrix}t\\0\\0\\0\end{bmatrix}$, &nbsp;&nbsp; $\sigma(s)=\begin{bmatrix}s\,v^0\\s\,v^1\\s\,v^2\\s\,v^3\end{bmatrix}$.
             """,
-            r"$$\Gamma(\gamma,\sigma)=-\eta(u,v)=-(-1)\,v^0=v^0>0$$",
-            lk.aside(
-                r"$$\nu(\gamma,\sigma)=\frac{1}{v^0}\begin{bmatrix}v^0\\v^1\\v^2\\v^3\end{bmatrix}-\begin{bmatrix}1\\0\\0\\0\end{bmatrix}=\frac{1}{v^0}\begin{bmatrix}0\\v^1\\v^2\\v^3\end{bmatrix}\in u^\perp$$",
-                r"$\nu(\gamma,\sigma)=\dfrac{\text{displacement along }u^\perp}{\text{displacement along }u}$",
-            ),
+            r"$$\Gamma(\gamma,\sigma)=-\eta(u,v)=-(-1)\,v^0=v^0>0,$$",
+            r"$$\nu(\gamma,\sigma)=\frac{1}{v^0}\begin{bmatrix}v^0\\v^1\\v^2\\v^3\end{bmatrix}-\begin{bmatrix}1\\0\\0\\0\end{bmatrix}=\frac{1}{v^0}\begin{bmatrix}0\\v^1\\v^2\\v^3\end{bmatrix}\in u^\perp,$$",
+            r"where $\nu(\gamma,\sigma)=\dfrac{\text{displacement along }u^\perp}{\text{displacement along }u}$.",
             lk.figure(decomposition_scene()),
         ],
         label="ex-inertial-pair",
@@ -213,15 +234,17 @@ def _(decomposition_scene, lk):
 def _(lk):
     # module: Lorentz factor
     # theorem: the relative speed is bounded
-    lk.theorem(
+    lk.corollary(
         [
-            r"For any two particles $\gamma,\sigma$",
-            lk.aside(
-                r"$$\begin{aligned}\lVert\nu(\gamma,\sigma)\rVert^2&=\frac{\lVert v\rVert^2}{\Gamma(\gamma,\sigma)^2}+2\,\mk{\frac{\Gamma(\gamma,\sigma)}{\Gamma(\gamma,\sigma)}}+\mk{\lVert u\rVert^2}\\[0.3em]&=1+\frac{\lVert v\rVert^2}{\Gamma(\gamma,\sigma)^2}<1.\end{aligned}$$",
-                r"$\Gamma(\gamma,\sigma)/\Gamma(\gamma,\sigma)=1$, &nbsp; $\lVert u\rVert^2=-1$",
-                at=1,
-                rows=2,
-            ),
+            r"For any two particles $\gamma,\sigma$,",
+            r"""
+            $$
+            \begin{aligned}
+            \lVert\nu(\gamma,\sigma)\rVert^2 &= \frac{\lVert v\rVert^2}{\Gamma(\gamma,\sigma)^2}+2\,\frac{\Gamma(\gamma,\sigma)}{\Gamma(\gamma,\sigma)}+\lVert u\rVert^2\\[4pt]
+            &= 1+\frac{\lVert v\rVert^2}{\Gamma(\gamma,\sigma)^2}<1.
+            \end{aligned}
+            $$
+            """,
         ],
         label="thm-speed-bound",
     )
@@ -233,10 +256,8 @@ def _(lk):
     # module: Lorentz factor
     # consequence: a universal speed limit
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; speed of $\sigma$ relative to $\gamma$ is <span class='lk-mark'>bounded above</span>!",
-            "universal maximum relative speed limit",
-        ),
+        r"Here we used $\lVert u\rVert^2=-1$.",
+        r"$\leadsto$ &nbsp; the speed of $\sigma$ relative to $\gamma$ is bounded above (a universal maximum relative speed limit)!",
     )
     return
 
@@ -247,11 +268,17 @@ def _(lk):
     # corollary: the Lorentz factor from the relative speed
     lk.corollary(
         [
-            r"For any two particles $\gamma,\sigma$",
-            r"$$\Gamma(\gamma,\sigma)=\frac{1}{\sqrt{1-\lVert\nu(\gamma,\sigma)\rVert^2}}\geq1\qquad(\text{at }p=\gamma(t)=\sigma(s)).$$",
+            r"For any two particles $\gamma,\sigma$,",
+            r"$$\Gamma(\gamma,\sigma)=\frac{1}{\sqrt{1-\lVert\nu(\gamma,\sigma)\rVert^2}}\geq 1\qquad(\text{at }p=\gamma(t)=\sigma(s)).$$",
         ],
         label="cor-lorentz-factor",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Photons")
     return
 
 
@@ -273,10 +300,17 @@ def _(lk):
 def _(lk):
     # module: photons
     # theorem: the decomposition for a photon
-    lk.theorem(
+    lk.proposition(
         [
-            r"Given a particle $\gamma$ and a photon $\xi$ &nbsp; $\left(\begin{matrix}p=\gamma(t)=\xi(s)\\\gamma'(t)=u(t)\\\xi'(s)=w(s)\end{matrix}\right)$",
-            r"$$\begin{aligned}w&=\underbrace{-\eta(u,w)\,u}_{\text{parallel}}+\underbrace{\big(w+\eta(u,w)\,u\big)}_{\text{orthogonal}}\\[0.4em]&=-\eta(u,w)\big(u+\nu(\gamma,\xi)\big).\end{aligned}$$",
+            r"Given a particle $\gamma$ and a photon $\xi$ &nbsp; $\left(\begin{matrix}p=\gamma(t)=\xi(s)\\\gamma'(t)=u(t)\\\xi'(s)=w(s)\end{matrix}\right)$,",
+            r"""
+            $$
+            \begin{aligned}
+            w &= \underbrace{-\eta(u,w)\,u}_{\text{parallel}}+\underbrace{\big(w+\eta(u,w)\,u\big)}_{\text{orthogonal}}\\[6pt]
+            &= -\eta(u,w)\big(u+\nu(\gamma,\xi)\big).
+            \end{aligned}
+            $$
+            """,
         ],
         label="thm-photon",
     )
@@ -288,10 +322,10 @@ def _(lk):
     # module: photons
     # corollary: photons move at the maximum speed
     lk.corollary(
-        lk.aside(
-            r"$$\lVert\nu(\gamma,\xi)\rVert^2=\frac{\mk{\lVert w\rVert^2}}{\eta(u,w)^2}+2\,\mk{\frac{\eta(u,w)}{\eta(u,w)}}+\mk{\lVert u\rVert^2}=1$$",
-            r"$\lVert w\rVert^2=0$, &nbsp; $\lVert u\rVert^2=-1$,<br>$\eta(u,w)/\eta(u,w)=1$",
-        ),
+        [
+            r"$$\lVert\nu(\gamma,\xi)\rVert^2=\frac{\lVert w\rVert^2}{\eta(u,w)^2}+2\,\frac{\eta(u,w)}{\eta(u,w)}+\lVert u\rVert^2=1,$$",
+            r"since $\lVert w\rVert^2=0$ and $\lVert u\rVert^2=-1$.",
+        ],
         label="cor-photon-speed",
     )
     return
@@ -303,10 +337,7 @@ def _(decomposition_scene, lk):
     # consequences: photons are the particles of light
     lk.prose(
         r"$\leadsto$ &nbsp; photons achieve the maximum speed relative to any particle!",
-        lk.aside(
-            r"$\leadsto$ &nbsp; Maxwell's electromagnetic waves evolve along <span class='lk-mark'>photons</span> in Minkowski spacetime!",
-            r"photons = particles of light (with $c=1$)",
-        ),
+        r"$\leadsto$ &nbsp; Maxwell's electromagnetic waves evolve along photons (particles of light, with $c=1$) in Minkowski spacetime!",
         lk.figure(decomposition_scene(photon=True)),
     )
     return
@@ -324,7 +355,7 @@ def _(lk):
     # definition: 4-momentum
     lk.definition(
         [
-            r"If a particle $\sigma(s)$ has mass $m>0$ its **4-momentum** at $\sigma(s)$ is",
+            r"If a particle $\sigma(s)$ has mass $m>0$, its **4-momentum** at $\sigma(s)$ is",
             r"$$P(s)=m\,\sigma'(s)=m\,v(s).$$",
         ],
         label="def-4-momentum",
@@ -337,9 +368,27 @@ def _(lk):
     # module: energy and momentum
     # energy and spatial momentum relative to another particle
     lk.prose(
-        r"Given another particle $\gamma(t)$",
-        r"> the 4-momentum of $\sigma$ at an event $\sigma(s)=\gamma(t)$",
-        r"$$\begin{aligned}&\begin{aligned}P&=\underbrace{m\,\Gamma(\gamma,\sigma)}_{\footnotesize\begin{matrix}\text{energy of }\sigma\\\text{relative to }\gamma\end{matrix}}u+\underbrace{m\,\Gamma(\gamma,\sigma)\,\nu(\gamma,\sigma)}_{\footnotesize\begin{matrix}\text{spatial momentum}\\\text{of }\sigma\text{ relative to }\gamma\end{matrix}}\\[0.4em]&=\varepsilon(\gamma,\sigma)\,u+\underbrace{\pi(\gamma,\sigma)}_{\in\,u^\perp}\end{aligned}\\[6pt]&\Longrightarrow\quad\begin{cases}\varepsilon=-\eta(P,u)\\\pi=P-\varepsilon\,u\end{cases}.\end{aligned}$$",
+        r"Given another particle $\gamma(t)$,",
+        r"> the 4-momentum of $\sigma$ at an event $\sigma(s)=\gamma(t)$ decomposes as",
+        r"""
+        $$
+        \begin{aligned}
+        P &= \underbrace{m\,\Gamma(\gamma,\sigma)}_{\footnotesize\begin{matrix}\text{energy of }\sigma\\\text{relative to }\gamma\end{matrix}}u+\underbrace{m\,\Gamma(\gamma,\sigma)\,\nu(\gamma,\sigma)}_{\footnotesize\begin{matrix}\text{spatial momentum}\\\text{of }\sigma\text{ relative to }\gamma\end{matrix}}\\[6pt]
+        &= \varepsilon(\gamma,\sigma)\,u+\underbrace{\pi(\gamma,\sigma)}_{\in\,u^\perp},
+        \end{aligned}
+        $$
+        """,
+        r"""
+        $$
+        \Longrightarrow\quad
+        \left\{
+        \begin{aligned}
+        \varepsilon &= -\eta(P,u),\\[4pt]
+        \pi &= P-\varepsilon\,u.
+        \end{aligned}
+        \right.
+        $$
+        """,
     )
     return
 
@@ -351,10 +400,7 @@ def _(lk):
     lk.corollary(
         [
             r"$$\lVert P\rVert^2=m^2\lVert v\rVert^2=\varepsilon(\gamma,\sigma)^2\lVert u\rVert^2+\lVert\pi(\gamma,\sigma)\rVert^2$$",
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $\varepsilon(\gamma,\sigma)^2=m^2+\lVert\pi(\gamma,\sigma)\rVert^2$",
-                r"(energy of $\sigma$ measured by $\gamma$)² =<br>(mass of $\sigma$)² &plus;<br>(spatial momentum of $\sigma$ measured by $\gamma$)²",
-            ),
+            r"$$\Longrightarrow\quad\underbrace{\varepsilon(\gamma,\sigma)^2}_{\text{energy}^2}=\underbrace{m^2}_{\text{mass}^2}+\underbrace{\lVert\pi(\gamma,\sigma)\rVert^2}_{\text{momentum}^2}.$$",
         ],
         label="cor-energy-momentum",
     )
@@ -367,12 +413,15 @@ def _(lk, lorentz_figure):
     # example: small relative speeds
     lk.example(
         [
-            r"For small relative speeds &nbsp; $\lVert\nu(\gamma,\sigma)\rVert^2\ll1$",
-            lk.aside(
-                r"$$\begin{aligned}\varepsilon&=\sqrt{m^2+\lVert\pi\rVert^2}=m\sqrt{1+\frac{\lVert\nu\rVert^2}{1-\lVert\nu\rVert^2}}\approx m+\mk{\tfrac12m\lVert\nu\rVert^2}+O(\lVert\nu\rVert^4)\\[0.3em]\pi&=m\,\Gamma\,\nu=m\frac{\nu}{\sqrt{1-\lVert\nu\rVert^2}}\approx\mk{m\,\nu}+O(\lVert\nu\rVert^3).\end{aligned}$$",
-                [(1, r"$\tfrac12m\lVert\nu\rVert^2$: Newtonian limit"), (2, r"$m\,\nu$: Newtonian limit")],
-                rows=2,
-            ),
+            r"For small relative speeds $\lVert\nu(\gamma,\sigma)\rVert^2\ll 1$,",
+            r"""
+            $$
+            \begin{aligned}
+            \varepsilon &= \sqrt{m^2+\lVert\pi\rVert^2} = m\sqrt{1+\frac{\lVert\nu\rVert^2}{1-\lVert\nu\rVert^2}} \approx m+\tfrac{1}{2}m\lVert\nu\rVert^2+O(\lVert\nu\rVert^4), && (\text{Newtonian limit})\\[6pt]
+            \pi &= m\,\Gamma\,\nu = m\frac{\nu}{\sqrt{1-\lVert\nu\rVert^2}} \approx m\,\nu+O(\lVert\nu\rVert^3). && (\text{Newtonian limit})
+            \end{aligned}
+            $$
+            """,
             r"$\leadsto$ &nbsp; for $\nu(\gamma,\sigma)=0$ &nbsp; $\Longrightarrow$ &nbsp; $\varepsilon=mc^2$ &nbsp; (with $c=1$)!",
             lk.figure(lorentz_figure()),
         ],
@@ -402,14 +451,18 @@ def _(lk):
     # module: force
     # relativistic models
     lk.prose(
-        r"$\leadsto$ &nbsp; a relativistic model in $\mathbb M^4$ is the prescription of a 4-force $F(s)=\mathcal F(\sigma(s),\sigma'(s))$ along a particle $\sigma:\mathbb R\longrightarrow\mathbb M^4$ for some rule",
-        r"$$\mathcal F:\mathbb M^4\times\mathbb V\longrightarrow\mathbb V$$",
-        r"e.g. Maxwell: &nbsp; $\mathcal F$ anti-symmetric &plus; Maxwell's equations",
-        lk.aside(
-            r"> $\displaystyle\begin{aligned}\Longrightarrow\quad\sigma''(s)&=\frac{q}{m}\,\mathcal F(\sigma(s),\sigma'(s))\\[0.3em]&=\frac{q}{m}\,\Gamma(\gamma,\sigma)\Big(\eta\big(E(\gamma),\nu(\gamma,\sigma)\big)\,u\\&\hspace{6em}+E(\gamma)+\nu(\gamma,\sigma)\times B(\gamma)\Big)\end{aligned}$",
-            r"with respect to any other particle $\gamma$",
-            at="last",
-        ),
+        r"$\leadsto$ &nbsp; a relativistic model in $\mathbb M^4$ is the prescription of a 4-force $F(s)=\mathcal{F}(\sigma(s),\sigma'(s))$ along a particle $\sigma:\mathbb R\longrightarrow\mathbb M^4$ for some rule",
+        r"$$\mathcal{F}:\mathbb M^4\times\mathbb V\longrightarrow\mathbb V.$$",
+        r"E.g. Maxwell: $\mathcal{F}$ anti-symmetric $+$ Maxwell's equations:",
+        r"""
+        $$
+        \begin{aligned}
+        \Longrightarrow\quad\sigma''(s) &= \frac{q}{m}\,\mathcal{F}(\sigma(s),\sigma'(s))\\[4pt]
+        &= \frac{q}{m}\,\Gamma(\gamma,\sigma)\Big(\eta\big(E(\gamma),\nu(\gamma,\sigma)\big)\,u + E(\gamma) + \nu(\gamma,\sigma)\times B(\gamma)\Big),
+        \end{aligned}
+        $$
+        """,
+        r"with respect to any other particle $\gamma$.",
     )
     return
 
