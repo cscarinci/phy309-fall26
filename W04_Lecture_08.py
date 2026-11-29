@@ -181,12 +181,12 @@ def _(Figure, lk, math, np):
     def smooth_figure():
         # a map between manifolds and its coordinate expression in two charts
         sk = lk.sk
-        A = "A"
+        A = r"\tilde{\mathcal{U}}"
         a, b, H = 3.7, 11.9, 6.4  # centres of M and N, and their height
         fig, ax = sk.sketch((-1.2, 16.8), (-0.9, 8.5))
         M = sk.shape(a, H, 2.6, 1.6, waves=((2, 0.06, 0.6), (3, 0.03, 2.2)))
         N = sk.shape(b, H, 2.6, 1.6, waves=((2, 0.06, 2.0), (3, 0.03, 0.9)))
-        for Mx, name, ang, cx, u, v in ((M, "$M$", 160, a, "$U$", rf"$f^{{-1}}({A})$"), (N, "$N$", 20, b, "$f(U)$", f"${A}$")):
+        for Mx, name, ang, cx, u, v in ((M, r"$\mathcal{M}$", 160, a, r"$\mathcal{U}$", rf"$f^{{-1}}({A})$"), (N, r"$\mathcal{N}$", 20, b, r"$f(\mathcal{U})$", f"${A}$")):
             sk.outline(ax, Mx, name=name, at=sk.rim(Mx, ang, 0.4))
             Ax = sk.shape(cx - 0.55, H - 0.3, 1.0, 0.7, waves=((2, 0.06, 1.0), (3, 0.03, 0.3)), tilt=10)
             Bx = sk.shape(cx + 0.55, H - 0.35, 1.0, 0.7, waves=((2, 0.06, -0.6), (3, 0.03, 1.9)), tilt=-12)
@@ -200,8 +200,8 @@ def _(Figure, lk, math, np):
         Lo = sk.shape(cL + 0.8, Y, 1.1, 1.2, waves=((2, 0.05, 1.1),))
         R = sk.shape(cR, Y, 1.1, 0.85, waves=((2, 0.06, 2.4), (3, 0.03, 0.2)))
         Ro = sk.shape(cR - 0.8, Y, 1.1, 1.2, waves=((2, 0.05, -0.8),))
-        for img, other, col, cut, Rn, nm, cx in ((L, Lo, lk.RED, lk.BLUE, r"$\mathbb{R}^m$", rf"$\varphi(U \cap f^{{-1}}({A}))$", cL),
-                                                (R, Ro, lk.BLUE, lk.RED, r"$\mathbb{R}^n$", rf"$\psi(f(U) \cap {A})$", cR)):
+        for img, other, col, cut, Rn, nm, cx in ((L, Lo, lk.RED, lk.BLUE, r"$\mathbb{R}^m$", rf"$\varphi(\mathcal{{U}} \cap f^{{-1}}({A}))$", cL),
+                                                (R, Ro, lk.BLUE, lk.RED, r"$\mathbb{R}^n$", rf"$\psi(f(\mathcal{{U}}) \cap {A})$", cR)):
             sk.axes(ax, cx - 1.65, Y - 1.4, 3.0, 2.9, Rn)
             sk.overlap(ax, other, img)
             sk.outline(ax, img, col)
@@ -244,19 +244,20 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        r"$\leadsto$ &nbsp; Set of points $M\ni p$",
-        r"$\leadsto$ &nbsp; Collection of charts &nbsp; $\mathcal A\ni\varphi_\alpha:U_\alpha\subseteq M\longrightarrow V_\alpha\subseteq\mathbb R^m$",
+        r"$\leadsto$ &nbsp; Set of points $\mathcal{M}\ni p$",
+        r"$\leadsto$ &nbsp; Collection of charts &nbsp; $\mathcal{A}\ni\varphi_\alpha:\mathcal{U}_\alpha\subseteq \mathcal{M}\longrightarrow \mathcal{V}_\alpha\subseteq\mathbb R^m$",
         r"""
-        > • &nbsp; $\bigcup_\alpha U_\alpha=M$
+        > • &nbsp; $\bigcup_\alpha \mathcal{U}_\alpha=\mathcal{M}$
 
-        > • &nbsp; $V_\alpha\subseteq\mathbb R^m$ &nbsp; open sets
+        > • &nbsp; $\mathcal{V}_\alpha\subseteq\mathbb R^m$ &nbsp; open sets
 
-        > • &nbsp; $\varphi_\alpha:U_\alpha\overset{\sim}{\longrightarrow}V_\alpha$ &nbsp; bijection
+        > • &nbsp; $\varphi_\alpha:\mathcal{U}_\alpha\overset{\sim}{\longrightarrow}\mathcal{V}_\alpha$ &nbsp; bijection
 
-        > • &nbsp; $\varphi_\alpha(U_\alpha\cap U_\beta)\subseteq V_\alpha$, &nbsp; $\varphi_\beta(U_\alpha\cap U_\beta)\subseteq V_\beta$ &nbsp; also open
+        > • &nbsp; $\varphi_\alpha(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)\subseteq \mathcal{V}_\alpha$, &nbsp; $\varphi_\beta(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)\subseteq \mathcal{V}_\beta$ &nbsp; also open
 
-        > • &nbsp; $\varphi_\beta\circ\varphi_\alpha^{-1}:\varphi_\alpha(U_\alpha\cap U_\beta)\longrightarrow\varphi_\beta(U_\alpha\cap U_\beta)$ &nbsp; smooth with smooth inverse
+        > • &nbsp; $\varphi_\beta\circ\varphi_\alpha^{-1}:\varphi_\alpha(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)\longrightarrow\varphi_\beta(\mathcal{U}_\alpha\cap \mathcal{U}_\beta)$ &nbsp; smooth with smooth inverse
         """,
+        title="Last time",
         topic="Manifolds",
     )
     return
@@ -266,7 +267,13 @@ def _(lk):
 def _(lk):
     # module: recap
     # references
-    lk.references("Schutz 6.1; Carroll 2.2–2.3; Sasane 1.3, 2.1")
+    lk.references("Schutz 6.1; Carroll 2.2-2.3; Sasane 1.3, 2.1")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Charts on the sphere")
     return
 
 
@@ -280,9 +287,9 @@ def _(lk, stereo_scene):
             r"""
             Choose $n=(0,0,1)$
 
-            > Define &nbsp; $\varphi_n:U_n\longrightarrow V_n$ &nbsp; via
+            > Define &nbsp; $\varphi_n:\mathcal{U}_n\longrightarrow \mathcal{V}_n$ &nbsp; via
 
-            > > $U_n=\mathbb S^2-\{n\}$, &nbsp; $V_n=\mathbb R^2$
+            > > $\mathcal{U}_n=\mathbb S^2-\{n\}$, &nbsp; $\mathcal{V}_n=\mathbb R^2$
 
             > > $\varphi_n(x,y,z)=(u,v)=\Big(\dfrac{x}{1-z},\ \dfrac{y}{1-z}\Big)$
 
@@ -292,9 +299,9 @@ def _(lk, stereo_scene):
 
             Similarly, choose $s=(0,0,-1)$
 
-            > Define &nbsp; $\varphi_s:U_s\longrightarrow V_s$ &nbsp; via
+            > Define &nbsp; $\varphi_s:\mathcal{U}_s\longrightarrow \mathcal{V}_s$ &nbsp; via
 
-            > > $U_s=\mathbb S^2-\{s\}$, &nbsp; $V_s=\mathbb R^2$
+            > > $\mathcal{U}_s=\mathbb S^2-\{s\}$, &nbsp; $\mathcal{V}_s=\mathbb R^2$
 
             > > $\varphi_s(x,y,z)=(\tilde u,\tilde v)=\Big(\dfrac{x}{1+z},\ \dfrac{y}{1+z}\Big)$
 
@@ -302,27 +309,27 @@ def _(lk, stereo_scene):
             """,
             lk.figure(stereo_scene()),
             r"""
-            • &nbsp; $U_n\cup U_s=(\mathbb S^2-\{n\})\cup(\mathbb S^2-\{s\})=\mathbb S^2$
+            • &nbsp; $\mathcal{U}_n\cup \mathcal{U}_s=(\mathbb S^2-\{n\})\cup(\mathbb S^2-\{s\})=\mathbb S^2$
 
-            • &nbsp; $V_n=\mathbb R^2$, &nbsp; $V_s=\mathbb R^2$ &nbsp; open
+            • &nbsp; $\mathcal{V}_n=\mathbb R^2$, &nbsp; $\mathcal{V}_s=\mathbb R^2$ &nbsp; open
 
-            • &nbsp; $\varphi_n:U_n\to V_n$, &nbsp; $\varphi_s:U_s\to V_s$ &nbsp; bijective
+            • &nbsp; $\varphi_n:\mathcal{U}_n\to \mathcal{V}_n$, &nbsp; $\varphi_s:\mathcal{U}_s\to \mathcal{V}_s$ &nbsp; bijective
 
-            $\begin{aligned}\text{•}\ \ \ &\varphi_n(U_n\cap U_s)=\varphi_n(\mathbb S^2-\{n,s\})=\mathbb R^2-\{(0,0)\}\\&\varphi_s(U_n\cap U_s)=\varphi_s(\mathbb S^2-\{n,s\})=\mathbb R^2-\{(0,0)\}\quad\text{open!}\end{aligned}$
+            $\begin{aligned}\text{•}\ \ \ &\varphi_n(\mathcal{U}_n\cap \mathcal{U}_s)=\varphi_n(\mathbb S^2-\{n,s\})=\mathbb R^2-\{(0,0)\},\\&\varphi_s(\mathcal{U}_n\cap \mathcal{U}_s)=\varphi_s(\mathbb S^2-\{n,s\})=\mathbb R^2-\{(0,0)\}\quad\text{open!}\end{aligned}$
 
-            $\displaystyle\begin{alignedat}{2}\text{•}\ \ \ &\varphi_s\circ\varphi_n^{-1}(u,v)&&=\varphi_s\Big(\frac{2u}{1+u^2+v^2},\ \frac{2v}{1+u^2+v^2},\ \frac{-1+u^2+v^2}{1+u^2+v^2}\Big)\\[0.3em]&&&=\Big(\frac{2u}{2(u^2+v^2)},\ \frac{2v}{2(u^2+v^2)}\Big)\\[0.3em]&&&=\Big(\frac{u}{u^2+v^2},\ \frac{v}{u^2+v^2}\Big)=(\tilde u,\tilde v)\end{alignedat}$
+            $\displaystyle\begin{alignedat}{2}\text{•}\ \ \ &\varphi_s\circ\varphi_n^{-1}(u,v)&&=\varphi_s\Big(\frac{2u}{1+u^2+v^2},\ \frac{2v}{1+u^2+v^2},\ \frac{-1+u^2+v^2}{1+u^2+v^2}\Big)\\[4pt]&&&=\Big(\frac{2u}{2(u^2+v^2)},\ \frac{2v}{2(u^2+v^2)}\Big)\\[4pt]&&&=\Big(\frac{u}{u^2+v^2},\ \frac{v}{u^2+v^2}\Big)=(\tilde u,\tilde v)\end{alignedat}$
 
             > $\leadsto$ &nbsp; diffeomorphism &nbsp; $\mathbb R^2-\{(0,0)\}\longrightarrow\mathbb R^2-\{(0,0)\}$
 
             > > we can differentiate it infinitely many times
 
-            > > it is invertible &nbsp; $(\varphi_s\circ\varphi_n^{-1})^{-1}=\varphi_n\circ\varphi_s^{-1}$
+            > > it is invertible: &nbsp; $(\varphi_s\circ\varphi_n^{-1})^{-1}=\varphi_n\circ\varphi_s^{-1}$
 
-            > > and inverse is also infinitely differentiable
+            > > and the inverse is also infinitely differentiable:
 
-            > > > $\varphi_n\circ\varphi_s^{-1}(\tilde u,\tilde v)=\Big(\dfrac{\tilde u}{\tilde u^2+\tilde v^2},\ \dfrac{\tilde v}{\tilde u^2+\tilde v^2}\Big)$
+            > > > $\varphi_n\circ\varphi_s^{-1}(\tilde u,\tilde v)=\Big(\dfrac{\tilde u}{\tilde u^2+\tilde v^2},\ \dfrac{\tilde v}{\tilde u^2+\tilde v^2}\Big)$.
 
-            $\therefore$ &nbsp; $\mathbb S^2$, &nbsp; $\mathcal A=\{\varphi_n,\varphi_s\}$ &nbsp; is a 2-manifold.
+            $\therefore$ &nbsp; $\mathbb S^2$, &nbsp; $\mathcal{A}=\{\varphi_n,\varphi_s\}$ &nbsp; is a 2-manifold.
             """,
         ],
         label="ex-sphere-atlas",
@@ -331,23 +338,20 @@ def _(lk, stereo_scene):
 
 
 @app.cell(hide_code=True)
-def _(angles_scene, charts_figure, lk, s_phi, s_theta):
+def _(angles_scene, lk):
     # module: charts on the sphere
     # remark: more compatible charts, the stereographic charts at any point and the polar and azimuthal angles
     lk.remark(
         [
-            r"There are many more charts $\varphi:U\subseteq\mathbb S^2\to V\subseteq\mathbb R^2$ which are “compatible” with $\varphi_n$ and $\varphi_s$ in the sense",
-            r"$$\varphi_\alpha\circ\varphi^{-1}:\varphi(U\cap U_\alpha)\longrightarrow\varphi_\alpha(U\cap U_\alpha)\quad\text{is a diffeomorphism for }\alpha=n,s.$$",
-            lk.aside(
-                r"> $\leadsto$ &nbsp; choose any $q\in\mathbb S^2$ and define &nbsp; $\varphi_q:\mathbb S^2-\{q\}\to\mk{\mathbb R^2}$ &nbsp; the stereographic projection based at $q$",
-                r"$\mathbb R^2\approx(q-o)^\perp\subseteq\mathbb R^3$",
-            ),
+            r"There are many more charts $\varphi:\mathcal{U}\subseteq\mathbb S^2\to \mathcal{V}\subseteq\mathbb R^2$ which are “compatible” with $\varphi_n$ and $\varphi_s$ in the sense that",
+            r"$$\varphi_\alpha\circ\varphi^{-1}:\varphi(\mathcal{U}\cap \mathcal{U}_\alpha)\longrightarrow\varphi_\alpha(\mathcal{U}\cap \mathcal{U}_\alpha)\quad\text{is a diffeomorphism for }\alpha=n,s.$$",
+            r"> $\leadsto$ &nbsp; choose any $q\in\mathbb S^2$ and define $\varphi_q:\mathbb S^2-\{q\}\to\mathbb R^2$, the stereographic projection based at $q$ (identifying $\mathbb R^2\approx(q-o)^\perp\subseteq\mathbb R^3$).",
             r"""
-            > $\leadsto$ &nbsp; choose $q=n\in\mathbb S^2$ and $e_1\in(n-o)^\perp$ and define
+            > $\leadsto$ &nbsp; choose $q=n\in\mathbb S^2$ and an orthonormal basis $e_1,e_2\in(n-o)^\perp$ and define
 
             > > $\phi:\mathbb S^2-\{n,s\}\to(0,\pi)$, &nbsp;&nbsp; $\theta:\mathbb S^2-\{\text{half meridian through }e_1\}\to(0,2\pi)$
 
-            > > $\cos\phi(p)=\langle p-o,n-o\rangle$, &nbsp;&nbsp; $\cos\theta(p)=\dfrac{\langle p-o,e_1\rangle}{\sin\phi(p)}$
+            > > $\cos\phi(p)=\langle p-o,n-o\rangle$, &nbsp;&nbsp; $\cos\theta(p)=\dfrac{\langle p-o,e_1\rangle}{\sin\phi(p)}$, &nbsp;&nbsp; $\sin\theta(p)=\dfrac{\langle p-o,e_2\rangle}{\sin\phi(p)}$
 
             > > the polar and azimuthal angles, giving
 
@@ -355,19 +359,37 @@ def _(angles_scene, charts_figure, lk, s_phi, s_theta):
             """,
             lk.figure(angles_scene()),
             r"""
-            > > $\displaystyle\begin{aligned}\psi^{-1}(\phi,\theta)&=(\sin\phi\cos\theta,\ \sin\phi\sin\theta,\ \cos\phi)\\[0.3em]&=(x,y,z)\\[0.3em]&=\Big(\frac{2u}{1+u^2+v^2},\ \frac{2v}{1+u^2+v^2},\ \frac{-1+u^2+v^2}{1+u^2+v^2}\Big)\\[0.3em]&=\varphi_n^{-1}(u,v)\end{aligned}$
+            $$
+            \begin{aligned}
+            \psi^{-1}(\phi,\theta) &= (\sin\phi\cos\theta,\ \sin\phi\sin\theta,\ \cos\phi)\\[4pt]
+            &= (x,y,z)\\[4pt]
+            &= \Big(\frac{2u}{1+u^2+v^2},\ \frac{2v}{1+u^2+v^2},\ \frac{-1+u^2+v^2}{1+u^2+v^2}\Big)\\[4pt]
+            &= \varphi_n^{-1}(u,v),
+            \end{aligned}
+            $$
             """,
-            lk.aside(
-                r"> > > $\Longrightarrow$ &nbsp; $\mk{(u,v)=\varphi_n\circ\psi^{-1}(\phi,\theta)}=\big(\cot\tfrac{\phi}{2}\cos\theta,\ \cot\tfrac{\phi}{2}\sin\theta\big)$",
-                r"diffeomorphism from $(0,\pi)\times(0,2\pi)$<br>to $\mathbb R^2-\{\lambda e_1,\ \lambda\geq0\}$",
-            ),
-            lk.interactive(charts_figure(s_phi.value, s_theta.value), controls=[s_phi, s_theta]),
-            lk.aside(
-                r"$\therefore$ &nbsp; $\mathbb S^2$, &nbsp; $\mk{\mathcal A}=\{\varphi_n,\varphi_s,\varphi_q,\psi\}$ &nbsp; is also a 2-manifold.",
-                r"we assume $\mathcal A$ contains all possible<br>compatible charts (maximal atlas)",
-            ),
+            r"> > > $\Longrightarrow$ &nbsp; $(u,v)=\varphi_n\circ\psi^{-1}(\phi,\theta)=\big(\cot\tfrac{\phi}{2}\cos\theta,\ \cot\tfrac{\phi}{2}\sin\theta\big)$, a diffeomorphism from $(0,\pi)\times(0,2\pi)$ to $\mathbb R^2-\{\lambda e_1,\ \lambda\geq 0\}$.",
+            r"$\therefore$ &nbsp; $\mathbb S^2$ with $\mathcal{A}=\{\varphi_n,\varphi_s,\varphi_q,\psi\}$ is also a 2-manifold.",
         ]
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(charts_figure, lk, s_phi, s_theta):
+    # module: charts on the sphere
+    # interactive chart comparison (isolated from angles_scene so dragging sliders does not reset the 3D view)
+    lk.interactive(
+        charts_figure(s_phi.value, s_theta.value),
+        controls=[s_phi, s_theta],
+        caption=r"One point $p\in\mathbb S^2$ in the three charts $\psi$, $\varphi_n$, and $\varphi_s$.",
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Smooth maps between manifolds")
     return
 
 
@@ -378,12 +400,11 @@ def _(lk, smooth_figure):
     lk.module(
         lk.definition(
             [
-                r"Given two manifolds $(M^m,\mathcal A)$ and $(N^n,\mathcal B)$ we can define smooth maps from $M$ to $N$ using their charts: &nbsp; $f:M\to N$ is called **smooth** (or differentiable) (or continuous) (or any adjective)",
-                r"if for any choices of charts",
-                r"$$\varphi:U\subseteq M\longrightarrow V\subseteq\mathbb R^m,\qquad\psi:A\subseteq N\longrightarrow B\subseteq\mathbb R^n,$$",
-                r"the local representation of $f$ in those charts",
-                r"$$\psi\circ f\circ\varphi^{-1}:\underset{\begin{matrix}\cap\\\mathbb R^m\end{matrix}}{\varphi(U\cap f^{-1}(A))}\longrightarrow\underset{\begin{matrix}\cap\\\mathbb R^n\end{matrix}}{\psi(f(U)\cap A)},$$",
-                r"is smooth (or differentiable) (or continuous) (or any adjective)",
+                r"Given two manifolds $(\mathcal{M}^m,\mathcal{A})$ and $(\mathcal{N}^n,\mathcal{B})$, a continuous map $f:\mathcal{M}\to\mathcal{N}$ is called **smooth** (or differentiable) if for any choices of charts",
+                r"$$\varphi:\mathcal{U}\subseteq\mathcal{M}\longrightarrow\mathcal{V}\subseteq\mathbb R^m,\qquad\psi:\tilde{\mathcal{U}}\subseteq\mathcal{N}\longrightarrow\tilde{\mathcal{V}}\subseteq\mathbb R^n,$$",
+                r"the local representation of $f$ in those charts,",
+                r"$$\psi\circ f\circ\varphi^{-1}:\varphi(\mathcal{U}\cap f^{-1}(\tilde{\mathcal{U}}))\subseteq\mathbb R^m\longrightarrow\psi(f(\mathcal{U})\cap\tilde{\mathcal{U}})\subseteq\mathbb R^n,$$",
+                r"is smooth (or differentiable).",
             ],
             label="def-smooth-map",
         ),
@@ -394,13 +415,19 @@ def _(lk, smooth_figure):
 
 @app.cell(hide_code=True)
 def _(lk):
+    lk.section("Tangent vectors and tangent spaces")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
     # module: tangent vectors
     # what is needed next
     lk.prose(
         r"""
-        To define derivatives of smooth functions, we need a notion of “directions” on manifolds
+        To define derivatives of smooth functions, we need a notion of “directions” on manifolds:
 
-        > $\leadsto$ &nbsp; tangent vectors
+        > $\leadsto$ &nbsp; tangent vectors.
         """
     )
     return
@@ -411,29 +438,40 @@ def _(curves_figure, lk):
     # module: tangent vectors
     # derivatives on affine spaces use paths, and paths exist on manifolds too
     lk.prose(
-        r"On affine spaces &nbsp; $(\mathbb A,\mathbb V,-)$, &nbsp; $(\mathbb B,\mathbb W,-)$",
-        r"> given &nbsp; $p\in\mathbb A$ &nbsp; and &nbsp; $v\in\mathbb V$ &nbsp; and &nbsp; $f:\mathbb A\to\mathbb B$",
-        r"> > $\leadsto$ &nbsp; derivative of $f$ at $p$ in the direction of $v$",
-        lk.aside(
-            r"$$\begin{aligned}Df_p(v)&=\lim_{t\to0}\frac{f(\mk{p+tv})-f(p)}{t}\\[0.3em]&=\lim_{t\to0}\frac{f(\mk{\gamma(t)})-f(p)}{t}\end{aligned}$$",
-            [(1, "using affine structure"), (2, r"using curves on $\mathbb A$")],
-            rows=2,
-        ),
-        lk.aside(
-            r"for *any* curve &nbsp; $\gamma:\mathbb R\to\mathbb A$ &nbsp; such that &nbsp; $\begin{cases}\gamma(0)=p\in\mathbb A\\\mk{\gamma'(0)}=v\in\mathbb V\end{cases}$",
-            r"$\gamma'(0)=\displaystyle\lim_{s\to0}\frac{\gamma(s)-\gamma(0)}{s}$",
-        ),
+        r"On affine spaces $(\mathbb A,\mathbb V,-)$ and $(\mathbb B,\mathbb W,-)$:",
+        r"> given $p\in\mathbb A$, $v\in\mathbb V$, and $f:\mathbb A\to\mathbb B$,",
+        r"> > $\leadsto$ &nbsp; derivative of $f$ at $p$ in the direction of $v$:",
+        r"""
+        $$
+        \begin{aligned}
+        Df_p(v) &= \lim_{t\to 0}\frac{f(p+tv)-f(p)}{t} && (\text{using affine structure})\\[6pt]
+        &= \lim_{t\to 0}\frac{f(\gamma(t))-f(p)}{t}, && (\text{using curves on }\mathbb A)
+        \end{aligned}
+        $$
+        """,
+        r"for *any* curve $\gamma:\mathbb R\to\mathbb A$ such that",
+        r"""
+        $$
+        \left\{
+        \begin{aligned}
+        \gamma(0) &= p\in\mathbb A,\\[4pt]
+        \gamma'(0) &= v\in\mathbb V,
+        \end{aligned}
+        \right.
+        $$
+        """,
+        r"where $\gamma'(0)=\displaystyle\lim_{s\to 0}\frac{\gamma(s)-\gamma(0)}{s}$.",
         lk.figure(curves_figure()),
         r"> $\leadsto$ &nbsp; for $Df_p(v)$, all paths through $p$ with velocity $v$ are equivalent!",
         lk.gap(),
         r"""
-        On a manifold $(M,\mathcal A)$
+        On a manifold $(\mathcal{M},\mathcal{A})$:
 
         > $\leadsto$ &nbsp; no immediate notion of vectors
 
         > $\leadsto$ &nbsp; but we can also consider paths through points!
 
-        > $\leadsto$ &nbsp; we will *define* vectors on $M$ as equivalence classes of paths with “same velocity” in charts!
+        > $\leadsto$ &nbsp; we will *define* vectors on $\mathcal{M}$ as equivalence classes of paths with “same velocity” in charts!
         """,
     )
     return
@@ -445,13 +483,20 @@ def _(lk):
     # definition: tangent vector
     lk.definition(
         [
-            r"$M$ $m$-manifold, &nbsp; $p\in M$, &nbsp; a **tangent vector** to $M$ at $p$ is an equivalence class of smooth paths on $M$",
-            lk.aside(
-                r"$$v_p=[\gamma]_p=\left\{\sigma:\mathbb R\to M\ \middle|\ \begin{matrix}\sigma(0)=\gamma(0)=p\ \text{ and}\\(\mk{\varphi}\circ\sigma)'(0)=(\varphi\circ\gamma)'(0)\end{matrix}\right\}.$$",
-                r"for any chart $\varphi:U\subseteq M\to V\subseteq\mathbb R^m$<br>with $p\in U$",
-            ),
-            r"In other words, two smooth paths $\gamma,\sigma$ are considered equivalent if in a chart $\varphi$",
-            r"$$\begin{cases}(\varphi\circ\gamma)(0)=(\varphi\circ\sigma)(0)&\leadsto\quad\gamma(0)=\sigma(0)=p\\[0.3em](\varphi\circ\gamma)'(0)=(\varphi\circ\sigma)'(0)&\leadsto\quad\text{“}\gamma'(0)=\sigma'(0)=v\text{”}.\end{cases}$$",
+            r"Let $\mathcal{M}$ be an $m$-manifold and $p\in \mathcal{M}$. A **tangent vector** to $\mathcal{M}$ at $p$ is an equivalence class of smooth paths on $\mathcal{M}$:",
+            r"$$v_p=[\gamma]_p=\left\{\sigma:\mathbb R\to \mathcal{M}\ \middle|\ \begin{matrix}\sigma(0)=\gamma(0)=p\ \text{ and}\\(\varphi\circ\sigma)'(0)=(\varphi\circ\gamma)'(0)\end{matrix}\right\},$$",
+            r"for any chart $\varphi:\mathcal{U}\subseteq \mathcal{M}\to \mathcal{V}\subseteq\mathbb R^m$ with $p\in \mathcal{U}$.",
+            r"In other words, two smooth paths $\gamma,\sigma$ are considered equivalent if in a chart $\varphi$,",
+            r"""
+            $$
+            \left\{
+            \begin{aligned}
+            (\varphi\circ\gamma)(0) &= (\varphi\circ\sigma)(0) && \leadsto\quad\gamma(0)=\sigma(0)=p,\\[4pt]
+            (\varphi\circ\gamma)'(0) &= (\varphi\circ\sigma)'(0) && \leadsto\quad\text{“}\gamma'(0)=\sigma'(0)=v\text{”}.
+            \end{aligned}
+            \right.
+            $$
+            """,
         ],
         label="def-tangent-vector",
     )
@@ -466,9 +511,9 @@ def _(lk):
         r"""
         If $\gamma\sim\sigma$ with respect to one chart then $\gamma\sim\sigma$ with respect to any other!
 
-        $\psi\circ\gamma(t)=\underbrace{\psi\circ\varphi^{-1}}_{\footnotesize\text{change of coordinates}}\circ\,\varphi\circ\gamma(t)$
+        $\psi\circ\gamma(t)=\underbrace{\psi\circ\varphi^{-1}}_{\mathclap{\footnotesize\text{change of coordinates}}}\circ\,\varphi\circ\gamma(t)$
 
-        > $\Longrightarrow$ &nbsp; $(\psi\circ\gamma)'(t)=\underbrace{D(\psi\circ\varphi^{-1})_{\varphi\circ\gamma(t)}}_{\footnotesize\text{Jacobian matrix}}\big((\varphi\circ\gamma)'(t)\big)$
+        > $\Longrightarrow$ &nbsp; $(\psi\circ\gamma)'(t)=\underbrace{D(\psi\circ\varphi^{-1})_{\varphi\circ\gamma(t)}}_{\mathclap{\footnotesize\text{Jacobian matrix}}}\big((\varphi\circ\gamma)'(t)\big)$
 
         > $\Longrightarrow$ &nbsp; $[\gamma]_p$ is defined independent of the choice of charts!
         """
@@ -484,7 +529,12 @@ def _(lk):
         r"""
         We denote by
 
-        $$\begin{aligned}T_pM&=\text{set of tangent vectors to }M\text{ at }p\\[0.3em]&=\textbf{tangent space}\text{ to }M\text{ at }p.\end{aligned}$$
+        $$
+        \begin{aligned}
+        T_p\mathcal{M} &= \text{set of tangent vectors to }\mathcal{M}\text{ at }p\\[4pt]
+        &= \textbf{tangent space}\text{ to }\mathcal{M}\text{ at }p.
+        \end{aligned}
+        $$
         """,
         label="def-tangent-space",
     )

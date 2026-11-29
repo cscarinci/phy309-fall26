@@ -42,42 +42,76 @@ TITLES = {  # lecture number -> title shown on the index
     12: "Review: calculus on manifolds",
     14: "Metrics",
     15: "Lorentzian metrics",
-    16: "Covectors and tensors",
+    16: "Covectors and differentials",
     17: "Tensor fields",
     18: "Calculus of tensor fields on manifolds",
     19: "Connections on manifolds",
     20: "Geodesics of Schwarzschild spacetime",
-    21: "Curvature of (M,g)",
+    21: r"Curvature of $(\mathcal M, g)$",
     22: "Tidal forces and curvature",
     23: "The Einstein equation",
+    24: "Vacuum Einstein equations and Birkhoff's theorem",
 }
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PHY309 Differential Geometry and General Relativity</title>
+<link rel="stylesheet" href="katex/katex.min.css">
 <style>
-  body {{ font-family: "Latin Modern Roman", "CMU Serif", Georgia, serif; color: #111; background: #fff;
+  body {{ font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif; color: #111; background: #fff;
          max-width: 46rem; margin: 0 auto; padding: 2rem 1rem; font-size: 1.1rem; line-height: 1.5; }}
+  .katex {{ font-size: 1em; }}
   .title {{ color: #1b458f; font-weight: 700; font-size: 1.9rem; text-align: center; margin: 1rem 0 .3rem; }}
   .inst {{ color: #1b458f; text-align: center; font-size: 1.2rem; }}
-  .meta {{ display: grid; grid-template-columns: auto 1fr auto 1fr; gap: .5rem 1.5rem; margin: 2rem 0;
-          padding: 1rem 1.2rem; text-align: right; border-top: 1px solid #1b458f; border-bottom: 1px solid #1b458f; }}
-  .meta b {{ text-align: left; }}
-  @media (max-width: 600px) {{ .meta {{ grid-template-columns: auto 1fr; }} }}
+  .meta {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; row-gap: .4rem; margin: 1.8rem 0 1.6rem;
+          padding: .9rem 1rem; font-size: .98rem; border-top: 1px solid #1b458f; border-bottom: 1.5px solid #1b458f; }}
+  .meta-item {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }}
+  .meta-item b {{ text-align: left; white-space: nowrap; }}
+  .meta-item span {{ text-align: right; white-space: nowrap; }}
+  .desc {{ margin: 0 0 1.6rem; color: #222; }}
+  .syllabus-extra {{ margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid #d8d8d8; font-size: 1rem; }}
+  .syllabus-extra h2 {{ font-size: 1.1rem; color: #1b458f; margin: 1rem 0 .3rem; }}
+  .syllabus-extra h2:first-child {{ margin-top: 0; }}
+  .syllabus-extra p, .syllabus-extra ul {{ margin: 0 0 .5rem; }}
+  @media (max-width: 680px) {{ .meta {{ grid-template-columns: 1fr; }} }}
   h2 {{ font-size: 1.2rem; margin: 1.8rem 0 .4rem; }}
   ul {{ list-style: none; padding: 0; margin: 0; }}
   li {{ padding: .15rem 0; }}
   a {{ color: #1b458f; }}
   .none {{ opacity: .55; font-style: italic; }}
-  .license {{ margin-top: 3rem; font-size: .9rem; opacity: .7; }}
+  .license {{ margin-top: 2.5rem; font-size: .9rem; opacity: .7; }}
 </style></head><body>
 <div class="title">Differential Geometry<br>and General Relativity</div>
 <div class="inst">Daegu Gyeongbuk Institute of Science and Technology<br>School of Undergraduate Studies</div>
-<div class="meta"><b>Document</b><span>Lecture notes</span><b>Course</b><span>PHY309</span>
-<b>Lectures</b><span>{count} available</span><b>Instructor</b><span>Professor Scarinci</span></div>
+<div class="meta">
+  <div class="meta-item"><b>Course</b><span>PHY309</span></div>
+  <div class="meta-item"><b>Semester</b><span>Fall 2026</span></div>
+  <div class="meta-item"><b>Time</b><span>Tue, Thu 09:00-10:30</span></div>
+  <div class="meta-item"><b>Room</b><span>E7 L21</span></div>
+  <div class="meta-item"><b>Instructor</b><span>Professor Scarinci</span></div>
+  <div class="meta-item"><b>Contact</b><span><a href="mailto:cscarinci@dgist.ac.kr">cscarinci@dgist.ac.kr</a></span></div>
+  <div class="meta-item"><b>Office hours</b><span><a href="https://cal.com/cscarinci">Thu 10:45-11:45</a></span></div>
+  <div class="meta-item"><b>Office</b><span>E7 L10</span></div>
+  <div class="meta-item"><b>Document</b><span>Lecture notes</span></div>
+  <div class="meta-item"><b>Lectures</b><span>{count} available</span></div>
+</div>
+<p class="desc">This course introduces Einstein's geometric theory of gravity from a mathematical point of view. Basic concepts of differential geometry (manifolds, metrics, connections, geodesics and the curvature tensor) are developed in conjunction with basic concepts of general relativity (spacetime, causality, the Einstein field equations, cosmological models and black holes).</p>
 {parts}
+<div class="syllabus-extra">
+  <h2>Prerequisites</h2>
+  <p>Multivariable calculus, linear algebra, and Physics I-II are required. Analytical mechanics and special relativity are not assumed.</p>
+  <h2>References (supplementary)</h2>
+  <ul>
+    <li><i>A First Course in General Relativity</i>, Schutz (Cambridge)</li>
+    <li><i>An Introduction to Riemannian Geometry</i>, Godinho and Nat&aacute;rio (Springer)</li>
+    <li><i>Spacetime and Geometry</i>, Carroll (Cambridge)</li>
+    <li><i>A Mathematical Introduction to General Relativity</i>, Sasane (World Scientific)</li>
+  </ul>
+</div>
 <p class="license">&copy; 2026 Carlos Scarinci &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> &middot; <a href="https://github.com/cscarinci/phy309-fall26">GitHub</a></p>
+<script src="katex/katex.min.js"></script>
+<script>document.querySelectorAll(".math").forEach(el => katex.render(el.textContent, el, {{throwOnError: false}}));</script>
 </body></html>
 """
 
@@ -110,12 +144,16 @@ NAV_CSS = """<style>
 
 def nav_html(number, numbers):
     """Subtle previous / index / next links for the page of lecture `number`."""
+    ordered = sorted(numbers)
+    i = ordered.index(number)
     links = []
-    if number - 1 in numbers:
-        links.append(f'<a href="../Lecture_{number - 1:02d}/" title="Lecture {number - 1:02d}">&larr; {number - 1:02d}</a>')
+    if i > 0:
+        prev = ordered[i - 1]
+        links.append(f'<a href="../Lecture_{prev:02d}/" title="Lecture {prev:02d}">&larr; {prev:02d}</a>')
     links.append('<a href="../" title="All lectures">Index</a>')
-    if number + 1 in numbers:
-        links.append(f'<a href="../Lecture_{number + 1:02d}/" title="Lecture {number + 1:02d}">{number + 1:02d} &rarr;</a>')
+    if i + 1 < len(ordered):
+        nxt = ordered[i + 1]
+        links.append(f'<a href="../Lecture_{nxt:02d}/" title="Lecture {nxt:02d}">{nxt:02d} &rarr;</a>')
     return NAV_CSS + '<nav class="phy-nav">' + "".join(links) + "</nav>" + ask_html()
 
 
@@ -199,6 +237,11 @@ def main():
     shutil.rmtree(HERE / "_wheel")
     shutil.copytree(PACKAGE / "katex", SITE / "katex", dirs_exist_ok=True)  # labels of the 3D figures, offline
     style = f"<style>{(PACKAGE / 'style.css').read_text(encoding='utf-8')}</style>"
+    widget_style = (
+        '<style title="marimo-lk-widgets">'
+        r':host(marimo-slider) .min-w-\[16px\] { min-width: 5.5ch !important; font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap; }'
+        '</style>'
+    )
     site_class = '<script>document.documentElement.classList.add("lk-site")</script>'  # style.css: dims the controls until Python runs
 
     for number in notebooks:  # previous / next navigation, injected into each exported page
@@ -207,17 +250,20 @@ def main():
         html = html.replace("</body>", nav_html(number, notebooks) + "</body>", 1)
         html = re.sub(r"<script data-goatcounter=.*?</script>", "", html, flags=re.S).replace("</head>", COUNTER + "</head>", 1)
         if uses_lecturekit(notebooks[number]):
-            html = html.replace("</head>", style + site_class + "</head>", 1)
+            html = html.replace("</head>", style + widget_style + site_class + "</head>", 1)
         page.write_text(html, encoding="utf-8")
 
     covered = {n for _, first, last in PARTS for n in range(first, last + 1)}
     for number in sorted(set(notebooks) - covered):
         print(f"warning: lecture {number:02d} is outside every part in PARTS and will not appear on the index")
 
+    def render_title(s):
+        return re.sub(r"\$([^$]+)\$", r'<span class="math">\1</span>', s)
+
     sections = []
     for name, first, last in PARTS:
         items = [
-            f'<li><a href="Lecture_{n:02d}/">Lecture {n:02d}</a> &mdash; {TITLES.get(n, "")}</li>'
+            f'<li><a href="Lecture_{n:02d}/">Lecture {n:02d}</a> - {render_title(TITLES.get(n, ""))}</li>'
             for n in range(first, last + 1)
             if n in notebooks
         ]

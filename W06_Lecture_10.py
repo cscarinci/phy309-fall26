@@ -58,9 +58,9 @@ def _(Figure, lk, math, np):
         for col, dy, bend, name in ((lk.BLUE, 0.85, 0.2, r"$\gamma$"), (lk.RED, 0.0, 0.0, r"$\tilde\gamma$"), (lk.ORANGE, -0.85, -0.2, r"$\hat\gamma$")):
             sk.maps(ax, (-0.2, Y + dy), (1.4, Y + dy), name, col, bend=bend, side=-1, gap=0.3, lw=1.3)
         M = sk.shape(5.3, Y, 3.1, 2.25, waves=((2, 0.06, 0.6), (3, 0.03, 2.2)))
-        sk.outline(ax, M, name="$M$", at=sk.rim(M, 215, 0.4))
+        sk.outline(ax, M, name=r"$\mathcal{M}$", at=sk.rim(M, 215, 0.4))
         U = sk.shape(5.6, Y + 0.15, 1.95, 1.4, waves=((2, 0.06, 1.0), (3, 0.03, 0.3)), tilt=8)
-        sk.outline(ax, U, lk.GREY, "$U$", sk.rim(U, 155, 0.3), tint=False)
+        sk.outline(ax, U, lk.GREY, r"$\mathcal{U}$", sk.rim(U, 155, 0.3), tint=False)
         P = (5.5, Y + 0.65)
         s = np.linspace(-1.4, 1.4, 80)
         for col, k in ((lk.BLUE, 0.35), (lk.RED, -0.4), (lk.ORANGE, -0.9)):
@@ -71,7 +71,7 @@ def _(Figure, lk, math, np):
         # the chart: phi(U), an open set of R^m, below and to the right of M
         sk.axes(ax, 8.2, Y - 6.3, 5.4, 4.0)
         I = sk.shape(10.9, Y - 4.05, 1.95, 1.4, waves=((2, 0.06, 2.4),))
-        sk.outline(ax, I, lk.GREY, r"$\varphi(U)$", sk.rim(I, -35, 0.45), tint=False)
+        sk.outline(ax, I, lk.GREY, r"$\varphi(\mathcal{U})$", sk.rim(I, -35, 0.45), tint=False)
         Q = (10.8, Y - 3.55)
         for col, k in ((lk.BLUE, 0.4), (lk.RED, -0.45), (lk.ORANGE, -1.0)):
             ax.plot(*sk.path(Q, (1, 0.1), k, s * (0.78 if k > 0 else 1.0 if k > -0.9 else 0.78)), color=col, lw=sk.LW, zorder=4)
@@ -228,18 +228,31 @@ def _(lk, paths_figure):
     # module: recap
     # recap
     lk.recap(
-        r"$M$ &nbsp; $m$-manifold, &nbsp; $p\in M$ &nbsp; point on $M$",
-        lk.aside(
-            r"$$\begin{aligned}T_pM&=\text{tangent space to }M\text{ at }p\\[0.3em]&=\big\{[\gamma]\mid\gamma:\mathbb R\to M\text{ smooth path with }\gamma(0)=p\\[0.1em]&\phantom{=\big\{}\text{ and }\gamma\sim\tilde\gamma\text{ if }(\mk{\varphi}\circ\gamma)'(0)=(\varphi\circ\tilde\gamma)'(0)\big\}.\end{aligned}$$",
-            r"for some chart $\varphi$<br>(therefore for every chart)",
-            at="last",
-        ),
+        r"$\mathcal{M}$ &nbsp; $m$-manifold, &nbsp; $p\in \mathcal{M}$ &nbsp; point on $\mathcal{M}$",
+        r"""
+        $$
+        \begin{aligned}
+        T_p\mathcal{M} &= \text{tangent space to } \mathcal{M} \text{ at } p \\[0.3em]
+        &= \big\{[\gamma] \mid \gamma:\mathbb R\to \mathcal{M} \text{ smooth path with } \gamma(0)=p \\
+        &\phantom{=\big\{}\text{ and } \gamma\sim\tilde\gamma \text{ if } (\varphi\circ\gamma)'(0)=(\varphi\circ\tilde\gamma)'(0)\big\},
+        \end{aligned}
+        $$
+        """,
+        r"for some chart $\varphi$ (and therefore for every chart).",
         lk.figure(paths_figure()),
-        lk.aside(
-            r"Given &nbsp; $f:M\to N$ &nbsp; <span class='lk-mark'>smooth at $p\in M$</span>",
-            r"$\psi\circ f\circ\varphi^{-1}:\varphi(U\cap f^{-1}(V))\to\psi(f(U)\cap V)$<br>smooth $\forall\,\varphi,\psi$ $\ (p\in U\cap f^{-1}(V))$",
-        ),
-        r"$$Df_p:T_pM\longrightarrow T_{f(p)}N,\qquad Df_p\underbrace{[\gamma]}_{\footnotesize\begin{matrix}\text{velocity vector}\\\text{at }p\in M\end{matrix}}\qquad\quad=\qquad\quad\underbrace{[f\circ\gamma]}_{\footnotesize\begin{matrix}\text{velocity vector}\\\text{at }f(p)\in N\end{matrix}}.$$",
+        r"""
+        Given $f:\mathcal{M}\to \mathcal{N}$ smooth at $p\in \mathcal{M}$:
+
+        > $\psi\circ f\circ\varphi^{-1}:\varphi(\mathcal{U}\cap f^{-1}(\mathcal{V}))\to\psi(f(\mathcal{U})\cap \mathcal{V})$ smooth $\forall\,\varphi,\psi$ with $p\in \mathcal{U}\cap f^{-1}(\mathcal{V})$.
+
+        $$
+        \begin{aligned}
+        Df_p : T_p\mathcal{M} &\longrightarrow T_{f(p)}\mathcal{N}, \\[4pt]
+        \underbrace{[\gamma]}_{\mathclap{\footnotesize\begin{matrix}\text{velocity vector}\\\text{at }p\in \mathcal{M}\end{matrix}}} &\longmapsto Df_p[\gamma] = \underbrace{[f\circ\gamma]}_{\mathclap{\footnotesize\begin{matrix}\text{velocity vector}\\\text{at }f(p)\in \mathcal{N}\end{matrix}}}.
+        \end{aligned}
+        $$
+        """,
+        title="Last time",
         topic="Tangent vectors & the derivative",
     )
     return
@@ -249,7 +262,15 @@ def _(lk, paths_figure):
 def _(lk):
     # module: recap
     # references
-    lk.references("Schutz 6.1; Carroll 2.3; Sasane 2.1–2.4")
+    lk.references("Schutz 6.1; Carroll 2.3; Sasane 2.1-2.4")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: directional derivatives
+    # section
+    lk.section("Directional derivatives")
     return
 
 
@@ -259,12 +280,16 @@ def _(lk):
     # example: the derivative of a scalar function is a directional derivative
     lk.example(
         [
-            r"$f:M\to\mathbb R$ &nbsp; smooth",
-            lk.aside(r"> $\leadsto$ &nbsp; $Df_p:T_pM\longrightarrow T_{f(p)}\mathbb R\mathrel{\mk{\approx}}\mathbb R$", r"using affine structure of $\mathbb R$"),
-            lk.aside(
-                r"> > $v_p=[\gamma]\longmapsto[f\circ\gamma]=\dfrac{d}{dt}\Big|_{t=0}f\circ\gamma(t)=\mk{Df_p(v_p)}$",
-                r"directional derivative at $p$<br>in the direction $v_p$",
-            ),
+            r"$f:\mathcal{M}\to\mathbb R$ smooth:",
+            r"""
+            $$
+            \begin{aligned}
+            Df_p : T_p\mathcal{M} &\longrightarrow T_{f(p)}\mathbb R \approx \mathbb R, \\[4pt]
+            v_p = [\gamma] &\longmapsto [f\circ\gamma] = \frac{d}{dt}\Big|_{t=0} (f\circ\gamma)(t) = Df_p(v_p).
+            \end{aligned}
+            $$
+            """,
+            r"> $\leadsto$ &nbsp; $T_{f(p)}\mathbb R \approx \mathbb R$ (affine structure of $\mathbb R$); $Df_p(v_p)$ is the directional derivative of $f$ at $p$ along $v_p$.",
         ],
         label="ex-scalar-derivative",
     )
@@ -277,35 +302,38 @@ def _(height_chart, height_scene, lk, mo):
     # example: the height function on the sphere, along a latitude and a meridian
     lk.example(
         [
-            r"$\mathbb S^2=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$",
-            lk.aside(r"$h:\mathbb S^2\to\mathbb R$, &nbsp; $h(x,y,z)=z$", "height function"),
-            r"$p=(1,0,0)\in\mathbb S^2$",
-            r"$\begin{aligned}\gamma(t)&=\big(\cos(t),\ \sin(t),\ 0\big)\\[0.2em]\sigma(t)&=\big(\cos(t),\ 0,\ \sin(t)\big)\end{aligned}$",
-            lk.aside(r"$\varphi_n(x,y,z)=\Big(\dfrac{x}{1-z},\ \dfrac{y}{1-z}\Big)$", "local chart"),
-            lk.aside(
-                r"> $\leadsto$ &nbsp; $\varphi_n^{-1}(u,v)=\Big(\dfrac{2u}{1+u^2+v^2},\ \dfrac{2v}{1+u^2+v^2},\ \dfrac{-1+u^2+v^2}{1+u^2+v^2}\Big)$",
-                "local coordinates parameterization",
-            ),
-            lk.aside(r"> $\leadsto$ &nbsp; $h\circ\varphi_n^{-1}(u,v)=\dfrac{-1+u^2+v^2}{1+u^2+v^2}$", r"local coordinate representation of $h$"),
-            lk.aside(
-                r"""
-                > $\leadsto$ &nbsp; $\varphi_n\circ\gamma(t)=\big(\cos(t),\ \sin(t)\big)$
-
-                > $\leadsto$ &nbsp; $\varphi_n\circ\sigma(t)=\Big(\dfrac{\cos(t)}{1-\sin(t)},\ 0\Big)$
-                """,
-                [(1.5, r"local coordinate representation of $\gamma,\sigma$")],
-                rows=2,
-            ),
+            r"$\mathbb S^2=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$, &nbsp; height function $h:\mathbb S^2\to\mathbb R$, &nbsp; $h(x,y,z)=z$, &nbsp; at $p=(1,0,0)\in\mathbb S^2$:",
+            r"""
+            $$
+            \begin{aligned}
+            \gamma(t) &= \big(\cos(t),\ \sin(t),\ 0\big), \\[0.2em]
+            \sigma(t) &= \big(\cos(t),\ 0,\ \sin(t)\big).
+            \end{aligned}
+            $$
+            """,
+            r"""
+            $$
+            \begin{aligned}
+            \varphi_n(x,y,z) &= \Big(\frac{x}{1-z},\ \frac{y}{1-z}\Big), && (\text{local chart}) \\[0.4em]
+            \varphi_n^{-1}(u,v) &= \Big(\frac{2u}{1+u^2+v^2},\ \frac{2v}{1+u^2+v^2},\ \frac{-1+u^2+v^2}{1+u^2+v^2}\Big), && (\text{local parameterization}) \\[0.4em]
+            (h\circ\varphi_n^{-1})(u,v) &= \frac{-1+u^2+v^2}{1+u^2+v^2}, && (\text{local representation of } h) \\[0.4em]
+            (\varphi_n\circ\gamma)(t) &= \big(\cos(t),\ \sin(t)\big), && (\text{local representation of } \gamma) \\[0.4em]
+            (\varphi_n\circ\sigma)(t) &= \Big(\frac{\cos(t)}{1-\sin(t)},\ 0\Big). && (\text{local representation of } \sigma)
+            \end{aligned}
+            $$
+            """,
             lk.gap(),
-            lk.aside(
-                r"$$\begin{aligned}Dh_p[\gamma]&=[h\circ\gamma]=\mk{(h\circ\gamma)'(0)}=\frac{d}{dt}\Big|_{t=0}(0)=0\\[0.3em]&=\big[(h\circ\varphi_n^{-1})\circ(\varphi_n\circ\gamma)\big]\end{aligned}$$",
-                [
-                    (1, r"velocity at $t=0$ of $h\circ\gamma:\mathbb R\to\mathbb R$"),
-                    (2, r"we can only “avoid” this step because $h$ and $\gamma$ are simple<br>usually we must work with coordinate representations"),
-                ],
-                rows=2,
-            ),
-            r"$$\begin{aligned}Dh_p[\sigma]&=[h\circ\sigma]=(h\circ\sigma)'(0)=\frac{d}{dt}\Big|_{t=0}\big(\sin(t)\big)=1\\[0.3em]&=\big[(h\circ\varphi_n^{-1})\circ(\varphi_n\circ\sigma)\big]\end{aligned}$$",
+            r"""
+            $$
+            \begin{aligned}
+            Dh_p[\gamma] &= [h\circ\gamma] = (h\circ\gamma)'(0) = \frac{d}{dt}\Big|_{t=0}(0) = 0 \\[0.3em]
+            &= \big[(h\circ\varphi_n^{-1})\circ(\varphi_n\circ\gamma)\big], \\[0.6em]
+            Dh_p[\sigma] &= [h\circ\sigma] = (h\circ\sigma)'(0) = \frac{d}{dt}\Big|_{t=0}\big(\sin(t)\big) = 1 \\[0.3em]
+            &= \big[(h\circ\varphi_n^{-1})\circ(\varphi_n\circ\sigma)\big].
+            \end{aligned}
+            $$
+            """,
+            r"> $\leadsto$ &nbsp; here $h\circ\gamma:\mathbb R\to\mathbb R$ is simple enough to differentiate directly; in general we work with coordinate representations $(h\circ\varphi_n^{-1})\circ(\varphi_n\circ\gamma)$.",
             lk.figure(mo.hstack([height_scene(), height_chart()], justify="center", align="center", gap=2)),
         ],
         label="ex-height",
@@ -319,11 +347,19 @@ def _(lk):
     # consequence: tangent vectors differentiate scalar functions
     lk.prose(
         r"""
-        $\leadsto$ &nbsp; tangent vectors $v_p=[\gamma]\in T_pM$ let us differentiate scalar functions $f:M\to\mathbb R$
+        $\leadsto$ &nbsp; tangent vectors $v_p=[\gamma]\in T_p\mathcal{M}$ let us differentiate scalar functions $f:\mathcal{M}\to\mathbb R$:
 
-        $$Df_p(v_p)\mathrel{\text{“}{=}\text{”}}\frac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t)$$
+        $$Df_p(v_p)\mathrel{\text{“}{=}\text{”}}\frac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t).$$
         """
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: derivations
+    # section
+    lk.section("Derivations at a point")
     return
 
 
@@ -333,17 +369,11 @@ def _(lk):
     # definition: derivations at a point
     lk.definition(
         [
-            lk.aside(
-                r"Given $p\in M$, the space of **derivations** of $M$ at $p$ is the space of linear <span class='lk-mark'>functionals</span>",
-                "functions of functions",
-            ),
-            lk.aside(r"$$X_p:\mk{C^\infty(M,\mathbb R)}\longrightarrow\mathbb R,$$", r"space of smooth functions on $M$"),
-            lk.aside(r"satisfying the <span class='lk-mark'>Leibniz rule</span>", "product rule"),
-            r"$$X_p(fg)=X_p(f)\,g(p)+f(p)\,X_p(g).$$",
-            lk.aside(
-                r"$\mk{\mathrm{Der}_p(M)}=$ space of derivations of $M$ at $p$",
-                r"= space of functionals that “behave”<br>like derivatives at $p\in M$",
-            ),
+            r"Given $p\in \mathcal{M}$, the space of **derivations** of $\mathcal{M}$ at $p$, denoted $\mathrm{Der}_p(\mathcal{M})$, is the space of linear functionals (functions of functions)",
+            r"$$X_p : \underbrace{C^\infty(\mathcal{M},\mathbb R)}_{\footnotesize\text{smooth functions on }\mathcal{M}} \longrightarrow \mathbb R$$",
+            r"satisfying the **Leibniz rule** (product rule):",
+            r"$$X_p(fg) = X_p(f)\,g(p) + f(p)\,X_p(g).$$",
+            r"> $\leadsto$ &nbsp; functionals that behave like derivatives at $p\in \mathcal{M}$.",
         ],
         label="def-derivations",
     )
@@ -356,13 +386,11 @@ def _(lk):
     # theorem: derivations are tangent vectors
     lk.theorem(
         [
-            r"$$\mathrm{Der}_p(M)\approx T_pM$$",
-            lk.aside(r"> $\leadsto$ &nbsp; directional derivatives <span class='lk-mark'>are derivations</span>", "satisfy Leibniz"),
-            lk.aside(
-                r"> $\leadsto$ &nbsp; every derivation <span class='lk-mark'>is a directional derivative</span>",
-                "is associated to some<br>equivalence class of paths",
-            ),
+            r"$$\mathrm{Der}_p(\mathcal{M})\approx T_p\mathcal{M}.$$",
+            r"> $\leadsto$ &nbsp; every directional derivative is a derivation (satisfies the Leibniz rule),",
+            r"> $\leadsto$ &nbsp; every derivation is a directional derivative (associated to an equivalence class of paths).",
         ],
+        title="Tangent Vectors as Derivations",
         label="thm-derivations",
     )
     return
@@ -375,46 +403,56 @@ def _(lk):
     lk.proof(
         [
             r"""
-            Given $[\gamma]\in T_pM$, choose any representative $\gamma$
+            Given $[\gamma]\in T_p\mathcal{M}$, choose any representative $\gamma$ and define $X_p(f)=\dfrac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t)\in\mathbb R$:
 
-            Define &nbsp; $X_p(f)=\dfrac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t)\in\mathbb R$
+            $$
+            \begin{aligned}
+            \Longrightarrow \quad X_p(f\cdot g) &= \frac{d}{dt}\Big|_{t=0}\big((f\cdot g)\circ\gamma\big) \\[0.3em]
+            &= (f\circ\gamma)'(0)\,g(\gamma(0)) + f(\gamma(0))\,(g\circ\gamma)'(0) \\[0.3em]
+            &= X_p(f)\,g(p) + f(p)\,X_p(g).
+            \end{aligned}
+            $$
 
-            > $\displaystyle\begin{alignedat}{2}\Longrightarrow\quad&X_p(f\cdot g)&&=\frac{d}{dt}\Big|_{t=0}\big((f\cdot g)\circ\gamma\big)\\[0.3em]&&&=(f\circ\gamma)'(0)\,g(\gamma(0))+f(\gamma(0))\,(g\circ\gamma)'(0)\\[0.3em]&&&=X_p(f)\,g(p)+f(p)\,X_p(g)\end{alignedat}$
-
-            > > $\therefore$ &nbsp; $X_p\in\mathrm{Der}_p(M)$.
+            > $\therefore$ &nbsp; $X_p\in\mathrm{Der}_p(\mathcal{M})$.
             """,
             lk.gap(),
             r"""
-            $X_p$ only depends on $[\gamma]$, not on the choice of $\gamma$
+            $X_p$ only depends on $[\gamma]$, not on the choice of representative $\gamma$:
 
-            > $\leadsto$ &nbsp; work in a chart $\varphi$: &nbsp; $f\circ\varphi^{-1}$, &nbsp; $\varphi\circ\gamma$
+            > $\leadsto$ &nbsp; work in a chart $\varphi$ using $f\circ\varphi^{-1}$ and $\varphi\circ\gamma$:
 
-            > > $\displaystyle\begin{alignedat}{2}\Longrightarrow\quad&\frac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t)&&=\frac{d}{dt}\Big|_{t=0}(f\circ\varphi^{-1})\circ(\varphi\circ\gamma)(t)\\[0.3em]&&&=\underbrace{D(f\circ\varphi^{-1})_{\varphi(p)}}_{\footnotesize\begin{matrix}\text{independent}\\\text{of }\gamma\end{matrix}}\ \underbrace{(\varphi\circ\gamma)'(0)}_{\footnotesize\begin{matrix}\text{same for every}\\\gamma\text{ in }[\gamma]\end{matrix}}\end{alignedat}$
+            $$
+            \begin{aligned}
+            \Longrightarrow \quad \frac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t) &= \frac{d}{dt}\Big|_{t=0}(f\circ\varphi^{-1})\circ(\varphi\circ\gamma)(t) \\[0.3em]
+            &= \overbrace{D(f\circ\varphi^{-1})_{\varphi(p)}}^{\mathclap{\footnotesize\begin{matrix}\text{independent}\\\text{of }\gamma\end{matrix}}}\ \underbrace{(\varphi\circ\gamma)'(0)}_{\mathclap{\footnotesize\begin{matrix}\text{same for every}\\\gamma\text{ in }[\gamma]\end{matrix}}}.
+            \end{aligned}
+            $$
             """,
             lk.gap(),
             r"""
-            Conversely, given $X_p\in\mathrm{Der}_p(M)$ let's define $[\gamma]\in T_pM$
+            Conversely, given $X_p\in\mathrm{Der}_p(\mathcal{M})$, we define $[\gamma]\in T_p\mathcal{M}$:
 
-            > $\leadsto$ &nbsp; work in a chart $\varphi$: &nbsp; consider $x^i:U\to\mathbb R$ such that $\varphi(q)=x^i(q)\,e_i$
+            > $\leadsto$ &nbsp; work in a chart $\varphi$: consider the local coordinate functions $x^i:\mathcal{U}\to\mathbb R$ such that $\varphi(q)=x^i(q)\,e_i$
 
             > > $\leadsto$ &nbsp; $x^i\circ\varphi^{-1}(x)=x^i$
 
             > > $\Longrightarrow$ &nbsp; $X_p(x^i)=v^i\in\mathbb R$
 
-            > Define &nbsp; $\gamma(t)=\varphi^{-1}\big(\varphi(p)+t\,v^ie_i\big)=\varphi^{-1}\big((x^i(p)+t\,v^i)\,e_i\big)$
+            > Define $\gamma(t)=\varphi^{-1}\big(\varphi(p)+t\,v^ie_i\big)=\varphi^{-1}\big((x^i(p)+t\,v^i)\,e_i\big)$:
 
-            > > $\displaystyle\begin{alignedat}{2}\Longrightarrow\quad&\frac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t)&&=\frac{d}{dt}\Big|_{t=0}(f\circ\varphi^{-1})\big(\varphi(p)+t\,v^ie_i\big)\\[0.3em]&&&=\frac{\partial}{\partial x^i}(f\circ\varphi^{-1})(\varphi(p))\cdot v^i\\[0.6em]\Longrightarrow\quad&\frac{d}{dt}\Big|_{t=0}(x^i\circ\gamma)(t)&&=\frac{\partial x^i}{\partial x^j}(\varphi(p))\,v^j=v^i=X_p(x^i)\end{alignedat}$
+            $$
+            \begin{aligned}
+            \Longrightarrow \quad \frac{d}{dt}\Big|_{t=0}(f\circ\gamma)(t) &= \frac{d}{dt}\Big|_{t=0}(f\circ\varphi^{-1})\big(\varphi(p)+t\,v^ie_i\big) \\[0.3em]
+            &= \frac{\partial}{\partial x^i}(f\circ\varphi^{-1})(\varphi(p))\cdot v^i, \\[0.6em]
+            \Longrightarrow \quad \frac{d}{dt}\Big|_{t=0}(x^i\circ\gamma)(t) &= \frac{\partial x^i}{\partial x^j}(\varphi(p))\,v^j = v^i = X_p(x^i).
+            \end{aligned}
+            $$
+
+            > > $\Longrightarrow$ &nbsp; $X_p$ is the directional derivative at $p$ in the direction of $[\gamma]$ for every $f$ (independent of the choice of chart $\varphi$)!
             """,
-            lk.aside(
-                r"> > $\Longrightarrow$ &nbsp; $X_p$ is the directional derivative at $p$ in the <span class='lk-mark'>direction of $[\gamma]$</span>!",
-                "for every $f$; which we already know is<br>independent of the choice of charts $\\varphi$",
-            ),
             lk.gap(),
-            r"$\therefore$ &nbsp; we have a bijection $T_pM\overset{\sim}{\longrightarrow}\mathrm{Der}_p(M)$ given with respect to a chart $\varphi$ by",
-            lk.aside(
-                r"> $[\gamma]$ &nbsp; such that &nbsp; $(\varphi\circ\gamma)'(0)=v^ie_i$ &nbsp; $\longleftrightarrow$ &nbsp; $X_p$ &nbsp; such that &nbsp; $X_p(\mk{x^i})=v^i$",
-                r"local coordinate functions of $\varphi$",
-            ),
+            r"$\therefore$ &nbsp; we have a bijection $T_p\mathcal{M}\overset{\sim}{\longrightarrow}\mathrm{Der}_p(\mathcal{M})$ given with respect to a chart $\varphi$ (with local coordinate functions $x^i$) by",
+            r"> $[\gamma]$ such that $(\varphi\circ\gamma)'(0)=v^ie_i$ &nbsp; $\longleftrightarrow$ &nbsp; $X_p$ such that $X_p(x^i)=v^i$.",
         ]
     )
     return
@@ -426,15 +464,23 @@ def _(lk):
     # remark: the vector space structure of the tangent space
     lk.remark(
         r"""
-        $\mathrm{Der}_p(M)$ is naturally a vector space!
+        $\mathrm{Der}_p(\mathcal{M})$ is naturally a vector space!
 
-        > if &nbsp; $X_p,Y_p\in\mathrm{Der}_p(M)$, &nbsp; $\alpha,\beta\in\mathbb R$
+        > if &nbsp; $X_p,Y_p\in\mathrm{Der}_p(\mathcal{M})$, &nbsp; $\alpha,\beta\in\mathbb R$
 
-        > > $\Longrightarrow$ &nbsp; $\alpha X_p+\beta Y_p\in\mathrm{Der}_p(M)$
+        > > $\Longrightarrow$ &nbsp; $\alpha X_p+\beta Y_p\in\mathrm{Der}_p(\mathcal{M})$
 
-        > $\Longrightarrow$ &nbsp; the bijection above defines a linear structure on the tangent space $T_pM$.
+        > $\Longrightarrow$ &nbsp; the bijection above defines a linear structure on the tangent space $T_p\mathcal{M}$.
         """
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: coordinate basis
+    # section
+    lk.section("Coordinate basis")
     return
 
 
@@ -444,13 +490,18 @@ def _(lk):
     # remark: each chart defines a basis
     lk.remark(
         r"""
-        Each choice of local chart defines a basis of $T_pM$
+        Each choice of local chart defines a basis of $T_p\mathcal{M}$:
 
-        > $\leadsto$ &nbsp; given &nbsp; $\varphi:U\subseteq M\to\varphi(U)\subseteq\mathbb R^m$, with $p\in U$, &nbsp; define &nbsp; $\partial_i|_p\in T_pM\approx\mathrm{Der}_p(M)$
+        > $\leadsto$ &nbsp; given $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\varphi(\mathcal{U})\subseteq\mathbb R^m$ with $p\in \mathcal{U}$, define $\partial_i|_p\in T_p\mathcal{M}\approx\mathrm{Der}_p(\mathcal{M})$ by
 
         > > $\partial_i|_p=\big[t\longmapsto\varphi^{-1}(\varphi(p)+t\,e_i)\big]$
 
-        > > > $\displaystyle\begin{alignedat}{2}\longleftrightarrow\quad&\partial_i|_p(f)&&=\frac{d}{dt}\Big|_{t=0}(f\circ\varphi^{-1})(\varphi(p)+t\,e_i)\\[0.3em]&&&=\frac{\partial}{\partial x^i}\Big|_{x=\varphi(p)}(f\circ\varphi^{-1})\end{alignedat}$
+        $$
+        \begin{aligned}
+        \longleftrightarrow \quad \partial_i|_p(f) &= \frac{d}{dt}\Big|_{t=0}(f\circ\varphi^{-1})(\varphi(p)+t\,e_i) \\[0.3em]
+        &= \frac{\partial}{\partial x^i}\Big|_{x=\varphi(p)}(f\circ\varphi^{-1}).
+        \end{aligned}
+        $$
         """
     )
     return

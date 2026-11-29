@@ -10,7 +10,7 @@ async def _():
 
     import marimo as mo
 
-    import matplotlib  # noqa: F401  (named here so the browser fetches it while Python starts)
+    import matplotlib  # noqa: F401  (required by lecturekit in Pyodide)
     import numpy as np
 
     if sys.platform == "emscripten":
@@ -118,66 +118,62 @@ def _(lk, parallel_loop):
     # module: recap
     # recap
     lk.recap(
-        r"Riemann curvature tensor on $(M,g)$",
+        r"Riemann curvature tensor on $(\mathcal{M},g)$",
         lk.under(
-        r"""
-        $\mathrm{Riem}\in\Gamma(TM^1_3)$
-
-        $$
-        \mathrm{Riem}(X,Y)\,Z=\nabla_X(\nabla_YZ)-\nabla_Y(\nabla_XZ)-\nabla_{[X,Y]}Z
-        $$
-        """,
-        r"""<span class="lk-vconn"><span>$\varphi$</span><span class="lk-vconn-arrow">$\leadsto$</span></span>""",
-        lk.aside(
             r"""
+            $\mathrm{Riem}\in\Gamma(T\mathcal{M}^1_3)$,
+
+            $$
+            \mathrm{Riem}(X,Y)\,Z=\nabla_X(\nabla_YZ)-\nabla_Y(\nabla_XZ)-\nabla_{[X,Y]}Z.
+            $$
+
+            In a chart $\varphi$ (2nd derivatives of $g$):
+
             $$
             \begin{aligned}
             R^k{}_{lij}\,X^iY^jZ^l&=\big(\mathrm{Riem}(\partial_i,\partial_j)\,\partial_l\big)^k\,X^iY^jZ^l\\
-            &=\big(\mk{\partial_i\Gamma^k_{jl}}-\mk{\partial_j\Gamma^k_{il}}+\Gamma^k_{im}\Gamma^m_{jl}-\Gamma^k_{jm}\Gamma^m_{il}\big)\,X^iY^jZ^l
+            &=\big(\partial_i\Gamma^k_{jl}-\partial_j\Gamma^k_{il}+\Gamma^k_{im}\Gamma^m_{jl}-\Gamma^k_{jm}\Gamma^m_{il}\big)\,X^iY^jZ^l.
             \end{aligned}
             $$
+
+            Levi-Civita connection $\nabla$ (1st derivatives of $g$):
+
+            $$
+            \nabla_XY\overset{\varphi}{\leadsto}X^i\big(\partial_iY^k+\Gamma^k_{ij}\,Y^j\big),\qquad (\nabla_{\partial_i}\partial_j)^k=\Gamma^k_{ij}=\tfrac12\,g^{kl}(\partial_ig_{lj}+\partial_jg_{il}-\partial_lg_{ij}).
+            $$
             """,
-            r"2nd derivatives of $g$",
-            at="last",
-        ),
-        r"$\nabla:\Gamma(TM)\times\Gamma(TM)\longrightarrow\Gamma(TM)$ (Levi-Civita connection)",
-        lk.aside(
-            r"$$\nabla_XY\overset{\varphi}{\leadsto}X^i\big(\partial_iY^k+\mk{\Gamma^k_{ij}}\,Y^j\big)$$",
-            r"1st derivatives of $g$:<br>$\displaystyle(\nabla_{\partial_i}\partial_j)^k=\tfrac12g^{kl}(\partial_ig_{lj}+\partial_jg_{il}-\partial_lg_{ij})$",
-        ),
         ),
         r"$(\mathbb S^2,g_{\mathbb S^2})$",
         lk.under(
-            lk.aside(
-                r"$$g_{\mathbb S^2}\overset{\psi}{=}d\phi\,d\phi+(\sin\phi)^2\,d\theta\,d\theta\quad\leadsto\quad g_{ij}=\mk{\begin{bmatrix}1&0\\0&(\sin\phi)^2\end{bmatrix}}$$",
-                r"bilinear form, entries $\begin{bmatrix}\phi\phi&\phi\theta\\\theta\phi&\theta\theta\end{bmatrix}$",
-            ),
             r"""
             $$
-            g^{-1}_{\mathbb S^2}\overset{\psi}{=}\partial_\phi\partial_\phi+\frac{1}{(\sin\phi)^2}\,\partial_\theta\partial_\theta\quad\leadsto\quad g^{ij}=\begin{bmatrix}1&0\\0&(\sin\phi)^{-2}\end{bmatrix}
+            \begin{aligned}
+            g_{\mathbb S^2}&\overset{\psi}{=}d\phi\,d\phi+(\sin\phi)^2\,d\theta\,d\theta&&\leadsto\quad g_{ij}=\begin{bmatrix}1&0\\0&(\sin\phi)^2\end{bmatrix},\\[6pt]
+            g^{-1}_{\mathbb S^2}&\overset{\psi}{=}\partial_\phi\partial_\phi+\frac{1}{(\sin\phi)^2}\,\partial_\theta\partial_\theta&&\leadsto\quad g^{ij}=\begin{bmatrix}1&0\\0&(\sin\phi)^{-2}\end{bmatrix}.
+            \end{aligned}
             $$
 
             $$
-            \Longrightarrow\quad\Gamma^\phi_{ij}=\begin{bmatrix}0&0\\0&-\sin\phi\cos\phi\end{bmatrix},\qquad\Gamma^\theta_{ij}=\begin{bmatrix}0&\cot\phi\\\cot\phi&0\end{bmatrix}
-            $$
-            """,
-            lk.aside(
-                r"$$\Longrightarrow\quad\underbrace{R^k{}_{l\phi\theta}}_{\mathclap{\footnotesize\mathrm{Riem}(\partial_\phi,\partial_\theta):\Gamma(TM)\to\Gamma(TM)}}=-R^k{}_{l\theta\phi}=\mk{\begin{bmatrix}0&(\sin\phi)^2\\-1&0\end{bmatrix}}$$",
-                r"linear transformation, entries $\begin{bmatrix}\phi\phi&\phi\theta\\\theta\phi&\theta\theta\end{bmatrix}$",
-            ),
-            r"""
-            $\leadsto$ &nbsp; parallel transport of $Z_p$ around a parallelogram $\gamma$ with “sides” $\varepsilon X_p$, $\delta Y_p$
-
-            $$
-            P^\gamma(Z_p)-Z_p=-\varepsilon\delta\,\mathrm{Riem}(X_p,Y_p)\,Z_p+\dots
+            \Longrightarrow\quad\Gamma^\phi_{ij}=\begin{bmatrix}0&0\\0&-\sin\phi\cos\phi\end{bmatrix},\qquad\Gamma^\theta_{ij}=\begin{bmatrix}0&\cot\phi\\\cot\phi&0\end{bmatrix},
             $$
 
             $$
-            -\mathrm{Riem}(\partial_\theta,\partial_\phi)\,Z=(\sin\phi)^2Z^\theta\,\partial_\phi-Z^\phi\,\partial_\theta=\frac{P^\gamma(Z)-Z}{\varepsilon\delta}
+            \Longrightarrow\quad\underbrace{R^k{}_{l\phi\theta}}_{\mathclap{\footnotesize\mathrm{Riem}(\partial_\phi,\partial_\theta):\Gamma(T\mathcal{M})\to\Gamma(T\mathcal{M})}}=-R^k{}_{l\theta\phi}=\begin{bmatrix}0&(\sin\phi)^2\\-1&0\end{bmatrix}.
+            $$
+
+            $\leadsto$ &nbsp; parallel transport of $Z_p$ around a small loop $\gamma$ with sides $\varepsilon X_p$, $\delta Y_p$:
+
+            $$
+            P^\gamma(Z_p)-Z_p=-\varepsilon\delta\,\mathrm{Riem}(X_p,Y_p)\,Z_p+\dots,
+            $$
+
+            $$
+            -\mathrm{Riem}(\partial_\theta,-\partial_\phi)\,Z=-(\sin\phi)^2Z^\theta\,\partial_\phi+Z^\phi\,\partial_\theta\approx\frac{P^\gamma(Z)-Z}{\varepsilon\delta}.
             $$
             """,
             lk.figure(parallel_loop),
         ),
+        title="Last time",
     )
     return
 
@@ -185,15 +181,16 @@ def _(lk, parallel_loop):
 @app.cell(hide_code=True)
 def _(lk):
     # module: recap
-    # goals
-    lk.goals(
-        r"""
-        Tidal forces
+    # references
+    lk.references("Schutz 6.6, 8.3; Carroll 3.10, 4.1; Sasane 8.3, 13.1")
+    return
 
-        $\leadsto$ &nbsp; curvature as the source of gravitation
-        """,
-        title="In this lecture",
-    )
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Newtonian gravity
+    # section
+    lk.section("Newtonian gravity as a geodesic equation")
     return
 
 
@@ -205,35 +202,33 @@ def _(lk):
         r"""
         Newtonian gravity in $\mathbb G^4$:
 
-        > source $\sigma(t)$ of mass $M$
+        > • &nbsp; inertial source $\sigma(t)$ of mass $M$,
 
-        > free-falling particle $\gamma(t)$ of mass $m$
+        > • &nbsp; free-falling particle $\gamma(t)$ of mass $m$,
 
-        > $\Longrightarrow$ &nbsp; $\displaystyle\cancel{m}\,\gamma''(t)=-M\cancel{m}\,\frac{\gamma(t)-\sigma(t)}{\lVert\gamma(t)-\sigma(t)\rVert^3}=F(\gamma(t))$
+        $$
+        \cancel{m}\,\gamma''(t)=-M\cancel{m}\,\frac{\gamma(t)-\sigma(t)}{\lVert\gamma(t)-\sigma(t)\rVert^3}.
+        $$
 
-        > > $\leadsto$ &nbsp; same acceleration for every free-falling particle!
-
+        > $\leadsto$ &nbsp; same acceleration for every free-falling particle!
         """,
-        lk.aside(
-            r"Choose an inertial chart with &nbsp; $\sigma(t)=o+t\,e_0$, &nbsp; $\gamma(t)=o+t\,e_0+\mk{x^i(t)}\,e_i$",
-            r"$i=1,2,3$",
-        ),
-        lk.aside(
-            r"""
-            > $\Longrightarrow$ &nbsp; $\left\lbrace
-            \begin{aligned}
-            \ddot t&=0\\
-            \ddot x^i(t)&=-M\,\frac{x^i(t)}{\lVert x(t)\rVert^3}=-\big(\mk{\nabla}\Phi(x(t))\big)^i
-            \end{aligned}
-            \right.$
-            """,
-            r"$\nabla$ = gradient in $\mathbb R^3$",
-        ),
+        lk.gap(),
         r"""
-        with $\displaystyle\Phi(x)=-\frac{M}{\lVert x\rVert}$ the gravitational potential
+        Choose an inertial chart with $\sigma(t)=o+t\,e_0$ and $\gamma(t)=o+t\,e_0+x^i(t)\,e_i$, for $i=1,2,3$:
 
-        $\leadsto$ &nbsp; can this be a geodesic equation?
+        $$
+        \left\lbrace
+        \begin{aligned}
+        \ddot t&=0,\\
+        \ddot x^i(t)&=-M\,\frac{x^i(t)}{\lVert x(t)\rVert^3}=-\big(\nabla\Phi(x(t))\big)^i,
+        \end{aligned}
+        \right.
+        $$
+
+        where $\nabla$ is the gradient in $\mathbb R^3$ and $\Phi(x)=-\dfrac{M}{\lVert x\rVert}$ is the gravitational potential.
         """,
+        lk.gap(),
+        r"$\leadsto$ &nbsp; Can this be written as a geodesic equation?",
     )
     return
 
@@ -243,35 +238,37 @@ def _(lk):
     # module: Newtonian gravity
     # argument: Newton as a geodesic equation
     lk.prose(
-        r"On $(M,g)$, the geodesic equation (in a chart) is",
-        lk.aside(
-            r"$$\mk{\ddot x^\mu}+\Gamma^\mu_{\nu\rho}\,\dot x^\nu\dot x^\rho=0,$$",
-            r"$\mu=0,1,2,3$",
-        ),
         r"""
+        On $(\mathcal{M},g)$, the geodesic equation (in a chart) is $\ddot x^\mu+\Gamma^\mu_{\nu\rho}\,\dot x^\nu\dot x^\rho=0$ ($\mu=0,1,2,3$):
+
         $$
-        \leadsto\quad
         \left\lbrace
         \begin{aligned}
-        \ddot t+\Gamma^t_{tt}\,\dot t\,\dot t+2\Gamma^t_{ti}\,\dot t\,\dot x^i+\Gamma^t_{ij}\,\dot x^i\dot x^j&=0\\
-        \ddot x^i+\Gamma^i_{tt}\,\dot t\,\dot t+2\Gamma^i_{tj}\,\dot t\,\dot x^j+\Gamma^i_{jk}\,\dot x^j\dot x^k&=0
+        \ddot t+\Gamma^t_{tt}\,\dot t\,\dot t+2\Gamma^t_{ti}\,\dot t\,\dot x^i+\Gamma^t_{ij}\,\dot x^i\dot x^j&=0,\\
+        \ddot x^i+\Gamma^i_{tt}\,\dot t\,\dot t+2\Gamma^i_{tj}\,\dot t\,\dot x^j+\Gamma^i_{jk}\,\dot x^j\dot x^k&=0.
         \end{aligned}
         \right.
         $$
 
-        is equivalent to Newton's iff &nbsp; $\Gamma^t_{\mu\nu}=0=\Gamma^i_{tj}=\Gamma^i_{jt}=\Gamma^i_{jk}$, &nbsp; $\Gamma^i_{tt}=\nabla^i\Phi$
+        This matches Newton's equations when $\Gamma^t_{\mu\nu}\approx 0\approx\Gamma^i_{tj}\approx\Gamma^i_{jt}\approx\Gamma^i_{jk}$, $\Gamma^i_{tt}\approx\nabla^i\Phi$.
 
-        $\Longrightarrow$ &nbsp; non-zero curvature components:
+        $\Longrightarrow$ &nbsp; Non-zero curvature components:
 
         $$
-        \boxed{\,R^i{}_{tjt}=-R^i{}_{ttj}=\nabla^i\partial_j\Phi\,}
+        \boxed{\,R^i{}_{tjt}=-R^i{}_{ttj}=\nabla^i\partial_j\Phi.\,}
         $$
-        """,
-        lk.aside(
-            r"$\Longrightarrow$ &nbsp; the curvature tensor encodes the matrix of <span class='lk-mark'>2nd derivatives</span> of the gravitational potential!",
-            r"Hessian matrix of $\Phi$",
-        ),
+
+        $\Longrightarrow$ &nbsp; The curvature tensor encodes the 2nd derivatives (Hessian matrix) of the gravitational potential!
+        """
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: tidal effects
+    # section
+    lk.section("Geodesic deviation")
     return
 
 
@@ -280,34 +277,28 @@ def _(lk):
     # module: tidal effects
     # argument: two neighbouring free-falling particles
     lk.prose(
-        r"Consider two neighboring free-falling particles",
-        lk.aside(
-            r"""
-            $$
-            \left.
-            \begin{aligned}
-            \gamma_1(t)&=(t,x_1(t))\\
-            \gamma_2(t)&=(t,x_2(t))
-            \end{aligned}
-            \right\rbrace\quad\mk{\delta(t)}=x_2(t)-x_1(t),
-            $$
-            """,
-            r"$\delta(t)$ = coordinate displacement<br>vector at time $t$",
-        ),
-        lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            \Longrightarrow\quad\ddot\delta^i=\ddot x_2^i-\ddot x_1^i&=-\nabla^i\Phi(x_1+\delta)+\nabla^i\Phi(x_1)\\
-            &\approx-\nabla^i\partial_j\Phi(x_1)\,\delta^j\approx-R^i{}_{tjt}\,\delta^j.
-            \end{aligned}
-            $$
-            """,
-            r"relative acceleration depends on<br>displacement direction via curvature",
-            at="last",
-        ),
         r"""
-        > $\leadsto$ &nbsp; tidal effects!
+        Consider two neighboring free-falling particles:
+
+        $$
+        \left.
+        \begin{aligned}
+        \gamma_1(t)&=(t,x_1(t)),\\
+        \gamma_2(t)&=(t,x_2(t)),
+        \end{aligned}
+        \right\rbrace\quad\delta(t)=x_2(t)-x_1(t),
+        $$
+
+        where $\delta(t)$ is the coordinate displacement vector at time $t$. Then
+
+        $$
+        \begin{aligned}
+        \ddot\delta^i=\ddot x_2^i-\ddot x_1^i&=-\nabla^i\Phi(x_1+\delta)+\nabla^i\Phi(x_1)\\
+        &\approx-\nabla^i\partial_j\Phi(x_1)\,\delta^j=-R^i{}_{tjt}\,\delta^j.
+        \end{aligned}
+        $$
+
+        > $\leadsto$ &nbsp; relative acceleration depends on displacement via curvature (**tidal forces!**)
         """,
     )
     return
@@ -319,9 +310,9 @@ def _(lk):
     # remark: weak fields
     lk.remark(
         r"""
-        This derivation is only approximately correct
+        This is only approximately correct.
 
-        > $\leadsto$ &nbsp; accurate for “weak” gravitational fields
+        > $\leadsto$ &nbsp; accurate for “weak” gravitational fields.
         """
     )
     return
@@ -333,17 +324,15 @@ def _(lk):
     # theorem: geodesic deviation equation
     lk.theorem(
         r"""
-        On any $(M,g)$, given neighboring geodesics &nbsp; $\gamma_1(t)\overset{\varphi}{=}\varphi^{-1}(x_1^\mu(t)\,e_\mu)$, &nbsp; $\gamma_2(t)\overset{\varphi}{=}\varphi^{-1}(x_2^\mu(t)\,e_\mu)$
+        On any $(\mathcal{M},g)$, given neighboring geodesics $\gamma_1(t)=\varphi^{-1}(x_1^\mu(t)\,e_\mu)$ and $\gamma_2(t)=\varphi^{-1}(x_2^\mu(t)\,e_\mu)$,
 
-        > $\Longrightarrow$ &nbsp; $\delta(t)\overset{\varphi}{=}\big(x_2^\mu(t)-x_1^\mu(t)\big)\,\partial_\mu|_{\gamma_1(t)}$ is a vector field along $\gamma_1$
-
-        > <span class="lk-ghost">$\Longrightarrow$ &nbsp;</span>and
+        > $\Longrightarrow$ &nbsp; $\delta(t)\overset{\varphi}{=}\big(x_2^\mu(t)-x_1^\mu(t)\big)\,\partial_\mu|_{\gamma_1(t)}$ satisfies, to first order in $\delta$,
 
         $$
-        \Big(\frac{D}{dt}\frac{D}{dt}\delta\Big)^\mu=-R^\mu{}_{\nu\rho\sigma}\,\dot x_1^\nu\,\delta^\rho\,\dot x_1^\sigma
+        \Big(\frac{D}{dt}\frac{D}{dt}\delta\Big)^\mu\approx -R^\mu{}_{\nu\rho\sigma}\,\dot x_1^\nu\,\delta^\rho\,\dot x_1^\sigma.
         $$
         """,
-        title="geodesic deviation equation",
+        title="Geodesic Deviation Equation",
         label="thm-deviation",
     )
     return
@@ -352,29 +341,35 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: Poisson
+    # section
+    lk.section("Matter as the source of curvature")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Poisson
     # lead-in: matter is the source of gravity
     lk.prose(
-        r"For Newton: matter is the source of gravity",
-        lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            \leadsto\quad\text{point source:}\quad\Phi(x)&=-\frac{M}{\lVert x\rVert}\\
-            \leadsto\quad\text{extended source:}\quad\Phi(x)&=-\int_{\mathbb R^3}\frac{\mk{\rho(y)}}{\lVert x-y\rVert}\,dV(y),
-            \end{aligned}
-            $$
-            """,
-            r"$\rho$ = mass density",
-            at="last",
-        ),
         r"""
+        For Newton: matter is the source of gravity
+
         $$
         \begin{aligned}
-        \Longrightarrow\quad&\underbrace{\int_{\partial V}\nabla\Phi\cdot dA}_{\mathllap{\footnotesize\begin{array}{c}\text{flux of gravitational field}\\\text{through a surface}\end{array}\kern-1.2em}}=4\pi\underbrace{\int_V\rho\,dV}_{\mathrlap{\kern-1.2em\footnotesize\begin{array}{c}\text{mass in the region}\\\text{bounded by the surface}\end{array}}}\qquad(\text{gravitational Gauss' law!})\\[1.6em]
-        \Longrightarrow\quad&\Delta\Phi(x)=4\pi\rho.\qquad(\text{Poisson equation})
+        \text{point source:}\quad\Phi(x)&=-\frac{M}{\lVert x\rVert},\\
+        \text{extended source:}\quad\Phi(x)&=-\int_{\mathbb R^3}\frac{\rho(y)}{\lVert x-y\rVert}\,dV(y)
         \end{aligned}
         $$
-        """,
+
+        ($\rho$ = mass density).
+
+        $$
+        \begin{aligned}
+        \Longrightarrow\quad&\underbrace{\int_{\partial V}(-\nabla\Phi)\cdot dA}_{\mathclap{\footnotesize\begin{array}{c}\text{flux of gravitational field}\\\text{through a surface}\end{array}}}=-4\pi\underbrace{\int_V\rho\,dV}_{\mathclap{\footnotesize\text{mass inside }V}}, && (\text{gravitational Gauss' law})\\[1.6em]
+        \Longrightarrow\quad&\Delta\Phi(x)=4\pi\rho. && (\text{Poisson equation})
+        \end{aligned}
+        $$
+        """
     )
     return
 
@@ -384,19 +379,18 @@ def _(lk):
     # module: Poisson
     # computation: Poisson in terms of curvature
     lk.prose(
-        r"In terms of curvature",
-        lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            4\pi\rho=\Delta\Phi&=\mk{\nabla}\cdot\nabla\Phi\\
-            &=\nabla^i\partial_i\Phi=\mk{R^i{}_{tit}}.
-            \end{aligned}
-            $$
-            """,
-            [(1, r"$\nabla\cdot$ = divergence"), (2, r"sum over $i$")],
-            rows=2,
-        ),
+        r"""
+        In terms of curvature:
+
+        $$
+        \begin{aligned}
+        4\pi\rho=\Delta\Phi&=\nabla\cdot\nabla\Phi\\
+        &=\nabla^i\partial_i\Phi=R^i{}_{tit}
+        \end{aligned}
+        $$
+
+        ($\nabla\cdot$ = divergence, sum over $i$).
+        """
     )
     return
 

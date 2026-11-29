@@ -47,19 +47,19 @@ def _(Figure, lk, math, np):
         sk = lk.sk
         fig, ax = sk.sketch((-0.5, 14.2), (-0.9, 9.0))
         M = sk.shape(7.0, 6.4, 3.3, 2.0, waves=((2, 0.06, 0.6), (3, 0.03, 2.2)))
-        sk.outline(ax, M, name="$M$", at=(3.6, 8.0))
+        sk.outline(ax, M, name=r"$\mathcal{M}$", at=(3.6, 8.0))
         U = sk.shape(6.1, 6.45, 1.45, 1.1, waves=((2, 0.06, 1.0), (3, 0.03, 0.3)), tilt=10)
         V = sk.shape(7.85, 6.35, 1.45, 1.1, waves=((2, 0.06, -0.6), (3, 0.03, 1.9)), tilt=-12)
         sk.overlap(ax, U, V)
-        sk.outline(ax, U, lk.RED, "$U$", sk.rim(U, 150, 0.3))
-        sk.outline(ax, V, lk.BLUE, r"$\tilde U$", sk.rim(V, 30, 0.3))
+        sk.outline(ax, U, lk.RED, r"$\mathcal{U}$", sk.rim(U, 150, 0.3))
+        sk.outline(ax, V, lk.BLUE, r"$\tilde{\mathcal{U}}$", sk.rim(V, 30, 0.3))
         sk.dot(ax, (6.95, 6.45), "$p$", at=(0.0, 0.18))
         Y = 2.0  # x, x~ and the change of charts between them
         L = sk.shape(2.3, 1.7, 1.75, 1.35, waves=((2, 0.06, 0.4), (3, 0.03, 1.3)))
         R = sk.shape(11.5, 1.7, 1.75, 1.35, waves=((2, 0.06, 2.4), (3, 0.03, 0.2)))
         Lo = sk.shape(3.55, 1.7, 1.75, 1.9, waves=((2, 0.05, 1.1),))
         Ro = sk.shape(10.25, 1.7, 1.75, 1.9, waves=((2, 0.05, -0.8),))
-        for img, other, col, cut, name, ang, x0 in ((L, Lo, lk.RED, lk.BLUE, r"$\varphi(U)$", 128, 0.0), (R, Ro, lk.BLUE, lk.RED, r"$\tilde\varphi(\tilde U)$", 52, 9.4)):
+        for img, other, col, cut, name, ang, x0 in ((L, Lo, lk.RED, lk.BLUE, r"$\varphi(\mathcal{U})$", 128, 0.0), (R, Ro, lk.BLUE, lk.RED, r"$\tilde\varphi(\tilde{\mathcal{U}})$", 52, 9.4)):
             sk.axes(ax, x0, -0.55, 4.0, 3.9)
             sk.overlap(ax, other, img)
             sk.outline(ax, img, col, name, sk.rim(img, ang, 0.4))
@@ -74,12 +74,12 @@ def _(Figure, lk, math, np):
     def smooth_figure():
         # a map between manifolds and its coordinate expression in two charts
         sk = lk.sk
-        A = "V"
+        A = r"\mathcal{V}"
         a, b, H = 3.7, 11.9, 6.4  # centres of M and N, and their height
         fig, ax = sk.sketch((-1.2, 16.8), (-0.9, 8.5))
         M = sk.shape(a, H, 2.6, 1.6, waves=((2, 0.06, 0.6), (3, 0.03, 2.2)))
         N = sk.shape(b, H, 2.6, 1.6, waves=((2, 0.06, 2.0), (3, 0.03, 0.9)))
-        for Mx, name, ang, cx, u, v in ((M, "$M$", 160, a, "$U$", rf"$f^{{-1}}({A})$"), (N, "$N$", 20, b, "$f(U)$", f"${A}$")):
+        for Mx, name, ang, cx, u, v in ((M, r"$\mathcal{M}$", 160, a, r"$\mathcal{U}$", rf"$f^{{-1}}({A})$"), (N, r"$\mathcal{N}$", 20, b, r"$f(\mathcal{U})$", f"${A}$")):
             sk.outline(ax, Mx, name=name, at=sk.rim(Mx, ang, 0.4))
             Ax = sk.shape(cx - 0.55, H - 0.3, 1.0, 0.7, waves=((2, 0.06, 1.0), (3, 0.03, 0.3)), tilt=10)
             Bx = sk.shape(cx + 0.55, H - 0.35, 1.0, 0.7, waves=((2, 0.06, -0.6), (3, 0.03, 1.9)), tilt=-12)
@@ -93,8 +93,8 @@ def _(Figure, lk, math, np):
         Lo = sk.shape(cL + 0.8, Y, 1.1, 1.2, waves=((2, 0.05, 1.1),))
         R = sk.shape(cR, Y, 1.1, 0.85, waves=((2, 0.06, 2.4), (3, 0.03, 0.2)))
         Ro = sk.shape(cR - 0.8, Y, 1.1, 1.2, waves=((2, 0.05, -0.8),))
-        for img, other, col, cut, Rn, nm, cx in ((L, Lo, lk.RED, lk.BLUE, r"$\mathbb{R}^m$", rf"$\varphi(U \cap f^{{-1}}({A}))$", cL),
-                                                (R, Ro, lk.BLUE, lk.RED, r"$\mathbb{R}^n$", rf"$\psi(f(U) \cap {A})$", cR)):
+        for img, other, col, cut, Rn, nm, cx in ((L, Lo, lk.RED, lk.BLUE, r"$\mathbb{R}^m$", rf"$\varphi(\mathcal{{U}} \cap f^{{-1}}({A}))$", cL),
+                                                (R, Ro, lk.BLUE, lk.RED, r"$\mathbb{R}^n$", rf"$\psi(f(\mathcal{{U}}) \cap {A})$", cR)):
             sk.axes(ax, cx - 1.65, Y - 1.4, 3.0, 2.9, Rn)
             sk.overlap(ax, other, img)
             sk.outline(ax, img, col)
@@ -243,8 +243,8 @@ def _(Figure, lk, math, np):
         s = np.linspace(-1.5, 1.5, 120)
         sh = {}
         for cx, name, lab, g1, g2, vel, wv, sd, k1, k2 in (
-                (2.9, "$M$", "$p$", r"$\gamma$", r"$\tilde\gamma$", r"$[\gamma] = [\tilde\gamma]$", ((2, 0.06, 0.6), (3, 0.03, 2.2)), 140, -0.5, -1.3),
-                (15.6, "$N$", "$f(p)$", r"$f \circ \gamma$", r"$f \circ \tilde\gamma$", r"$[f \circ \gamma] = [f \circ \tilde\gamma]$", ((2, 0.06, 2.0), (3, 0.03, 0.9)), 40, -0.6, -1.1)):
+                (2.9, r"$\mathcal{M}$", "$p$", r"$\gamma$", r"$\tilde\gamma$", r"$[\gamma] = [\tilde\gamma]$", ((2, 0.06, 0.6), (3, 0.03, 2.2)), 140, -0.5, -1.3),
+                (15.6, r"$\mathcal{N}$", "$f(p)$", r"$f \circ \gamma$", r"$f \circ \tilde\gamma$", r"$[f \circ \gamma] = [f \circ \tilde\gamma]$", ((2, 0.06, 2.0), (3, 0.03, 0.9)), 40, -0.6, -1.1)):
             Mx = sk.shape(cx, 2.6, 2.6, 2.4, waves=wv)
             sh[name] = Mx
             sk.outline(ax, Mx, name=name, at=sk.rim(Mx, sd, 0.4))
@@ -347,26 +347,19 @@ def _(charts_figure, lk, smooth_figure):
     # module: recap
     # recap
     lk.recap(
-        r"$M=$ set of points, &nbsp; $\mathcal A=$ atlas of charts",
-        lk.aside(
-            r"> $\varphi:U\subseteq M\to\varphi(U)\subseteq\mathbb R^m$, &nbsp; $p\longmapsto\varphi(p)=\mk{x^\mu(p)}\,\mk{e_\mu}$",
-            r"local coordinates $x^\mu:U\subseteq M\to\mathbb R$<br>$e_\mu$ basis of $\mathbb R^m$",
-        ),
-        r"> $\leadsto$ &nbsp; $\tilde\varphi\circ\varphi^{-1}:\varphi(U\cap\tilde U)\longrightarrow\tilde\varphi(U\cap\tilde U)$ &nbsp; diffeomorphism",
-        lk.aside(
-            r"> > $\Longrightarrow$ &nbsp; $\tilde\varphi\circ\varphi^{-1}(x)=\mk{\tilde x^\mu(x)}\,e_\mu$",
-            r"change of coordinates with invertible<br>Jacobian $\dfrac{\partial\tilde x^\mu}{\partial x^\nu}(x)$ in $\varphi(U\cap\tilde U)$",
-        ),
+        r"$\mathcal{M}=$ set of points, &nbsp; $\mathcal{A}=$ atlas of charts",
+        r"> $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\varphi(\mathcal{U})\subseteq\mathbb R^m$, &nbsp; $p\longmapsto\varphi(p)=x^\mu(p)\,e_\mu$,",
+        r"> > where $x^\mu:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R$ are local coordinates and $e_\mu$ is a basis of $\mathbb R^m$",
+        r"> $\leadsto$ &nbsp; $\tilde\varphi\circ\varphi^{-1}:\varphi(\mathcal{U}\cap\tilde{\mathcal{U}})\longrightarrow\tilde\varphi(\mathcal{U}\cap\tilde{\mathcal{U}})$ is a diffeomorphism",
+        r"> > $\Longrightarrow$ &nbsp; $\tilde\varphi\circ\varphi^{-1}(x)=\tilde x^\mu(x)\,e_\mu$, a change of coordinates with invertible Jacobian $\dfrac{\partial\tilde x^\mu}{\partial x^\nu}(x)$ in $\varphi(\mathcal{U}\cap\tilde{\mathcal{U}})$",
         lk.figure(charts_figure()),
-        r"$(M,\mathcal A)\overset{f}{\longrightarrow}(N,\mathcal B)$ &nbsp; is smooth if",
-        r"> $\psi\circ f\circ\varphi^{-1}:\varphi(U\cap f^{-1}(V))\longrightarrow\psi(f(U)\cap V)$ &nbsp; is smooth",
-        r"> $\forall$ &nbsp; $\varphi:U\subseteq M\to\varphi(U)\subseteq\mathbb R^m$, &nbsp; $\psi:V\subseteq N\to\psi(V)\subseteq\mathbb R^n$",
-        lk.aside(r"> $\varphi(p)=x^\mu(p)\,e_\mu$, &nbsp; $\psi(q)=y^\alpha(q)\,\mk{e_\alpha}$", r"basis of $\mathbb R^n$"),
-        lk.aside(
-            r"> > $\Longrightarrow$ &nbsp; $\psi\circ f\circ\varphi^{-1}(x)=\mk{y^\alpha(x)}\,e_\alpha$",
-            r"coordinate expression of $f$<br>must be smooth in all coordinates!",
-        ),
+        r"$(\mathcal{M},\mathcal{A})\overset{f}{\longrightarrow}(\mathcal{N},\mathcal{B})$ is smooth if",
+        r"> $\psi\circ f\circ\varphi^{-1}:\varphi(\mathcal{U}\cap f^{-1}(\mathcal{V}))\longrightarrow\psi(f(\mathcal{U})\cap \mathcal{V})$ is smooth",
+        r"> $\forall$ &nbsp; $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\varphi(\mathcal{U})\subseteq\mathbb R^m$, &nbsp; $\psi:\mathcal{V}\subseteq \mathcal{N}\to\psi(\mathcal{V})\subseteq\mathbb R^n$,",
+        r"> where $\varphi(p)=x^\mu(p)\,e_\mu$ and $\psi(q)=y^\alpha(q)\,e_\alpha$ (with $e_\alpha$ a basis of $\mathbb R^n$)",
+        r"> > $\Longrightarrow$ &nbsp; $\psi\circ f\circ\varphi^{-1}(x)=y^\alpha(x)\,e_\alpha$ (the coordinate expression of $f$) must be smooth in all coordinates!",
         lk.figure(smooth_figure()),
+        title="Last time",
         topic="Manifolds & smooth maps",
     )
     return
@@ -375,16 +368,16 @@ def _(charts_figure, lk, smooth_figure):
 @app.cell(hide_code=True)
 def _(lk):
     # module: recap
-    # goals
-    lk.goals("Derivative of smooth maps", title="In this lecture")
+    # references
+    lk.references("Carroll 2.3; Sasane 2.2-2.5")
     return
 
 
 @app.cell(hide_code=True)
 def _(lk):
-    # module: recap
-    # references
-    lk.references("Carroll 2.3; Sasane 2.2–2.5")
+    # module: derivative in affine spaces
+    # section
+    lk.section("Derivatives in affine spaces")
     return
 
 
@@ -393,40 +386,46 @@ def _(lk):
     # module: derivative in affine spaces
     # the derivative between affine spaces, and what it does to paths
     lk.prose(
-        r"Suppose $M$ and $N$ are affine spaces",
-        r"> $M=(\mathbb A^m,\mathbb V^m,-)$, &nbsp; $N=(\mathbb B^n,\mathbb W^n,-)$",
-        r"Given &nbsp; $f:\mathbb A\to\mathbb B$ &nbsp; a map, &nbsp; $x\in\mathbb A$, &nbsp; $v\in\mathbb V$",
-        lk.aside(
-            r"> $\leadsto$ &nbsp; $Df_x(v)=\displaystyle\lim_{t\to0}\frac{\mk{f(x+tv)-f(x)}}{t}\in\mathbb W$ &nbsp; (directional derivative)",
-            r"uses affine structure<br>both on $\mathbb A$ and on $\mathbb B$",
-        ),
         r"""
+        Suppose $\mathcal{M}$ and $\mathcal{N}$ are affine spaces:
+
+        > $\mathcal{M}=(\mathbb A^m,\mathbb V^m,-)$, &nbsp; $\mathcal{N}=(\mathbb B^n,\mathbb W^n,-)$.
+
+        Given a map $f:\mathbb A\to\mathbb B$, $x\in\mathbb A$, and $v\in\mathbb V$:
+
+        > $\leadsto$ &nbsp; $Df_x(v)=\displaystyle\lim_{t\to0}\frac{f(x+tv)-f(x)}{t}\in\mathbb W$ &nbsp; (directional derivative; uses affine structures on $\mathbb A$ and $\mathbb B$)
+
         > $\leadsto$ &nbsp; $f$ is differentiable if
 
-        > > • &nbsp; $Df_x:\mathbb V\longrightarrow\mathbb W$ &nbsp; is linear
-        """,
-        lk.aside(
-            r"> > • &nbsp; $\displaystyle\lim_{t\to0}\frac{f(\gamma(t))-f(\gamma(0))}{t}=Df_x(v)$",
-            r"still depends on<br>affine structures",
-        ),
-        r"""
-        > > > $\forall$ &nbsp; $\gamma:\mathbb R\to\mathbb A$ &nbsp; with &nbsp; $\begin{cases}x=\gamma(0)\\v=\gamma'(0)=\displaystyle\lim_{t\to0}\frac{\gamma(t)-\gamma(0)}{t}\end{cases}$
+        > > • &nbsp; $Df_x:\mathbb V\longrightarrow\mathbb W$ is linear,
+
+        > > • &nbsp; $\displaystyle\lim_{t\to0}\frac{f(\gamma(t))-f(\gamma(0))}{t}=Df_x(v)$ &nbsp; (still uses affine structures)
+
+        > > > $\forall$ &nbsp; $\gamma:\mathbb R\to\mathbb A$ &nbsp; with &nbsp; $\left\{\begin{aligned}x&=\gamma(0),\\v&=\gamma'(0)=\displaystyle\lim_{t\to0}\frac{\gamma(t)-\gamma(0)}{t}.\end{aligned}\right.$
 
         > $\Longrightarrow$ &nbsp; now we can compute $Df_x(v)$ as follows:
 
-        > > pick &nbsp; $\gamma:\mathbb R\to\mathbb A$ &nbsp; with &nbsp; $\begin{cases}\gamma(0)=x\\\gamma'(0)=v\end{cases}$
+        > > pick &nbsp; $\gamma:\mathbb R\to\mathbb A$ &nbsp; with &nbsp; $\left\{\begin{aligned}\gamma(0)&=x,\\\gamma'(0)&=v,\end{aligned}\right.$
 
         > > consider &nbsp; $\sigma=f\circ\gamma:\mathbb R\to\mathbb B$ &nbsp; and compute
 
-        > > > $\begin{cases}\sigma(0)=f(\gamma(0))=f(x)\\\sigma'(0)=Df_{\gamma(0)}(\gamma'(0))=Df_x(v)\end{cases}$
+        > > > $\left\{\begin{aligned}\sigma(0)&=f(\gamma(0))=f(x),\\\sigma'(0)&=Df_{\gamma(0)}(\gamma'(0))=Df_x(v).\end{aligned}\right.$
 
         > $\leadsto$ &nbsp; $f$ maps paths through $x$ to paths through $f(x)$
 
         > $\leadsto$ &nbsp; $Df_x$ maps velocities at $x$ to velocities at $f(x)$
 
         > > $\leadsto$ &nbsp; we can use this observation to generalize the derivative to maps between manifolds!
-        """,
+        """
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: tangent space
+    # section
+    lk.section("Velocity vectors and the tangent space")
     return
 
 
@@ -436,7 +435,7 @@ def _(lk):
     # definition: same velocity
     lk.definition(
         r"""
-        Given $M$ $m$-manifold, &nbsp; $\gamma:\mathbb R\to M$, &nbsp; $\tilde\gamma:\mathbb R\to M$ &nbsp; two smooth paths with $\gamma(0)=\tilde\gamma(0)$ are said to have the **same velocity** at $p=\gamma(0)=\tilde\gamma(0)$ if for some chart $\varphi:U\subseteq M\to\varphi(U)\subseteq\mathbb R^m$ with $p\in U$ we have
+        Given $\mathcal{M}$ $m$-manifold, &nbsp; $\gamma:\mathbb R\to \mathcal{M}$, &nbsp; $\tilde\gamma:\mathbb R\to \mathcal{M}$ &nbsp; two smooth paths with $\gamma(0)=\tilde\gamma(0)$ are said to have the **same velocity** at $p=\gamma(0)=\tilde\gamma(0)$ if for some chart $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\varphi(\mathcal{U})\subseteq\mathbb R^m$ with $p\in \mathcal{U}$ we have
 
         $$(\varphi\circ\gamma)'(0)=(\varphi\circ\tilde\gamma)'(0)\in\mathbb R^m.$$
         """,
@@ -467,15 +466,14 @@ def _(lk):
     # definition: tangent space
     lk.definition(
         [
-            r"Let $M$ be an $m$-manifold. Given $p\in M$, the **tangent space** of $M$ at $p$ is the set of all equivalence classes of smooth paths through $p$",
-            lk.aside(
-                r"$$T_pM=\{\mk{[\gamma]}\mid\gamma:\mathbb R\to M,\ \gamma(0)=p\}.$$",
-                r"equivalence class of $\gamma$<br>(all paths with same velocity at $p$)",
-            ),
+            r"Let $\mathcal{M}$ be an $m$-manifold. Given $p\in \mathcal{M}$, the **tangent space** of $\mathcal{M}$ at $p$ is the set of all equivalence classes of smooth paths through $p$",
+            r"$$T_p\mathcal{M}=\{[\gamma]\mid\gamma:\mathbb R\to \mathcal{M},\ \gamma(0)=p\},$$",
+            r"where $[\gamma]$ is the equivalence class of all paths with the same velocity as $\gamma$ at $p$.",
         ],
         label="def-tangent-space",
     )
     return
+
 
 
 @app.cell(hide_code=True)
@@ -495,26 +493,22 @@ def _(charts_velocity_figure, lk, s_a, s_b, s_u0, s_v0, stereo_scene):
             > $\leadsto$ &nbsp; $\varphi_s^{-1}(\tilde u,\tilde v)=\Big(\dfrac{2\tilde u}{1+\tilde u^2+\tilde v^2},\ \dfrac{2\tilde v}{1+\tilde u^2+\tilde v^2},\ \dfrac{1-\tilde u^2-\tilde v^2}{1+\tilde u^2+\tilde v^2}\Big)$
             """,
             lk.gap(),
-            lk.aside(
-                r"Given &nbsp; $\gamma:\mathbb R\to\mathbb S^2$, &nbsp; $\mk{\gamma(t)=(x(t),y(t),z(t))}$",
-                r"don't try to compute velocity<br>directly on $\mathbb S^2$",
-            ),
-            r"> with &nbsp; $\gamma(0)=p\neq n$",
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $\varphi_n\circ\gamma:\mathbb R\to\mathbb R^2$, &nbsp; $\mk{\varphi_n\circ\gamma(t)=(u(t),v(t))}$",
-                "compute velocity in a chart",
-            ),
-            r"$$(\varphi_n\circ\gamma)'(0)=\begin{bmatrix}u'(0)\\v'(0)\end{bmatrix}=\begin{bmatrix}a\\b\end{bmatrix}\in\mathbb R^2$$",
+            r"""
+            Given $\gamma:\mathbb R\to\mathbb S^2$, $\gamma(t)=(x(t),y(t),z(t))$ with $\gamma(0)=p\neq n$, we do not compute the velocity directly on $\mathbb S^2$; instead we compute it in a chart:
+
+            > $\Longrightarrow$ &nbsp; $\varphi_n\circ\gamma:\mathbb R\to\mathbb R^2$, &nbsp; $\varphi_n\circ\gamma(t)=(u(t),v(t))$
+            """,
+            r"$$(\varphi_n\circ\gamma)'(0)=\begin{bmatrix}u'(0)\\v'(0)\end{bmatrix}=\begin{bmatrix}a\\b\end{bmatrix}\in\mathbb R^2.$$",
             lk.figure(stereo_scene()),
-            r"Another &nbsp; $\tilde\gamma:\mathbb R\to\mathbb S^2$ &nbsp; is considered equivalent to $\gamma$ if",
+            r"Another path $\tilde\gamma:\mathbb R\to\mathbb S^2$ is considered equivalent to $\gamma$ if",
             r"$$\tilde\gamma(0)=\gamma(0)=p\qquad\text{and}\qquad(\varphi_n\circ\tilde\gamma)'(0)=\begin{bmatrix}a\\b\end{bmatrix}\in\mathbb R^2.$$",
             lk.gap(),
             r"""
-            If &nbsp; $(\varphi_n\circ\gamma)'(0)=(\varphi_n\circ\tilde\gamma)'(0)$ &nbsp; $\Longrightarrow$ &nbsp; $(\varphi_s\circ\gamma)'(0)=(\varphi_s\circ\tilde\gamma)'(0)$
+            If $(\varphi_n\circ\gamma)'(0)=(\varphi_n\circ\tilde\gamma)'(0)$ $\Longrightarrow$ $(\varphi_s\circ\gamma)'(0)=(\varphi_s\circ\tilde\gamma)'(0)$:
 
             > $(\tilde u(t),\tilde v(t))=\Big(\dfrac{u(t)}{u(t)^2+v(t)^2},\ \dfrac{v(t)}{u(t)^2+v(t)^2}\Big)$
 
-            $$\begin{bmatrix}\tilde a\\\tilde b\end{bmatrix}=\begin{bmatrix}\tilde u'\\\tilde v'\end{bmatrix}=\frac{1}{(u^2+v^2)^2}\underbrace{\begin{bmatrix}v^2-u^2&-2uv\\-2uv&u^2-v^2\end{bmatrix}}_{\footnotesize\begin{matrix}\text{only depends on}\\p=\gamma(0)=\tilde\gamma(0)\end{matrix}}\underbrace{\begin{bmatrix}u'\\v'\end{bmatrix}}_{\footnotesize=\left[\begin{smallmatrix}a\\b\end{smallmatrix}\right]}$$
+            $$\begin{bmatrix}\tilde a\\\tilde b\end{bmatrix}=\begin{bmatrix}\tilde u'\\\tilde v'\end{bmatrix}=\frac{1}{(u^2+v^2)^2}\underbrace{\begin{bmatrix}v^2-u^2&-2uv\\-2uv&u^2-v^2\end{bmatrix}}_{\footnotesize\begin{matrix}\text{only depends on}\\p=\gamma(0)=\tilde\gamma(0)\end{matrix}}\underbrace{\begin{bmatrix}u'\\v'\end{bmatrix}}_{\footnotesize=\left[\begin{smallmatrix}a\\b\end{smallmatrix}\right]}.$$
             """,
             lk.interactive(charts_velocity_figure(s_u0.value, s_v0.value, s_a.value, s_b.value), controls=[s_u0, s_v0, s_a, s_b]),
         ],
@@ -529,15 +523,23 @@ def _(lk):
     # remark: every vector is a velocity
     lk.remark(
         [
-            r"Every $\left[\begin{smallmatrix}a\\b\end{smallmatrix}\right]\in\mathbb R^2$ appears as velocity vector of some path $\gamma$ on $\varphi_n$",
+            r"Every $\left[\begin{smallmatrix}a\\b\end{smallmatrix}\right]\in\mathbb R^2$ appears as velocity vector of some path $\gamma$ on $\varphi_n$:",
             r"""
             > $\leadsto$ &nbsp; $\gamma(t)=\varphi_n^{-1}\big(u(0)+t\,a,\ v(0)+t\,b\big)$
 
-            > > $\Longrightarrow$ &nbsp; $(\varphi_n\circ\gamma)'(0)=\begin{bmatrix}a\\b\end{bmatrix}$
+            > > $\Longrightarrow$ &nbsp; $(\varphi_n\circ\gamma)'(0)=\begin{bmatrix}a\\b\end{bmatrix}.$
             """,
-            lk.aside(r"$\therefore$ &nbsp; $T_p\mathbb S^2\mathrel{\mk{\approx}}\mathbb R^2$.", "as a vector space! (later)"),
+            r"$\therefore$ &nbsp; $T_p\mathbb S^2\approx\mathbb R^2$ (as a vector space, later).",
         ]
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: derivative
+    # section
+    lk.section("The derivative of a smooth map")
     return
 
 
@@ -548,8 +550,15 @@ def _(derivative_figure, lk):
     lk.module(
         lk.definition(
             [
-                r"The **derivative** of a smooth map $f:M\to N$ at $p\in M$ is the map",
-                r"$$Df_p:T_pM\longrightarrow T_{f(p)}N,\qquad\underbrace{[\gamma]}_{\footnotesize\text{“velocity at }p\text{”}}\longmapsto Df_p[\gamma]=\underbrace{[f\circ\gamma]}_{\footnotesize\text{“velocity at }f(p)\text{”}}.$$",
+                r"The **derivative** of a smooth map $f:\mathcal{M}\to \mathcal{N}$ at $p\in \mathcal{M}$ is the map",
+                r"""
+                $$
+                \begin{aligned}
+                Df_p : T_p\mathcal{M} &\longrightarrow T_{f(p)}\mathcal{N}, \\[4pt]
+                \underbrace{[\gamma]}_{\mathclap{\footnotesize\text{“velocity at }p\text{”}}} &\longmapsto Df_p[\gamma] = \underbrace{[f\circ\gamma]}_{\mathclap{\footnotesize\text{“velocity at }f(p)\text{”}}}.
+                \end{aligned}
+                $$
+                """,
             ],
             label="def-derivative",
         ),
@@ -564,12 +573,9 @@ def _(lk):
     # remark: the derivative of a scalar function
     lk.remark(
         [
-            r"$f:M\to\mathbb R$ &nbsp; smooth, &nbsp; $p\in M$, &nbsp; $[\gamma]\in T_pM$",
-            lk.aside(
-                r"$$Df_p[\gamma]=[\underbrace{f\circ\gamma}_{\footnotesize h:\mathbb R\to\mathbb R}]\mathrel{\text{“}{=}\text{”}}\mk{(f\circ\gamma)'(0)}.$$",
-                r"velocity of a single variable<br>scalar function",
-            ),
-            r"> $h\sim\tilde h$ &nbsp; $\Longleftrightarrow$ &nbsp; $h'(0)=\tilde h'(0)\in\mathbb R$",
+            r"For $f:\mathcal{M}\to\mathbb R$ smooth, $p\in \mathcal{M}$, and $[\gamma]\in T_p\mathcal{M}$,",
+            r"$$Df_p[\gamma]=[\underbrace{f\circ\gamma}_{\footnotesize h:\mathbb R\to\mathbb R}]\mathrel{\text{“}{=}\text{”}}(f\circ\gamma)'(0),$$",
+            r"which is the velocity of a single-variable scalar function, since $h\sim\tilde h \Longleftrightarrow h'(0)=\tilde h'(0)\in\mathbb R$.",
         ]
     )
     return
@@ -581,20 +587,28 @@ def _(height_axis, lk, mo, s_t):
     # example: the height function on the sphere, along the equator and a meridian
     lk.example(
         [
-            r"$\mathbb S^2=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$",
-            lk.aside(r"$f:\mathbb S^2\to\mathbb R$, &nbsp; $f(x,y,z)=z$", "height function"),
-            r"$p=(1,0,0)\in\mathbb S^2$",
-            r"$$\begin{alignedat}{2}\gamma:\mathbb R\to\mathbb S^2\qquad&\gamma(t)&&=\varphi_n^{-1}\big(\cos(t),\ \sin(t)\big)\\[0.2em]&&&=\big(\cos(t),\ \sin(t),\ 0\big)\\[0.8em]\sigma:\mathbb R\to\mathbb S^2\qquad&\sigma(t)&&=\varphi_n^{-1}\Big(\frac{\cos(t)}{1-\sin(t)},\ 0\Big)\\[0.2em]&&&=\big(\cos(t),\ 0,\ \sin(t)\big)\end{alignedat}$$",
-            lk.aside(
-                r"$$Df_p[\gamma]=[f\circ\gamma]=\mk{[\underbrace{0}_{\footnotesize\text{zero function}}:\mathbb R\to\mathbb R]}\mathrel{\text{“}{=}\text{”}}\frac{d}{dt}\Big|_{t=0}f\circ\gamma(t)=0$$",
-                r"equivalence class of functions<br>with zero derivative at $t=0$",
-            ),
-            lk.aside(
-                r"$$\begin{aligned}Df_p[\sigma]=[f\circ\sigma]=\mk{[\sin:\mathbb R\to\mathbb R]}&\mathrel{\text{“}{=}\text{”}}\frac{d}{dt}\Big|_{t=0}f\circ\sigma(t)\\[0.3em]&=\frac{d}{dt}\Big|_{t=0}\sin(t)=1\end{aligned}$$",
-                r"equivalence class of functions<br>with derivative $1$ at $t=0$",
-                at="middle",
-            ),
-            r"$$(\varphi_n\circ\gamma)'(0)=\begin{bmatrix}0\\1\end{bmatrix},\qquad(\varphi_n\circ\sigma)'(0)=\begin{bmatrix}1\\0\end{bmatrix}$$",
+            r"$\mathbb S^2=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$, &nbsp; height function $f:\mathbb S^2\to\mathbb R$, &nbsp; $f(x,y,z)=z$, &nbsp; at $p=(1,0,0)\in\mathbb S^2$.",
+            r"""
+            $$
+            \begin{aligned}
+            \gamma:\mathbb R &\longrightarrow \mathbb S^2, & \gamma(t) &= \varphi_n^{-1}\big(\cos(t),\ \sin(t)\big) \\
+            &&&= \big(\cos(t),\ \sin(t),\ 0\big), \\[0.8em]
+            \sigma:\mathbb R &\longrightarrow \mathbb S^2, & \sigma(t) &= \varphi_n^{-1}\Big(\frac{\cos(t)}{1-\sin(t)},\ 0\Big) \\
+            &&&= \big(\cos(t),\ 0,\ \sin(t)\big).
+            \end{aligned}
+            $$
+            """,
+            r"""
+            $$
+            \begin{aligned}
+            Df_p[\gamma] &= [f\circ\gamma] = [\underbrace{0}_{\mathclap{\footnotesize\text{zero function}}}:\mathbb R\to\mathbb R] \mathrel{\text{“}{=}\text{”}} \frac{d}{dt}\Big|_{t=0} f\circ\gamma(t) = 0, \\[0.6em]
+            Df_p[\sigma] &= [f\circ\sigma] = [\sin:\mathbb R\to\mathbb R] \mathrel{\text{“}{=}\text{”}} \frac{d}{dt}\Big|_{t=0} f\circ\sigma(t) \\
+            &= \frac{d}{dt}\Big|_{t=0} \sin(t) = 1.
+            \end{aligned}
+            $$
+            """,
+            r"Here $[0:\mathbb R\to\mathbb R]$ is the equivalence class of functions with zero derivative at $t=0$, and $[\sin:\mathbb R\to\mathbb R]$ is the equivalence class of functions with derivative $1$ at $t=0$.",
+            r"$$(\varphi_n\circ\gamma)'(0)=\begin{bmatrix}0\\1\end{bmatrix},\qquad(\varphi_n\circ\sigma)'(0)=\begin{bmatrix}1\\0\end{bmatrix}.$$",
             lk.interactive(
                 mo.hstack([lk.frame("L9-height", 340), height_axis(s_t.value)], justify="center", align="center", gap=2),
                 controls=[s_t],
@@ -611,7 +625,7 @@ def _(lk):
     # remark: the ambient space
     lk.remark(
         r"""
-        Using the ambient space $\mathbb R^3$
+        Using the ambient space $\mathbb R^3$:
 
         $$[\gamma]\mathrel{\text{“}{=}\text{”}}\begin{bmatrix}0\\1\\0\end{bmatrix},\qquad[\sigma]\mathrel{\text{“}{=}\text{”}}\begin{bmatrix}0\\0\\1\end{bmatrix}.$$
         """

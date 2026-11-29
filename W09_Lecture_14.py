@@ -163,34 +163,50 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        lk.aside(
-            r"$\displaystyle\left.\begin{aligned}X:p\in M&\longrightarrow X_p\in T_pM\\X:C^\infty(M,\mathbb R)&\longrightarrow C^\infty(M,\mathbb R)\\f&\longmapsto X(f)\quad\text{linear + Leibniz}\end{aligned}\ \right\}\ \mk{X\in\Gamma(TM)}$",
-            "smooth vector fields",
-            at="middle",
-        ),
-        lk.aside(
-            r"> $\overset{\varphi}{\leadsto}$ &nbsp; $X=X^i\,\partial_i$ &nbsp; where &nbsp; $\mk{X^i}=X(x^i):U\to\mathbb R$",
-            r"component functions of $X$ with respect to $\varphi$<br>derivative of local coordinates in the direction of $X$",
-        ),
-        lk.aside(
-            r"> <span class='lk-ghost'>$\overset{\varphi}{\leadsto}$ &nbsp; $X=X^i\,\partial_i$ &nbsp;</span> and &nbsp; $\mk{\partial_i|_p}\in T_pM$",
-            r"coordinate basis of $T_pM$ with respect to $\varphi$<br>basis of partial derivatives with respect to local coordinates",
-        ),
-        lk.aside(
-            r"> $\overset{\tilde\varphi}{\leadsto}$ &nbsp; $X=\tilde X^j\,\tilde\partial_j$ &nbsp; are related via &nbsp; $\mk{\dfrac{\partial\tilde x^j}{\partial x^i}}$",
-            "the Jacobian matrix of the change of coordinates",
-        ),
+        r"""
+        $$
+        \left.\begin{aligned}
+        X : p\in \mathcal{M} &\longmapsto X_p \in T_p\mathcal{M}, \\
+        X : C^\infty(\mathcal{M},\mathbb R) &\longrightarrow C^\infty(\mathcal{M},\mathbb R), \\
+        f &\longmapsto X(f) && (\text{linear + Leibniz})
+        \end{aligned}\ \right\}\quad X \in \Gamma(T\mathcal{M}) \quad (\text{smooth vector fields}).
+        $$
+        """,
+        r"> $\overset{\varphi}{\leadsto}$ &nbsp; $X=X^i\,\partial_i$, &nbsp; where $X^i=X(x^i):\mathcal{U}\to\mathbb R$ are the component functions of $X$ (derivatives of local coordinates along $X$),",
+        r"> > and $\partial_i|_p\in T_p\mathcal{M}$ is the coordinate basis of partial derivatives with respect to $\varphi$.",
+        r"> $\overset{\tilde\varphi}{\leadsto}$ &nbsp; $X=\tilde X^j\,\tilde\partial_j$, related to $X^i\,\partial_i$ via the Jacobian matrix $\dfrac{\partial\tilde x^j}{\partial x^i}$ of the change of coordinates.",
         lk.gap(),
-        r"If &nbsp; $p=\varphi^{-1}(x^ie_i)=\tilde\varphi^{-1}(\tilde x^je_j)$",
-        r"> $\Longrightarrow$ &nbsp; $\tilde x^j(x^ie_i)\,e_j=\tilde\varphi\circ\varphi^{-1}(x^ie_i)$",
-        lk.aside(
-            r"> $\displaystyle\begin{alignedat}{2}\Longrightarrow\quad&\partial_i&&=\frac{\partial\tilde x^j}{\partial x^i}\,\tilde\partial_j\\[0.3em]&\tilde X^j&&=\frac{\partial\tilde x^j}{\partial x^i}\,X^i\end{alignedat}$",
-            [(1, r"$i$ free, $j$ summed over"), (2, r"$j$ free, $i$ summed over<br>coordinates and their indices must remain<br>coherent on both sides of the equations!")],
-            rows=2,
-        ),
-        r"> > $\leadsto$ &nbsp; $\begin{bmatrix}\tilde X^1\\\vdots\\\tilde X^m\end{bmatrix}=\begin{bmatrix}{\large\tfrac{\partial\tilde x^1}{\partial x^1}}&\cdots&{\large\tfrac{\partial\tilde x^1}{\partial x^m}}\\\vdots&\ddots&\vdots\\{\large\tfrac{\partial\tilde x^m}{\partial x^1}}&\cdots&{\large\tfrac{\partial\tilde x^m}{\partial x^m}}\end{bmatrix}\begin{bmatrix}X^1\\\vdots\\X^m\end{bmatrix}$",
+        r"If $p=\varphi^{-1}(x^ie_i)=\tilde\varphi^{-1}(\tilde x^je_j)$:",
+        r"> $\Longrightarrow$ &nbsp; $\tilde x^j(x^ie_i)\,e_j=\tilde\varphi\circ\varphi^{-1}(x^ie_i)$,",
+        r"""
+        $$
+        \begin{aligned}
+        \partial_i &= \frac{\partial\tilde x^j}{\partial x^i}\,\tilde\partial_j, && (i\text{ free, } j\text{ summed over}) \\[0.4em]
+        \tilde X^j &= \frac{\partial\tilde x^j}{\partial x^i}\,X^i. && (j\text{ free, } i\text{ summed over})
+        \end{aligned}
+        $$
+        """,
+        r"$\leadsto$ &nbsp; $\begin{bmatrix}\tilde X^1\\\vdots\\\tilde X^m\end{bmatrix}=\begin{bmatrix}{\large\tfrac{\partial\tilde x^1}{\partial x^1}}&\cdots&{\large\tfrac{\partial\tilde x^1}{\partial x^m}}\\\vdots&\ddots&\vdots\\{\large\tfrac{\partial\tilde x^m}{\partial x^1}}&\cdots&{\large\tfrac{\partial\tilde x^m}{\partial x^m}}\end{bmatrix}\begin{bmatrix}X^1\\\vdots\\X^m\end{bmatrix}$.",
+        r"> $\hookrightarrow$ &nbsp; keep coordinates and their indices coherent on both sides.",
+        title="Last time",
         topic="Smooth vector fields",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: recap
+    # references
+    lk.references("Schutz 5.2, 6.2; Carroll 2.5; Sasane 5.1-5.2")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: integral curves
+    # section
+    lk.section("Integral curves and geometric structure")
     return
 
 
@@ -200,21 +216,28 @@ def _(lk):
     # definition: integral curve
     lk.definition(
         [
-            r"A path $\gamma(t)\in M$ is an **integral curve** of a smooth vector field $X\in\Gamma(TM)$ if",
-            lk.aside(
-                r"> $\gamma'(t)=X_{\gamma(t)}\in T_{\gamma(t)}M$",
-                "velocity vector equals vector field along path",
-            ),
-            lk.aside(
-                r"> > $\Longleftrightarrow$ &nbsp; $\dfrac{d}{dt}\,f\circ\gamma(t)=X_{\gamma(t)}(f)$ &nbsp; $\forall\,f\in C^\infty(M,\mathbb R)$",
-                "directional derivative equals derivation",
-            ),
-            r"> > $\overset{\varphi}{\Longleftrightarrow}$ &nbsp; $\dfrac{d}{dt}\,x^i(t)=X^i(t)$ &nbsp; where &nbsp; $\gamma(t)=\varphi^{-1}(x^i(t)\,e_i)$",
-            r"> > <span class='lk-ghost'>$\overset{\varphi}{\Longleftrightarrow}$ &nbsp; $\dfrac{d}{dt}\,x^i(t)=X^i(t)$ &nbsp; where &nbsp;</span> $X_{\gamma(t)}=X^i(t)\,\partial_i|_{\gamma(t)}$",
-            lk.aside(
-                r"> > > $\leadsto$ &nbsp; $\begin{cases}\dfrac{d}{dt}\,x^1(t)=X^1(t)\\\qquad\vdots\\\dfrac{d}{dt}\,x^m(t)=X^m(t)\end{cases}$",
-                "1st order system of ODEs<br>for components of path",
-            ),
+            r"A path $\gamma(t)\in \mathcal{M}$ is an **integral curve** of a smooth vector field $X\in\Gamma(T\mathcal{M})$ if",
+            r"""
+            $$
+            \begin{aligned}
+            &\gamma'(t) = X_{\gamma(t)} \in T_{\gamma(t)}\mathcal{M} && (\text{velocity vector equals vector field along path}) \\[0.4em]
+            &\Longleftrightarrow \quad \frac{d}{dt}\,f\circ\gamma(t) = X_{\gamma(t)}(f) \quad \forall\,f\in C^\infty(\mathcal{M},\mathbb R) && (\text{directional derivative equals derivation}) \\[0.4em]
+            &\overset{\varphi}{\Longleftrightarrow} \quad \frac{d}{dt}\,x^i(t) = X^i(x(t)),
+            \end{aligned}
+            $$
+            """,
+            r"where $\gamma(t)=\varphi^{-1}(x^i(t)\,e_i)$ and $X_{\gamma(t)}=X^i(x(t))\,\partial_i|_{\gamma(t)}$.",
+            r"""
+            In coordinates, this is a 1st-order system of ODEs for the components of the path:
+
+            $$
+            \left\{\begin{aligned}
+            \frac{d}{dt}\,x^1(t) &= X^1(x(t)), \\
+            &\;\;\vdots \\
+            \frac{d}{dt}\,x^m(t) &= X^m(x(t)).
+            \end{aligned}\right.
+            $$
+            """,
         ],
         label="def-integral-curve",
     )
@@ -231,35 +254,27 @@ def _(lk):
 
         > $\Longrightarrow$ &nbsp; we have special vector fields on affine spaces (constant vector fields)
 
-        > $\Longrightarrow$ &nbsp; we have special integral curves (straight lines)<br>which later became important physically (inertial particles)
-        """,
-        lk.aside(
-            r"$\leadsto$ &nbsp; on manifolds, in order to obtain special vector fields,<br>and their special integral curves, we will need <span class='lk-mark'>more structure</span>!",
-            "connections",
-        ),
+        > $\Longrightarrow$ &nbsp; we have special integral curves (straight lines), which later became important physically (inertial particles)
+
+        $\leadsto$ &nbsp; on manifolds, in order to obtain special vector fields and their special integral curves, we will need more structure: **connections**, which **metrics** will give us later!
+        """
     )
     return
 
 
 @app.cell(hide_code=True)
 def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        lk.aside(
-            r"Metrics (will give us <span class='lk-mark'>connections</span> later)",
-            r"all elementary interactions in the standard model<br>of particle physics are given by types of connections<br>$\leadsto$ gravity as well!",
-        ),
-        title="In this lecture",
-    )
+    # module: integral curves
+    # remark: connections in physics
+    lk.remark(r"All elementary interactions in the standard model of particle physics are given by types of connections $\leadsto$ gravity as well!")
     return
 
 
 @app.cell(hide_code=True)
 def _(lk):
-    # module: recap
-    # references
-    lk.references("Schutz 5.2, 6.2; Carroll 2.5; Sasane 5.1–5.2")
+    # module: metrics
+    # section
+    lk.section("Riemannian and Lorentzian metrics")
     return
 
 
@@ -269,13 +284,10 @@ def _(lk):
     # recall: Euclidean and Minkowski spaces
     lk.recall(
         [
-            r"$\mathbb E^3=\big((\mathbb A^3,\mathbb V^3,-),\ \langle\cdot,\cdot\rangle\big)$",
-            r"> $\langle\cdot,\cdot\rangle:\mathbb V^3\times\mathbb V^3\longrightarrow\mathbb R$ &nbsp; symmetric bilinear positive definite",
-            r"$\mathbb M^{3,1}=\big((\mathbb A^4,\mathbb V^4,-),\ \eta(\cdot,\cdot)\big)$",
-            lk.aside(
-                r"> $\eta(\cdot,\cdot):\mathbb V^4\times\mathbb V^4\longrightarrow\mathbb R$ &nbsp; symmetric bilinear of <span class='lk-mark'>signature $(3,1)$</span>",
-                "restriction to orthogonal complement<br>of timelike vector is Euclidean",
-            ),
+            r"$\mathbb E^3=\big((\mathbb A^3,\mathbb V^3,-),\ \langle\cdot,\cdot\rangle\big)$:",
+            r"> $\langle\cdot,\cdot\rangle:\mathbb V^3\times\mathbb V^3\longrightarrow\mathbb R$ &nbsp; symmetric, bilinear, positive definite.",
+            r"$\mathbb M^{3,1}=\big((\mathbb A^4,\mathbb V^4,-),\ \eta(\cdot,\cdot)\big)$:",
+            r"> $\eta(\cdot,\cdot):\mathbb V^4\times\mathbb V^4\longrightarrow\mathbb R$ &nbsp; symmetric, bilinear, of signature $(3,1)$ (restriction to the orthogonal complement of a timelike vector is Euclidean).",
         ]
     )
     return
@@ -288,18 +300,18 @@ def _(lk):
     lk.definition(
         [
             r"""
-            A **metric** on a manifold $M$ is an assignment
+            A **metric** on a manifold $\mathcal{M}$ is an assignment
 
             $$
-            g:p\in M\longmapsto g_p(\cdot,\cdot):T_pM\times T_pM\longrightarrow\mathbb R,
+            g:p\in \mathcal{M}\longmapsto g_p(\cdot,\cdot):T_p\mathcal{M}\times T_p\mathcal{M}\longrightarrow\mathbb R,
             $$
 
-            of an inner product on each tangent space
+            of an inner product on each tangent space:
             """,
-            lk.aside(r"> • &nbsp; if $g_p$ is <span class='lk-mark'>Euclidean</span> for every $p\in M$", "positive definite"),
-            r"> > $\leadsto$ &nbsp; $g$ is called a **Riemannian metric**",
-            lk.aside(r"> • &nbsp; if $g_p$ is <span class='lk-mark'>Minkowski</span> for every $p\in M$", r"signature $(m-1,1)$"),
-            r"> > $\leadsto$ &nbsp; $g$ is called a **Lorentzian metric**",
+            r"> • &nbsp; if $g_p$ is Euclidean (positive definite) for every $p\in \mathcal{M}$,",
+            r"> > $\leadsto$ &nbsp; $g$ is called a **Riemannian metric**;",
+            r"> • &nbsp; if $g_p$ is Minkowski (signature $(m-1,1)$) for every $p\in \mathcal{M}$,",
+            r"> > $\leadsto$ &nbsp; $g$ is called a **Lorentzian metric**.",
         ],
         label="def-metric",
     )
@@ -309,37 +321,56 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: metrics in charts
+    # section
+    lk.section("Metrics in local charts")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: metrics in charts
     # components of a metric in a chart
     lk.prose(
         r"""
-        In a chart &nbsp; $\varphi:U\subseteq M\to\mathbb R^m$
+        In a chart $\varphi:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R^m$:
 
-        > $p=\varphi^{-1}(x^ie_i)\in M$, &nbsp; $X_p=X^i(p)\,\partial_i|_p\in T_pM$, &nbsp; $Y_p=Y^j(p)\,\partial_j|_p\in T_pM$
+        > $p=\varphi^{-1}(x^ie_i)\in \mathcal{M}$, &nbsp; $X_p=X^i(p)\,\partial_i|_p\in T_p\mathcal{M}$, &nbsp; $Y_p=Y^j(p)\,\partial_j|_p\in T_p\mathcal{M}$,
+
+        $$
+        \begin{aligned}
+        g_p(X_p,Y_p) &= g_p\big(X^i(p)\,\partial_i|_p,\ Y^j(p)\,\partial_j|_p\big) \\[0.3em]
+        &= X^i(p)\,g_p(\partial_i|_p,\partial_j|_p)\,Y^j(p) \\[0.3em]
+        &= X^i(p)\,g_{ij}(p)\,Y^j(p) \\[0.3em]
+        &= \big[X^1(p)\ \cdots\ X^m(p)\big]\begin{bmatrix}g_{11}(p)&\cdots&g_{1m}(p)\\\vdots&\ddots&\vdots\\g_{m1}(p)&\cdots&g_{mm}(p)\end{bmatrix}\begin{bmatrix}Y^1(p)\\\vdots\\Y^m(p)\end{bmatrix} \\[0.3em]
+        &= [X^i(p)]^T\,[g_{ij}(p)]\,[Y^j(p)],
+        \end{aligned}
+        $$
+
+        where $g_{ij}(p)=g_p(\partial_i|_p,\partial_j|_p)$ are the components of $g_p$ with respect to $\varphi$.
         """,
-        lk.aside(
-            r"> > $\displaystyle\begin{alignedat}{2}\Longrightarrow\quad&g_p(X_p,Y_p)&&=g_p\big(X^i(p)\,\partial_i|_p,\ Y^j(p)\,\partial_j|_p\big)\\[0.3em]&&&=X^i(p)\,g_p(\partial_i|_p,\partial_j|_p)\,Y^j(p)\\[0.3em]&&&=X^i(p)\,\mk{g_{ij}(p)}\,Y^j(p)\\[0.3em]&&&=\big[X^1(p)\ \cdots\ X^m(p)\big]\begin{bmatrix}g_{11}(p)&\cdots&g_{1m}(p)\\\vdots&\ddots&\vdots\\g_{m1}(p)&\cdots&g_{mm}(p)\end{bmatrix}\begin{bmatrix}Y^1(p)\\\vdots\\Y^m(p)\end{bmatrix}\\[0.3em]&&&=[X^i(p)]^T\,[g_{ij}(p)]\,[Y^j(p)]\end{alignedat}$",
-            [(2.5, r"components of $g_p$ with respect to $\varphi$"), (5.2, "matrix multiplication")],
-            rows=5,
-        ),
         lk.gap(),
-        lk.aside(
-            r"$g$ metric on $M$ &nbsp; $\overset{\varphi}{\leftrightsquigarrow}$ &nbsp; $\mk{g_{ij}}:U\subseteq M\to\mathbb R$",
-            r"component functions of $g$ with respect to $\varphi$",
-        ),
-        r"<span class='lk-ghost'>$g$ metric on $M$ &nbsp;</span> $\overset{\tilde\varphi}{\leftrightsquigarrow}$ &nbsp; $\tilde g_{kl}:\tilde U\subseteq M\to\mathbb R$",
         r"""
         $$
         \begin{aligned}
-        g_p(X_p,Y_p)&=[X^i(p)]^T\,[g_{ij}(p)]\,[Y^j(p)]\\[0.3em]
-        &=[\tilde X^k(p)]^T\,[\tilde g_{kl}(p)]\,[\tilde Y^l(p)]\\[0.3em]
-        &=[X^i(p)]^T\Big[\frac{\partial\tilde x^k}{\partial x^i}(p)\Big]^T[\tilde g_{kl}(p)]\Big[\frac{\partial\tilde x^l}{\partial x^j}(p)\Big][Y^j(p)]
+        g \text{ metric on } \mathcal{M} &\overset{\varphi}{\leftrightsquigarrow} g_{ij}:\mathcal{U}\subseteq \mathcal{M}\to\mathbb R, \\
+        &\overset{\tilde\varphi}{\leftrightsquigarrow} \tilde g_{kl}:\tilde{\mathcal{U}}\subseteq \mathcal{M}\to\mathbb R,
         \end{aligned}
         $$
+
+        $$
+        \begin{aligned}
+        g_p(X_p,Y_p) &= [X^i(p)]^T\,[g_{ij}(p)]\,[Y^j(p)] \\[0.3em]
+        &= [\tilde X^k(p)]^T\,[\tilde g_{kl}(p)]\,[\tilde Y^l(p)] \\[0.3em]
+        &= [X^i(p)]^T\Big[\frac{\partial\tilde x^k}{\partial x^i}(p)\Big]^T[\tilde g_{kl}(p)]\Big[\frac{\partial\tilde x^l}{\partial x^j}(p)\Big][Y^j(p)]
+        \end{aligned}
+        $$
+
+        $$
+        \Longrightarrow \quad \boxed{\ g_{ij}=\frac{\partial\tilde x^k}{\partial x^i}\,\tilde g_{kl}\,\frac{\partial\tilde x^l}{\partial x^j},\quad\text{on }\mathcal{U}\cap\tilde{\mathcal{U}}\ }
+        $$
+
+        (transformation of components of $g$ under change of charts).
         """,
-        lk.aside(
-            r"> $\Longrightarrow$ &nbsp; $\displaystyle\boxed{\ g_{ij}=\frac{\partial\tilde x^k}{\partial x^i}\,\tilde g_{kl}\,\frac{\partial\tilde x^l}{\partial x^j},\quad\text{on }U\cap\tilde U\ }$",
-            r"transformation of components of $g$<br>under change of charts",
-        ),
     )
     return
 
@@ -350,30 +381,27 @@ def _(lk, plane_figure, polar_figure, polar_r):
     # example: the Euclidean plane
     lk.example(
         [
-            r"Euclidean plane $\mathbb E^2$",
-            r"> Choose &nbsp; $o\in\mathbb E^2$, &nbsp; $e_1,e_2\in\mathbb V^2$ orthonormal.",
+            r"Euclidean plane $\mathbb E^2$:",
+            r"> Choose $o\in\mathbb E^2$ and $e_1,e_2\in\mathbb V^2$ orthonormal.",
             lk.figure(plane_figure()),
-            lk.aside(
-                r"> $p=o+x\,e_1+y\,e_2=o+r\cos\theta\,e_1+r\sin\theta\,e_2$",
-                r"$x=x^1$, &nbsp; $y=x^2$, &nbsp; $r=\tilde x^1$, &nbsp; $\theta=\tilde x^2$",
-            ),
+            r"> $p=o+x\,e_1+y\,e_2=o+r\cos\theta\,e_1+r\sin\theta\,e_2$, &nbsp; with $x=x^1$, $y=x^2$, $r=\tilde x^1$, $\theta=\tilde x^2$.",
             r"""
             $$
             \begin{aligned}
             &\begin{aligned}
-            X_p&=X^1\frac{\partial}{\partial x}+X^2\frac{\partial}{\partial y}=\tilde X^1\frac{\partial}{\partial r}+\tilde X^2\frac{\partial}{\partial\theta}\\[0.3em]
-            &=\tilde X^1\Big(\frac{\partial x}{\partial r}\frac{\partial}{\partial x}+\frac{\partial y}{\partial r}\frac{\partial}{\partial y}\Big)+\tilde X^2\Big(\frac{\partial x}{\partial\theta}\frac{\partial}{\partial x}+\frac{\partial y}{\partial\theta}\frac{\partial}{\partial y}\Big)\\[0.3em]
-            &=\big(\cos\theta\,\tilde X^1-r\sin\theta\,\tilde X^2\big)\frac{\partial}{\partial x}+\big(\sin\theta\,\tilde X^1+r\cos\theta\,\tilde X^2\big)\frac{\partial}{\partial y}
-            \end{aligned}\\[6pt]
-            &\Longrightarrow\quad \begin{bmatrix}X^1\\X^2\end{bmatrix}=\begin{bmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{bmatrix}\begin{bmatrix}\tilde X^1\\\tilde X^2\end{bmatrix}.
+            X_p &= X^1\frac{\partial}{\partial x} + X^2\frac{\partial}{\partial y} = \tilde X^1\frac{\partial}{\partial r} + \tilde X^2\frac{\partial}{\partial\theta} \\[0.3em]
+            &= \tilde X^1\Big(\frac{\partial x}{\partial r}\frac{\partial}{\partial x} + \frac{\partial y}{\partial r}\frac{\partial}{\partial y}\Big) + \tilde X^2\Big(\frac{\partial x}{\partial\theta}\frac{\partial}{\partial x} + \frac{\partial y}{\partial\theta}\frac{\partial}{\partial y}\Big) \\[0.3em]
+            &= \big(\cos\theta\,\tilde X^1 - r\sin\theta\,\tilde X^2\big)\frac{\partial}{\partial x} + \big(\sin\theta\,\tilde X^1 + r\cos\theta\,\tilde X^2\big)\frac{\partial}{\partial y}
+            \end{aligned} \\[6pt]
+            &\Longrightarrow\quad \begin{bmatrix}X^1\\X^2\end{bmatrix} = \begin{bmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{bmatrix}\begin{bmatrix}\tilde X^1\\\tilde X^2\end{bmatrix}.
             \end{aligned}
             $$
 
             $$
             \begin{aligned}
-            g_p(X_p,Y_p)&=X^1Y^1+X^2Y^2=[X^1\ X^2]\underbrace{\begin{bmatrix}1&0\\0&1\end{bmatrix}}_{\footnotesize\begin{bmatrix}g_{11}&g_{12}\\g_{21}&g_{22}\end{bmatrix}}\begin{bmatrix}Y^1\\Y^2\end{bmatrix}\\[0.5em]
-            &=[\tilde X^1\ \tilde X^2]\begin{bmatrix}\cos\theta&\sin\theta\\-r\sin\theta&r\cos\theta\end{bmatrix}\begin{bmatrix}1&0\\0&1\end{bmatrix}\begin{bmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{bmatrix}\begin{bmatrix}\tilde Y^1\\\tilde Y^2\end{bmatrix}\\[0.5em]
-            &=[\tilde X^1\ \tilde X^2]\underbrace{\begin{bmatrix}1&0\\0&r^2\end{bmatrix}}_{\footnotesize\begin{bmatrix}\tilde g_{11}&\tilde g_{12}\\\tilde g_{21}&\tilde g_{22}\end{bmatrix}}\begin{bmatrix}\tilde Y^1\\\tilde Y^2\end{bmatrix}=\tilde X^1\tilde Y^1+r^2\,\tilde X^2\tilde Y^2
+            g_p(X_p,Y_p) &= X^1Y^1 + X^2Y^2 = [X^1\ X^2]\underbrace{\begin{bmatrix}1&0\\0&1\end{bmatrix}}_{\footnotesize\begin{bmatrix}g_{11}&g_{12}\\g_{21}&g_{22}\end{bmatrix}}\begin{bmatrix}Y^1\\Y^2\end{bmatrix} \\[0.5em]
+            &= [\tilde X^1\ \tilde X^2]\begin{bmatrix}\cos\theta&\sin\theta\\-r\sin\theta&r\cos\theta\end{bmatrix}\begin{bmatrix}1&0\\0&1\end{bmatrix}\begin{bmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{bmatrix}\begin{bmatrix}\tilde Y^1\\\tilde Y^2\end{bmatrix} \\[0.5em]
+            &= [\tilde X^1\ \tilde X^2]\underbrace{\begin{bmatrix}1&0\\0&r^2\end{bmatrix}}_{\footnotesize\begin{bmatrix}\tilde g_{11}&\tilde g_{12}\\\tilde g_{21}&\tilde g_{22}\end{bmatrix}}\begin{bmatrix}\tilde Y^1\\\tilde Y^2\end{bmatrix} = \tilde X^1\tilde Y^1 + r^2\,\tilde X^2\tilde Y^2.
             \end{aligned}
             $$
             """,
@@ -390,27 +418,32 @@ def _(lk):
     # example: the sphere
     lk.example(
         [
-            r"$\mathbb S^2=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$",
+            r"$\mathbb S^2=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$:",
             r"""
             $$
             \begin{aligned}
             &\begin{aligned}
-            (x,y,z)&\overset{\varphi_n}{=}\Big(\frac{2u}{1+u^2+v^2},\ \frac{2v}{1+u^2+v^2},\ \frac{-1+u^2+v^2}{1+u^2+v^2}\Big)\\[0.3em]
-            &\overset{\psi}{=}\big(\sin\phi\cos\theta,\ \sin\phi\sin\theta,\ \cos\phi\big)
-            \end{aligned}\\[6pt]
-            &\Longrightarrow\quad (u,v)=\big(\cot(\phi/2)\cos\theta,\ \cot(\phi/2)\sin\theta\big).
+            (x,y,z) &\overset{\varphi_n}{=} \Big(\frac{2u}{1+u^2+v^2},\ \frac{2v}{1+u^2+v^2},\ \frac{-1+u^2+v^2}{1+u^2+v^2}\Big) \\[0.3em]
+            &\overset{\psi}{=} \big(\sin\phi\cos\theta,\ \sin\phi\sin\theta,\ \cos\phi\big)
+            \end{aligned} \\[6pt]
+            &\Longrightarrow\quad (u,v) = \big(\cot(\phi/2)\cos\theta,\ \cot(\phi/2)\sin\theta\big).
             \end{aligned}
             $$
 
             $\displaystyle X_p\overset{\varphi_n}{=}X^u\frac{\partial}{\partial u}+X^v\frac{\partial}{\partial v}\overset{\psi}{=}X^\phi\frac{\partial}{\partial\phi}+X^\theta\frac{\partial}{\partial\theta}$
 
-            > $\Longrightarrow$ &nbsp; $\begin{bmatrix}X^u\\X^v\end{bmatrix}=\dfrac{-1}{2\sin(\phi/2)^2}\begin{bmatrix}\cos\theta&\sin\phi\sin\theta\\\sin\theta&-\sin\phi\cos\theta\end{bmatrix}\begin{bmatrix}X^\phi\\X^\theta\end{bmatrix}$
+            > $\Longrightarrow$ &nbsp; $\begin{bmatrix}X^u\\X^v\end{bmatrix}=\dfrac{-1}{2\sin(\phi/2)^2}\begin{bmatrix}\cos\theta&\sin\phi\sin\theta\\\sin\theta&-\sin\phi\cos\theta\end{bmatrix}\begin{bmatrix}X^\phi\\X^\theta\end{bmatrix}$.
+
+            Round metric on $\mathbb S^2$:
+
+            $$
+            \begin{aligned}
+            g(X,Y) &\overset{\varphi_n}{=} \frac{4}{(1+u^2+v^2)^2}\,\big(X^uY^u+X^vY^v\big) \\[0.3em]
+            &\overset{\psi}{=} X^\phi Y^\phi + (\sin\phi)^2\,X^\theta Y^\theta \\[0.3em]
+            &\overset{\varphi_s}{=} \frac{4}{(1+\tilde u^2+\tilde v^2)^2}\,\big(X^{\tilde u}Y^{\tilde u}+X^{\tilde v}Y^{\tilde v}\big).
+            \end{aligned}
+            $$
             """,
-            lk.aside(
-                r"$$\begin{aligned}g(X,Y)&\overset{\varphi_n}{=}\frac{4}{(1+u^2+v^2)^2}\,\big(X^uY^u+X^vY^v\big)\\[0.3em]&\overset{\psi}{=}X^\phi Y^\phi+(\sin\phi)^2\,X^\theta Y^\theta\\[0.3em]&\overset{\varphi_s}{=}\frac{4}{(1+\tilde u^2+\tilde v^2)^2}\,\big(X^{\tilde u}Y^{\tilde u}+X^{\tilde v}Y^{\tilde v}\big)\end{aligned}$$",
-                [(2, r"round metric on $\mathbb S^2$")],
-                rows=3,
-            ),
         ],
         label="ex-sphere-round-metric",
     )
@@ -420,10 +453,18 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: length
+    # section
+    lk.section("Length of a path")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: length
     # definition: length of a path
     lk.definition(
         r"""
-        Given a Riemannian metric $g$ on $M$ and given $\gamma:[a,b]\to M$ a path segment on $M$
+        Given a Riemannian metric $g$ on $\mathcal{M}$ and given $\gamma:[a,b]\to \mathcal{M}$ a path segment on $\mathcal{M}$,
 
         $$
         \mathrm{length}_g(\gamma)=\int_a^b\sqrt{g_{\gamma(t)}(\gamma'(t),\gamma'(t))}\,dt.
@@ -440,23 +481,26 @@ def _(latitude_scene, lk):
     # example: length of a latitude
     lk.example(
         [
-            r"$\gamma:[0,2\pi]\longrightarrow\mathbb S^2$, &nbsp; $t\longmapsto\big(\sin(\phi_0)\cos(t),\ \sin(\phi_0)\sin(t),\ \cos(\phi_0)\big)$",
+            r"$\gamma:[0,2\pi]\longrightarrow\mathbb S^2$, &nbsp; $t\longmapsto\big(\sin(\phi_0)\cos(t),\ \sin(\phi_0)\sin(t),\ \cos(\phi_0)\big)$:",
             lk.figure(latitude_scene()),
             r"""
-            > $\varphi_n$: &nbsp; $\begin{bmatrix}u(t)\\v(t)\end{bmatrix}=\begin{bmatrix}\cot(\phi_0/2)\cos(t)\\\cot(\phi_0/2)\sin(t)\end{bmatrix}=\cot(\phi_0/2)\begin{bmatrix}\cos(t)\\\sin(t)\end{bmatrix}$
-
-            > <span class="lk-ghost">$\varphi_n$: &nbsp; </span>$\begin{bmatrix}u'(t)\\v'(t)\end{bmatrix}=\cot(\phi_0/2)\begin{bmatrix}-\sin(t)\\\cos(t)\end{bmatrix}$
-
-            > $\psi$: &nbsp; $\begin{bmatrix}\phi(t)\\\theta(t)\end{bmatrix}=\begin{bmatrix}\phi_0\\t\end{bmatrix}$, &nbsp; $\begin{bmatrix}\phi'(t)\\\theta'(t)\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}$
+            $$
+            \begin{aligned}
+            \varphi_n : \quad \begin{bmatrix}u(t)\\v(t)\end{bmatrix} &= \cot(\phi_0/2)\begin{bmatrix}\cos(t)\\\sin(t)\end{bmatrix}, &
+            \begin{bmatrix}u'(t)\\v'(t)\end{bmatrix} &= \cot(\phi_0/2)\begin{bmatrix}-\sin(t)\\\cos(t)\end{bmatrix}, \\[0.6em]
+            \psi : \quad \begin{bmatrix}\phi(t)\\\theta(t)\end{bmatrix} &= \begin{bmatrix}\phi_0\\t\end{bmatrix}, &
+            \begin{bmatrix}\phi'(t)\\\theta'(t)\end{bmatrix} &= \begin{bmatrix}0\\1\end{bmatrix}.
+            \end{aligned}
+            $$
 
             $$
             \begin{aligned}
             &\begin{aligned}
-            g_{\gamma(t)}(\gamma'(t),\gamma'(t))&=\frac{4}{(1+u(t)^2+v(t)^2)^2}\,\big(u'(t)^2+v'(t)^2\big)\\
-            &=\frac{4}{(1+\cot(\phi_0/2)^2)^2}\,\cot(\phi_0/2)^2=\sin(\phi_0)^2\\
-            &=\phi'(t)^2+\sin(\phi(t))^2\,\theta'(t)^2
-            \end{aligned}\\[6pt]
-            &\Longrightarrow\quad \mathrm{length}_g(\gamma)=\int_0^{2\pi}\sqrt{\sin(\phi_0)^2}\,dt=2\pi\sin(\phi_0).
+            g_{\gamma(t)}(\gamma'(t),\gamma'(t)) &= \frac{4}{(1+u(t)^2+v(t)^2)^2}\,\big(u'(t)^2+v'(t)^2\big) \\
+            &= \frac{4}{(1+\cot(\phi_0/2)^2)^2}\,\cot(\phi_0/2)^2 = \sin(\phi_0)^2 \\
+            &= \phi'(t)^2 + \sin(\phi(t))^2\,\theta'(t)^2
+            \end{aligned} \\[6pt]
+            &\Longrightarrow\quad \mathrm{length}_g(\gamma) = \int_0^{2\pi}\sqrt{\sin(\phi_0)^2}\,dt = 2\pi\sin(\phi_0).
             \end{aligned}
             $$
             """,

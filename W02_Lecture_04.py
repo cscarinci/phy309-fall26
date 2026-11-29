@@ -45,26 +45,51 @@ def _(lk, math, np):
             ax.plot(x + r * np.cos(t), y + s * h + 0.22 * r * np.sin(t), color=color, lw=lw)
 
     def cone_sketch():
-        # the light cone at a point, with timelike, lightlike and spacelike vectors
-        fig, ax = sk.sketch((-3.0, 5.6), (-2.9, 2.9))
-        _cone(ax, 0, 0, 1.5, 1.5)
-        sk.maps(ax, (0, 0), (0.35, 2.4), color=lk.BLUE)
-        sk.maps(ax, (0, 0), (-0.3, -2.4), color=lk.BLUE)
-        sk.maps(ax, (0, 0), (2.0, 2.0), color=lk.ORANGE)
-        sk.maps(ax, (0, 0), (1.9, -1.9), color=lk.ORANGE)
-        sk.maps(ax, (0, 0), (2.4, 0.35), color=lk.GREEN)
-        sk.dot(ax, (0, 0))
-        sk.label(ax, (0.55, 2.55), "timelike (future)", lk.BLUE, ha="left")
-        sk.label(ax, (-0.1, -2.6), "timelike (past)", lk.BLUE, ha="left", va="top")
-        sk.label(ax, (2.2, 2.0), "lightlike (future)", lk.ORANGE, ha="left")
-        sk.label(ax, (2.1, -1.9), "lightlike (past)", lk.ORANGE, ha="left")
-        sk.label(ax, (2.6, 0.35), "spacelike", lk.GREEN, ha="left")
-        sk.label(ax, (-1.7, -0.9), "light cone", ha="right")
-        return fig
+        # 3D rotating light cone at a point, with future/past timelike, lightlike, and spacelike vectors
+        H = 2.0
+        r, ph = np.meshgrid(np.linspace(0, H, 12), np.linspace(0, 2 * np.pi, 61), indexing="ij")
+        surfaces = [lk.sheet(r * np.cos(ph), r * np.sin(ph), sg * r, alpha=0.18) for sg in (1, -1)]
+        c = np.linspace(0, 2 * np.pi, 97)
+        lines = [(H * np.cos(c), H * np.sin(c), sg * H + 0 * c, lk.GREY, 1.0) for sg in (1, -1)]
+        arrows = [
+            (O3, (0.3, 0.2, 2.2), lk.BLUE, 1.8),
+            (O3, (-0.3, -0.2, -2.2), lk.BLUE, 1.8),
+            (O3, (1.85, 0.0, 1.85), lk.ORANGE, 1.8),
+            (O3, (1.85, 0.0, -1.85), lk.ORANGE, 1.8),
+            (O3, (2.3, 0.35, 0.3), lk.GREEN, 1.8),
+        ]
+        texts = [
+            ((0.3, 0.2, 2.25), r"\text{timelike (future)}", lk.BLUE, 15, 8),
+            ((-0.3, -0.2, -2.25), r"\text{timelike (past)}", lk.BLUE, -15, 8),
+            ((1.9, 0.0, 1.9), r"\text{lightlike (future)}", lk.ORANGE, 10, 8),
+            ((1.9, 0.0, -1.9), r"\text{lightlike (past)}", lk.ORANGE, -10, 8),
+            ((2.35, 0.35, 0.3), r"\text{spacelike}", lk.GREEN, 0, 8),
+            ((-1.55, 0.0, -1.05), r"\text{light cone}", K, 180, 8),
+        ]
+        return lk.turntable(
+            -75,
+            18,
+            "the 3D light cone at a point, with future and past timelike, future and past lightlike, and spacelike vectors",
+            [
+                lk.panel(
+                    1.0,
+                    surfaces=surfaces,
+                    lines=lines,
+                    outlines=[("cone", O3, H, lk.GREY, 1.0)],
+                    arrows=arrows,
+                    points=[(O3, K, 3.4)],
+                    texts=texts,
+                    box=((-2.4, 2.6), (-2.4, 2.4), (-2.4, 2.5)),
+                )
+            ],
+            height=360,
+            zoom=1.25,
+            bias=0.12,
+        )
 
     def particle_sketch():
         # a particle with the light cone at two of its events; its tangent vector is inside the upper cone
-        fig, ax = sk.sketch((-1.6, 3.2), (-0.4, 4.0))
+        fig, ax = sk.sketch((-1.6, 3.2), (-0.4, 4.0), scale=0.62)
         s = np.linspace(0, 3.8, 200)
         x = 0.12 * s**2
         ax.plot(x, s, color=lk.BLUE, lw=sk.LW + 0.2)
@@ -81,7 +106,7 @@ def _(lk, math, np):
 
     def compare_sketch():
         # a particle from p to q and the straight q - p in M^4; a curve from p to q and the straight q - p in E^3
-        fig, ax = sk.sketch((-2.9, 9.4), (-0.6, 3.6))
+        fig, ax = sk.sketch((-2.9, 9.4), (-0.6, 3.6), scale=0.52)
         s = np.linspace(0, 2.6, 120)
         ax.plot(0.6 * np.sin(np.pi * s / 2.6), s, color=lk.BLUE, lw=sk.LW)
         sk.maps(ax, (0, 0), (0, 2.6), color=lk.RED)
@@ -236,15 +261,10 @@ def _(cone_sketch, lk):
     # module: recap
     # recap
     lk.recap(
-        lk.aside(
-            r"$\mathbb M^4=\mk{(\mathbb A^4,\mathbb V^4,-)}$, &nbsp; $\mk{\eta}:\mathbb V^4\times\mathbb V^4\longrightarrow\mathbb R$",
-            r"$(\mathbb A^4,\mathbb V^4,-)$ = affine space<br>$\eta$ symmetric, bilinear, signature $(3,1)$",
-        ),
-        lk.aside(
-            r"$\mk{u}\in\mathbb V^4$ &nbsp; $\leadsto$ &nbsp; $\begin{cases}\text{timelike},&\text{if }\lVert u\rVert^2<0,\\\text{spacelike},&\text{if }\lVert u\rVert^2>0,\\\text{lightlike},&\text{if }\lVert u\rVert^2=0\end{cases}$",
-            r"$u$ non-zero",
-        ),
+        r"$\mathbb M^4=(\mathbb A^4,\mathbb V^4,-)$ (affine space), &nbsp; $\eta:\mathbb V^4\times\mathbb V^4\longrightarrow\mathbb R$ (symmetric, bilinear, signature $(3,1)$).",
+        r"Non-zero $u\in\mathbb V^4$ &nbsp; $\leadsto$ &nbsp; $\begin{cases}\text{timelike},&\text{if }\lVert u\rVert^2<0,\\\text{spacelike},&\text{if }\lVert u\rVert^2>0,\\\text{lightlike},&\text{if }\lVert u\rVert^2=0.\end{cases}$",
         lk.figure(cone_sketch()),
+        title="Last time",
         topic="Minkowski spacetime",
     )
     return
@@ -254,7 +274,13 @@ def _(cone_sketch, lk):
 def _(lk):
     # module: recap
     # references
-    lk.references("Schutz 1.8–1.13; Carroll 1.2; Sasane 5.1–5.3, 12.2–12.3")
+    lk.references("Schutz 1.8-1.13; Carroll 1.2; Sasane 5.1-5.3, 12.2-12.3")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Causal structure and proper time")
     return
 
 
@@ -264,13 +290,13 @@ def _(lk):
     # definition: basic causal structure
     lk.definition(
         r"""
-        • &nbsp; $q$ is **in the future of** $p$ &nbsp; if $q-p$ is timelike or lightlike in the “future” side of the cone
+        • &nbsp; $q$ is **in the future of** $p$ &nbsp; if $q-p$ is timelike or lightlike in the “future” side of the cone.
 
-        • &nbsp; $q$ is **in the past of** $p$ &nbsp; if $q-p$ is timelike or lightlike in the “past” side of the cone
+        • &nbsp; $q$ is **in the past of** $p$ &nbsp; if $q-p$ is timelike or lightlike in the “past” side of the cone.
 
-        • &nbsp; $p,q$ are **spacelike separated** &nbsp; if $q-p$ is spacelike
+        • &nbsp; $p,q$ are **spacelike separated** &nbsp; if $q-p$ is spacelike.
         """,
-        title=r"Basic causal structure in $\mathbb M^4$",
+        title=r"Basic Causal Structure in $\mathbb M^4$",
         label="def-causal",
     )
     return
@@ -281,10 +307,7 @@ def _(lk):
     # module: causal structure
     # not a notion of simultaneity
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; not a notion of <span class='lk-mark'>simultaneity</span>!",
-            "will depend on additional choices!",
-        ),
+        r"$\leadsto$ &nbsp; this is not a notion of simultaneity; simultaneity will depend on additional choices!",
     )
     return
 
@@ -295,7 +318,7 @@ def _(lk):
     # definition: proper time and proper distance between events
     lk.definition(
         r"""
-        Given &nbsp; $p,q\in\mathbb M^4$
+        Given &nbsp; $p,q\in\mathbb M^4$:
 
         > • &nbsp; if $q$ is in the future (past) of $p$
 
@@ -315,7 +338,7 @@ def _(lk):
     # module: proper time length
     # definition: particle
     lk.definition(
-        r"A **particle** in $\mathbb M^4$ is a parameterized curve &nbsp; $\gamma:\mathbb R\longrightarrow\mathbb M^4$ &nbsp; such that $\gamma'(s)$ is timelike and future oriented.",
+        r"A **particle** in $\mathbb M^4$ is a parameterized curve $\gamma:\mathbb R\longrightarrow\mathbb M^4$ such that $\gamma'(s)$ is timelike and future oriented.",
         label="def-particle",
     )
     return
@@ -327,7 +350,7 @@ def _(lk, particle_sketch):
     # the tangent vector stays inside the upper cone
     lk.prose(
         r"The tangent 4-vector of a particle is always inside the upper light cone!",
-        r"> $\Longrightarrow$ &nbsp; $\gamma(t_2)-\gamma(t_1)$ is also inside the upper cone &nbsp; $\forall\,t_2>t_1$",
+        r"> $\Longrightarrow$ &nbsp; $\gamma(t_2)-\gamma(t_1)$ is also inside the upper cone &nbsp; $\forall\,t_2>t_1$.",
         lk.figure(particle_sketch()),
     )
     return
@@ -337,8 +360,8 @@ def _(lk, particle_sketch):
 def _(lk):
     # module: proper time length
     # theorem: proper time parameterization
-    lk.theorem(
-        r"Every particle in $\mathbb M^4$ can be parameterized by a “proper time length parameter” $t$ &nbsp; such that &nbsp; $\lVert\gamma'(t)\rVert^2=-1$.",
+    lk.proposition(
+        r"Every particle in $\mathbb M^4$ can be parameterized by a “proper time length parameter” $t$ such that $\lVert\gamma'(t)\rVert^2=-1$.",
         label="thm-proper-time-parameter",
     )
     return
@@ -349,12 +372,15 @@ def _(lk):
     # module: proper time length
     # recall: absolute time in Galilean spacetime
     lk.prose(
-        r"$\leadsto$ &nbsp; recall, in $\mathbb G^4$, particles were parameterized by “absolute time” if $\tau(\gamma'(t))=1$",
-        lk.aside(
-            r"> $\displaystyle\begin{aligned}\Longrightarrow\quad\mathrm{time}(\gamma(t_1),\gamma(t_2))&=\int_{t_1}^{t_2}\tau(\gamma'(t))\,dt=\mk{t_2-t_1}\\[0.3em]&=\mk{\tau(\gamma(t_2)-\gamma(t_1))}\end{aligned}$",
-            [(1, "absolute time parameterization"), (2, "for any particle")],
-            rows=2,
-        ),
+        r"$\leadsto$ &nbsp; recall, in $\mathbb G^4$, particles were parameterized by “absolute time” if $\tau(\gamma'(t))=1$:",
+        r"""
+        $$
+        \begin{aligned}
+        \Longrightarrow\quad\mathrm{time}(\gamma(t_1),\gamma(t_2)) &= \int_{t_1}^{t_2}\tau(\gamma'(t))\,dt = t_2-t_1 && (\text{absolute time parameterization})\\[6pt]
+        &= \tau(\gamma(t_2)-\gamma(t_1)). && (\text{for any particle})
+        \end{aligned}
+        $$
+        """,
     )
     return
 
@@ -366,13 +392,26 @@ def _(lk):
     lk.definition(
         [
             r"The **proper time length** of a particle $\gamma:\mathbb R\longrightarrow\mathbb M^4$ is",
-            lk.aside(
-                r"$$\begin{aligned}\mathrm{time}_\gamma(\gamma(t_1),\gamma(t_2))&=\int_{t_1}^{t_2}\sqrt{-\lVert\gamma'(t)\rVert^2}\,dt\\[0.3em]&=\mk{t_2-t_1}\ \mk{\leq}\ \sqrt{-\lVert\gamma(t_2)-\gamma(t_1)\rVert^2}.\end{aligned}$$",
-                r"$t_2-t_1$: proper time parameterization<br>$\leq$: equal only if $\gamma$ is an inertial particle",
-                at="last",
-            ),
+            r"""
+            $$
+            \begin{aligned}
+            \mathrm{time}_\gamma(\gamma(t_1),\gamma(t_2)) &= \int_{t_1}^{t_2}\sqrt{-\lVert\gamma'(t)\rVert^2}\,dt\\[4pt]
+            &= t_2-t_1 \leq \sqrt{-\lVert\gamma(t_2)-\gamma(t_1)\rVert^2}.
+            \end{aligned}
+            $$
+            """,
         ],
         label="def-proper-time-length",
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: proper time length
+    # remark: proper time parameterization and equality
+    lk.remark(
+        r"$t_2-t_1$ holds in proper time parameterization; equality in $\leq$ holds only if $\gamma$ is an inertial particle."
     )
     return
 
@@ -382,16 +421,17 @@ def _(compare_sketch, lk):
     # module: proper time length
     # proper time length against length
     lk.prose(
-        r"$$\underbrace{\sqrt{-\lVert q-p\rVert^2}}_{\footnotesize\begin{matrix}\text{proper time}\\\text{from }p\text{ to }q\end{matrix}}\geq\underbrace{\mathrm{time}_\gamma(p,q)}_{\footnotesize\begin{matrix}\text{proper time}\\\text{length of }\gamma\end{matrix}}\qquad\qquad\underbrace{\mathrm{length}_\gamma(p,q)}_{\text{length of }\gamma}\geq\underbrace{\sqrt{\lVert q-p\rVert^2}}_{\footnotesize\begin{matrix}\text{distance}\\\text{from }p\text{ to }q\end{matrix}}$$",
+        r"$$\underbrace{\sqrt{-\lVert q-p\rVert^2}}_{\footnotesize\begin{matrix}\text{proper time}\\\text{from }p\text{ to }q\end{matrix}}\geq\underbrace{\mathrm{time}_\gamma(p,q)}_{\footnotesize\begin{matrix}\text{proper time}\\\text{length of }\gamma\end{matrix}}\qquad\underbrace{\mathrm{length}_\gamma(p,q)}_{\footnotesize\text{length of }\gamma}=\int_{t_1}^{t_2}\sqrt{\lVert\gamma'(t)\rVert^2}\,dt\geq\underbrace{\sqrt{\lVert q-p\rVert^2}}_{\footnotesize\begin{matrix}\text{distance}\\\text{from }p\text{ to }q\end{matrix}}$$",
         lk.figure(compare_sketch()),
-        r"""
-        $\leadsto$ &nbsp; like length, proper time length depends on each particle!
-        """,
-        lk.aside(
-            r"> $\Longrightarrow$ &nbsp; each particle has its own <span class='lk-mark'>proper time length parameterization</span>",
-            "its own clock!",
-        ),
+        r"$\leadsto$ &nbsp; like length, proper time length depends on each particle!",
+        r"> $\Longrightarrow$ &nbsp; each particle has its own proper time length parameterization (its own clock!).",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Reversed inequalities and the twin paradox")
     return
 
 
@@ -401,14 +441,14 @@ def _(lk):
     # theorem: reversed Cauchy-Schwarz and triangle inequalities
     lk.theorem(
         [
-            lk.aside(r"If $u,v\in\mathbb V$ are timelike future oriented", "the inequalities are reversed!"),
+            r"If $u,v\in\mathbb V$ are timelike future oriented, then the inequalities are reversed:",
             r"""
-            > • &nbsp; $\eta(u,v)^2\geq\lVert u\rVert^2\lVert v\rVert^2$, &nbsp; with “$=$” iff $u,v$ are proportional
+            > • &nbsp; $\eta(u,v)^2\geq\lVert u\rVert^2\lVert v\rVert^2$, &nbsp; with “$=$” iff $u,v$ are proportional.
 
-            > • &nbsp; $\sqrt{-\lVert u+v\rVert^2}\geq\sqrt{-\lVert u\rVert^2}+\sqrt{-\lVert v\rVert^2}$, &nbsp; with “$=$” iff $u,v$ are proportional
+            > • &nbsp; $\sqrt{-\lVert u+v\rVert^2}\geq\sqrt{-\lVert u\rVert^2}+\sqrt{-\lVert v\rVert^2}$, &nbsp; with “$=$” iff $u,v$ are proportional.
             """,
         ],
-        title="Cauchy-Schwarz & triangle inequalities",
+        title="Reversed Cauchy-Schwarz and Triangle Inequalities",
         label="thm-reversed",
     )
     return
@@ -419,7 +459,15 @@ def _(lk):
     # module: reversed inequalities
     # recall: the Euclidean inequalities
     lk.prose(
-        r"$\leadsto$ &nbsp; recall in $\mathbb E^3$ &nbsp;&nbsp; $\begin{aligned}\langle u,v\rangle^2&\leq\lVert u\rVert^2\lVert v\rVert^2\\\lVert u+v\rVert&\leq\lVert u\rVert+\lVert v\rVert\end{aligned}$",
+        r"$\leadsto$ &nbsp; recall in $\mathbb E^3$:",
+        r"""
+        $$
+        \begin{aligned}
+        \langle u,v\rangle^2 &\leq \lVert u\rVert^2\lVert v\rVert^2,\\[4pt]
+        \lVert u+v\rVert &\leq \lVert u\rVert+\lVert v\rVert.
+        \end{aligned}
+        $$
+        """,
     )
     return
 
@@ -430,53 +478,49 @@ def _(lk):
     # proof
     lk.proof(
         [
-            r"Given $u,v$ future oriented timelike vectors",
+            r"Given $u,v$ future oriented timelike vectors, we first show $\eta(u,v)<0$:",
+            r"> $\leadsto$ &nbsp; Choose an inertial frame $e_\mu=e_0,e_i$:",
             r"""
-            $\eta(u,v)<0$
-
-            > $\leadsto$ &nbsp; Choose &nbsp; $e_\mu=e_0,e_i$ &nbsp; inertial frame
-
-            > > $\Longrightarrow$ &nbsp; $\begin{cases}u=u^0e_0+u^ie_i,&\text{with }u^0>0,\\v=v^0e_0+v^ie_i,&\text{with }v^0>0\end{cases}$
+            $$
+            \Longrightarrow\quad
+            \left\{
+            \begin{aligned}
+            u &= u^0e_0+u^ie_i, && \text{with } u^0>0,\\
+            v &= v^0e_0+v^ie_i, && \text{with } v^0>0.
+            \end{aligned}
+            \right.
+            $$
             """,
-            lk.aside(
-                r"> $\lVert u\rVert^2=-(u^0)^2+\delta_{ij}u^iu^j<0$ &nbsp; $\Longrightarrow$ &nbsp; $\mk{\sqrt{\delta_{ij}u^iu^j}}<u^0$",
-                r"$\sqrt{\delta_{ij}u^iu^j}=\sqrt{(u^1)^2+(u^2)^2+(u^3)^2}$",
-            ),
-            r"""
-            > $\lVert v\rVert^2=-(v^0)^2+\delta_{ij}v^iv^j<0$ &nbsp; $\Longrightarrow$ &nbsp; $\sqrt{\delta_{ij}v^iv^j}<v^0$
-
-            > Euclidean Cauchy-Schwarz &nbsp; $\Longrightarrow$ &nbsp; $\delta_{ij}u^iv^j\leq\sqrt{\delta_{k\ell}u^ku^\ell}\,\sqrt{\delta_{mn}v^mv^n}<u^0v^0$
-
-            > > $\Longrightarrow$ &nbsp; $-u^0v^0+\delta_{ij}u^iv^j<0$
-            """,
+            r"> $\lVert u\rVert^2=-(u^0)^2+\delta_{ij}u^iu^j<0$ &nbsp; $\Longrightarrow$ &nbsp; $\sqrt{\delta_{ij}u^iu^j}<u^0$ &nbsp; (where $\sqrt{\delta_{ij}u^iu^j}=\sqrt{(u^1)^2+(u^2)^2+(u^3)^2}$),",
+            r"> $\lVert v\rVert^2=-(v^0)^2+\delta_{ij}v^iv^j<0$ &nbsp; $\Longrightarrow$ &nbsp; $\sqrt{\delta_{ij}v^iv^j}<v^0$.",
+            r"> Euclidean Cauchy-Schwarz &nbsp; $\Longrightarrow$ &nbsp; $\delta_{ij}u^iv^j\leq\sqrt{\delta_{k\ell}u^ku^\ell}\,\sqrt{\delta_{mn}v^mv^n}<u^0v^0$",
+            r"> > $\Longrightarrow$ &nbsp; $\eta(u,v)=-u^0v^0+\delta_{ij}u^iv^j<0$.",
             lk.gap(),
-            lk.aside(
-                r"Consider &nbsp; $\eta(u+tv,u+tv)=\lVert u\rVert^2+2t\,\eta(u,v)+t^2\lVert v\rVert^2$.",
-                r"quadratic polynomial with negative leading coefficient<br>$\Longrightarrow$ achieves a maximum at $t=-\dfrac{\eta(u,v)}{\lVert v\rVert^2}$",
-            ),
-            r"Let &nbsp; $w=u-\dfrac{\eta(u,v)}{\lVert v\rVert^2}\,v$",
+            r"$\leadsto$ &nbsp; $\eta(u+tv,u+tv)=\lVert u\rVert^2+2t\,\eta(u,v)+t^2\lVert v\rVert^2$ is maximized at $t=-\dfrac{\eta(u,v)}{\lVert v\rVert^2}$.",
+            r"Let &nbsp; $w=u-\dfrac{\eta(u,v)}{\lVert v\rVert^2}\,v$:",
             r"""
             > $\Longrightarrow$ &nbsp; $\eta(v,w)=\eta(v,u)-\eta(u,v)\dfrac{\lVert v\rVert^2}{\lVert v\rVert^2}=0$
 
-            > $\Longrightarrow$ &nbsp; $w\in\mk{v}^\perp$
+            > $\Longrightarrow$ &nbsp; $w\in v^\perp$, so $w$ is spacelike (since $v$ is timelike)
+
+            > > $\Longrightarrow$ &nbsp; $0\leq\lVert w\rVert^2=\lVert u\rVert^2-2\dfrac{\eta(u,v)^2}{\lVert v\rVert^2}+\dfrac{\eta(u,v)^2}{\lVert v\rVert^2}$
+
+            > > $\Longrightarrow$ &nbsp; $\lVert u\rVert^2\geq\dfrac{\eta(u,v)^2}{\lVert v\rVert^2}$
+
+            > > $\Longrightarrow$ &nbsp; $\lVert u\rVert^2\lVert v\rVert^2\leq\eta(u,v)^2$ &nbsp; (since $\lVert v\rVert^2<0$; reversed Cauchy-Schwarz ✓)
+
+            > > $\Longrightarrow$ &nbsp; $-\eta(u,v)\geq\sqrt{-\lVert u\rVert^2}\,\sqrt{-\lVert v\rVert^2}$ &nbsp; (since $-\eta(u,v)>0$).
             """,
-            lk.aside(
-                r"> > $\Longrightarrow$ &nbsp; $0\leq\mk{\lVert w\rVert^2}=\lVert u\rVert^2-2\dfrac{\eta(u,v)^2}{\lVert v\rVert^2}+\dfrac{\eta(u,v)^2}{\lVert v\rVert^2}$",
-                r"$v$ timelike, &nbsp; $w$ spacelike",
-            ),
-            lk.aside(
-                r"> > $\Longrightarrow$ &nbsp; $\lVert u\rVert^2\geq\dfrac{\eta(u,v)^2}{\mk{\lVert v\rVert^2}}$",
-                r"$\lVert v\rVert^2$ negative",
-            ),
-            r"> > $\Longrightarrow$ &nbsp; $\lVert u\rVert^2\lVert v\rVert^2\leq\eta(u,v)^2$ &nbsp;&nbsp; reversed Cauchy-Schwarz ✓",
-            lk.aside(
-                r"> > $\Longrightarrow$ &nbsp; $-\eta(u,v)\geq\sqrt{-\lVert u\rVert^2}\,\sqrt{-\lVert v\rVert^2}$",
-                r"positive: $-\eta(u,v)$, $\sqrt{-\lVert u\rVert^2}$, $\sqrt{-\lVert v\rVert^2}$",
-            ),
             lk.gap(),
-            r"$u+v$ is timelike",
-            lk.gap(),
-            r"$\displaystyle\begin{aligned}-\lVert u+v\rVert^2&=-\lVert u\rVert^2-2\,\eta(u,v)-\lVert v\rVert^2\\[0.3em]&\geq-\lVert u\rVert^2+2\sqrt{-\lVert u\rVert^2}\sqrt{-\lVert v\rVert^2}-\lVert v\rVert^2=\Big(\sqrt{-\lVert u\rVert^2}+\sqrt{-\lVert v\rVert^2}\Big)^2\end{aligned}$",
+            r"Finally, $u+v$ is timelike and",
+            r"""
+            $$
+            \begin{aligned}
+            -\lVert u+v\rVert^2 &= -\lVert u\rVert^2-2\,\eta(u,v)-\lVert v\rVert^2\\[4pt]
+            &\geq -\lVert u\rVert^2+2\sqrt{-\lVert u\rVert^2}\sqrt{-\lVert v\rVert^2}-\lVert v\rVert^2=\Big(\sqrt{-\lVert u\rVert^2}+\sqrt{-\lVert v\rVert^2}\Big)^2.
+            \end{aligned}
+            $$
+            """,
         ],
         label="pf-reversed",
     )
@@ -488,12 +532,18 @@ def _(lk):
     # module: reversed inequalities
     # corollary: inertial particles maximize proper time
     lk.corollary(
-        lk.aside(
-            r"$$\begin{aligned}\sqrt{-\lVert\gamma(t_2)-\gamma(t_1)\rVert^2}\int_{t_1}^{t_2}\sqrt{-\lVert\gamma'(t)\rVert^2}\,dt\ &\mk{\leq}\ \int_{t_1}^{t_2}-\eta\big(\gamma(t_2)-\gamma(t_1),\gamma'(t)\big)\,dt\\[0.3em]&=\Big(\sqrt{-\lVert\gamma(t_2)-\gamma(t_1)\rVert^2}\Big)^2\end{aligned}$$",
-            r"“$=$” iff $\gamma$ is inertial",
-            at=1,
-            rows=2,
-        ),
+        [
+            r"For any particle $\gamma$ and $t_1 < t_2$,",
+            r"""
+            $$
+            \begin{aligned}
+            \sqrt{-\lVert\gamma(t_2)-\gamma(t_1)\rVert^2}\int_{t_1}^{t_2}\sqrt{-\lVert\gamma'(t)\rVert^2}\,dt &\leq \int_{t_1}^{t_2}-\eta\big(\gamma(t_2)-\gamma(t_1),\gamma'(t)\big)\,dt\\[4pt]
+            &= \Big(\sqrt{-\lVert\gamma(t_2)-\gamma(t_1)\rVert^2}\Big)^2,
+            \end{aligned}
+            $$
+            """,
+            r"with “$=$” iff $\gamma$ is inertial.",
+        ],
         label="cor-inertial-max",
     )
     return
@@ -508,16 +558,31 @@ def _(lk, s_star):
             r"Twin A stays on Earth, twin B visits a nearby star.",
             r"Twin B returns and finds twin A is older …",
             lk.interactive(lk.frame("L04-twins", 400), controls=[s_star]),
-            r"$$\underbrace{\sqrt{-\underbrace{\lVert q-p\rVert^2}_{-100}}}_{\footnotesize\begin{matrix}\mathrm{time}_A(p,q)=10\\\text{A waits 10 years}\\\text{for B's return}\end{matrix}}\ \geq\ \underbrace{\sqrt{-\underbrace{\lVert r-p\rVert^2}_{-25+16}}}_{\footnotesize\begin{matrix}\mathrm{time}_B(p,r)=3\\\text{B takes 3 years}\\\text{to reach the star}\end{matrix}}+\underbrace{\sqrt{-\underbrace{\lVert q-r\rVert^2}_{-25+16}}}_{\footnotesize\begin{matrix}\mathrm{time}_B(r,q)=3\\\text{B takes another}\\\text{3 years to return}\end{matrix}}$$",
-            lk.aside(
-                r"$\leadsto$ &nbsp; $\sqrt{\dfrac{-\lVert \mk{s}-p\rVert^2}{-\lVert r-p\rVert^2}}=5/3$ &nbsp; is called the **time dilation factor** between A and B",
-                r"$s$ = simultaneous to $r$ with respect to $q-p$<br>(A's point of view)",
-            ),
+            r"For $p=(0,0)$, $q=(10,0)$, $r=(5,4)$:",
+            r"""
+            $$
+            \begin{aligned}
+            \underbrace{\sqrt{-\lVert q-p\rVert^2}}_{\footnotesize\begin{matrix}\mathrm{time}_A(p,q)=10\\\text{A waits 10 yr}\end{matrix}}
+            &\;\geq\;
+            \underbrace{\sqrt{-\lVert r-p\rVert^2}}_{\footnotesize\begin{matrix}\mathrm{time}_B(p,r)=3\\\text{B: 3 yr out}\end{matrix}}
+            \;+\;
+            \underbrace{\sqrt{-\lVert q-r\rVert^2}}_{\footnotesize\begin{matrix}\mathrm{time}_B(r,q)=3\\\text{B: 3 yr back}\end{matrix}} \\[1.0em]
+            \sqrt{100} &\;\geq\; \sqrt{25-16} + \sqrt{25-16}.
+            \end{aligned}
+            $$
+            """,
+            r"$\leadsto$ &nbsp; $\sqrt{\dfrac{-\lVert s-p\rVert^2}{-\lVert r-p\rVert^2}}=5/3$ is called the **time dilation factor** between A and B, where $s$ is simultaneous to $r$ with respect to $q-p$ (A's point of view).",
             r"> > $\left(\Gamma=\dfrac{1}{\sqrt{1-\lVert\nu\rVert^2}}=\dfrac{1}{\sqrt{1-(4/5)^2}}=5/3\right)$",
         ],
-        title="Twin paradox",
+        title="Twin Paradox",
         label="ex-twins",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Relative velocity")
     return
 
 
@@ -527,8 +592,15 @@ def _(lk):
     # definition: space of simultaneous events
     lk.definition(
         [
-            r"Given a particle $\gamma:\mathbb R\longrightarrow\mathbb M^4$ &nbsp; ($\lVert\gamma'(t)\rVert^2=-1$)",
-            r"$$\begin{aligned}S_{\gamma(t)}&=\gamma(t)+\gamma'(t)^\perp\\[0.3em]&=\textbf{space of simultaneous events}\text{ to }\gamma(t)\text{ relative to }\gamma'(t).\end{aligned}$$",
+            r"Given a particle $\gamma:\mathbb R\longrightarrow\mathbb M^4$ &nbsp; ($\lVert\gamma'(t)\rVert^2=-1$),",
+            r"""
+            $$
+            \begin{aligned}
+            S_{\gamma(t)} &= \gamma(t)+\gamma'(t)^\perp\\[4pt]
+            &= \textbf{space of simultaneous events}\text{ to }\gamma(t)\text{ relative to }\gamma'(t).
+            \end{aligned}
+            $$
+            """,
         ],
         label="def-simultaneous",
     )
@@ -540,10 +612,7 @@ def _(lk):
     # module: relative velocity
     # in Galilean spacetime
     lk.prose(
-        lk.aside(
-            r"$\overset{\text{in }\mathbb G^4}{\leadsto}$ &nbsp; $S_{\gamma(t)}=\gamma(t)+\mk{\ker(\tau)}$",
-            r"$\ker(\tau)$ independent from $\gamma$",
-        ),
+        r"$\overset{\text{in }\mathbb G^4}{\leadsto}$ &nbsp; $S_{\gamma(t)}=\gamma(t)+\ker(\tau)$, where $\ker(\tau)$ is independent of $\gamma$.",
     )
     return
 
@@ -553,19 +622,14 @@ def _(lk, s_beta):
     # module: relative velocity
     # the velocity of one particle relative to another
     lk.prose(
-        r"Given two particles $\gamma,\sigma$ &nbsp; $\left(\begin{matrix}\lVert\gamma'(t)\rVert^2=-1,\ \lVert\sigma'(s)\rVert^2=-1\\\gamma(0)=\sigma(0)=p,\ \gamma'(0)=u,\ \sigma'(0)=v\end{matrix}\right)$",
-        r"The velocity of $\sigma$ relative to $\gamma$ at $p$ is the spacelike vector orthogonal to $u=\gamma'(0)$",
-        lk.aside(
-            r"$$\nu(u,v)=\mk{\frac{v}{-\eta(u,v)}-u}\in u^\perp.$$",
-            r"depends on $u$ and $v$",
-        ),
+        r"Given two particles $\gamma,\sigma$ &nbsp; $\left(\begin{matrix}\lVert\gamma'(t)\rVert^2=-1,\ \lVert\sigma'(s)\rVert^2=-1\\\gamma(0)=\sigma(0)=p,\ \gamma'(0)=u,\ \sigma'(0)=v\end{matrix}\right)$,",
+        r"the velocity of $\sigma$ relative to $\gamma$ at $p$ is the spacelike vector orthogonal to $u=\gamma'(0)$:",
+        r"$$\nu(u,v)=\frac{v}{-\eta(u,v)}-u\in u^\perp,$$",
+        r"which depends on both $u$ and $v$.",
         lk.interactive(lk.frame("L04-relvel", lk.H3D), controls=[s_beta]),
-        lk.aside(
-            r"$\overset{\text{in }\mathbb G^4}{\leadsto}$ &nbsp; $\nu(u,v)=\mk{v-u}$",
-            r"independent of $u$<br>$\Rightarrow$ simple formula for the addition<br>of relative velocities $\Rightarrow$ broke Maxwell",
-        ),
+        r"$\overset{\text{in }\mathbb G^4}{\leadsto}$ &nbsp; $\nu(u,v)=v-u\in\ker(\tau)$: &nbsp; independent of $u$ &nbsp; $\Longrightarrow$ &nbsp; simple velocity addition &nbsp; $\Longrightarrow$ &nbsp; broke Maxwell.",
         r"$\Longrightarrow$ &nbsp; $\lVert\nu(u,v)\rVert^2=\dfrac{\lVert v\rVert^2}{\eta(u,v)^2}+\lVert u\rVert^2+2\,\dfrac{\eta(u,v)}{\eta(u,v)}=1+\dfrac{\lVert v\rVert^2}{\eta(u,v)^2}<1$",
-        r"> $\leadsto$ &nbsp; relative speeds are bounded above (by 1)",
+        r"> $\leadsto$ &nbsp; relative speeds are bounded above (by 1).",
     )
     return
 
@@ -575,15 +639,21 @@ def _(lk):
     # module: relative velocity
     # for the twins
     lk.prose(
-        r"For the twins &nbsp; $u=\begin{bmatrix}1\\ 0\end{bmatrix}$, &nbsp; $v=\begin{bmatrix} {\large\tfrac{5}{3}} \\[4pt] {\large\tfrac{4}{3}} \end{bmatrix}$",
+        r"For the twins: &nbsp; $u=\begin{bmatrix}1\\ 0\end{bmatrix}$, &nbsp; $v=\begin{bmatrix} {\large\tfrac{5}{3}} \\[4pt] {\large\tfrac{4}{3}} \end{bmatrix}$",
         r"""
         > $\Longrightarrow$ &nbsp; $\eta(u,v)=-5/3$
 
         > $\Longrightarrow$ &nbsp; $\nu=\begin{bmatrix} 0 \\[4pt] {\large\tfrac{4}{5}} \end{bmatrix}$
 
-        > $\Longrightarrow$ &nbsp; $\lVert\nu\rVert^2=16/25$
+        > $\Longrightarrow$ &nbsp; $\lVert\nu\rVert^2=16/25$.
         """,
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    lk.section("Photons and Maxwell's equations")
     return
 
 
@@ -607,21 +677,18 @@ def _(lk):
     # the relative velocity of a photon
     lk.prose(
         r"The relative velocity of a photon relative to a particle $\gamma$ as above is",
-        lk.aside(
-            r"$$\begin{aligned}&\nu(u,w)=\frac{w}{-\eta(u,w)}-u\in u^\perp\\[8pt]&\Longrightarrow\quad\lVert\nu(u,w)\rVert^2=\dfrac{\mk{\lVert w\rVert^2}}{\eta(u,w)^2}+\lVert u\rVert^2+2\,\dfrac{\eta(u,w)}{\eta(u,w)}=1.\end{aligned}$$",
-            r"$\lVert w\rVert^2=0$",
-            at=2,
-            rows=2,
-        ),
+        r"""
+        $$
+        \begin{aligned}
+        \nu(u,w) &= \frac{w}{-\eta(u,w)}-u\in u^\perp\\[6pt]
+        \Longrightarrow\quad\lVert\nu(u,w)\rVert^2 &= \frac{\lVert w\rVert^2}{\eta(u,w)^2}+\lVert u\rVert^2+2\,\frac{\eta(u,w)}{\eta(u,w)} = 1,
+        \end{aligned}
+        $$
+        """,
+        r"since $\lVert w\rVert^2=0$.",
         lk.gap(),
-        lk.aside(
-            r"$\leadsto$ &nbsp; photons <span class='lk-mark'>achieve the maximal velocity</span>!",
-            "relative to any other particle!",
-        ),
-        lk.aside(
-            r"$\leadsto$ &nbsp; Minkowski geometry is not incompatible with Maxwell's electrodynamics",
-            "at least in principle",
-        ),
+        r"$\leadsto$ &nbsp; photons achieve the maximal velocity relative to any other particle!",
+        r"$\leadsto$ &nbsp; Minkowski geometry is not incompatible with Maxwell's electrodynamics (at least in principle).",
     )
     return
 
@@ -633,16 +700,30 @@ def _(lk):
     lk.remark(
         [
             r"Maxwell's equations",
-            lk.aside(
-                r"$$\begin{cases}\underbrace{\partial_iB^i}_{\nabla\cdot B}=0\qquad&\underbrace{\epsilon^{ijk}\partial_jE_k}_{\nabla\times E}+\partial_0B^i=0,\\[0.6em]\partial_iE^i=\rho&\epsilon^{ijk}\partial_jB_k-\partial_0E^i=J^i,\end{cases}$$",
-                "not invariant under change of<br>Galilean inertial frames …<br>(Galilean transformations)",
-            ),
-            r"have a very “simple” formulation in Minkowski spacetime",
-            lk.aside(
-                r"$$\begin{cases}\partial_\mu\tilde F^{\mu\nu}=0\\\partial_\mu F^{\mu\nu}=J^\nu,\end{cases}$$",
-                "invariant under change of<br>Minkowski inertial frame!<br>(Poincaré transformations)",
-            ),
-            r"$$F^{\mu\nu}=\begin{bmatrix}0&-E^1&-E^2&-E^3\\E^1&0&-B^3&B^2\\E^2&B^3&0&-B^1\\E^3&-B^2&B^1&0\end{bmatrix}\quad\tilde F^{\mu\nu}=\begin{bmatrix}0&-B^1&-B^2&-B^3\\B^1&0&E^3&-E^2\\B^2&-E^3&0&E^1\\B^3&E^2&-E^1&0\end{bmatrix}\quad J^\mu=\begin{bmatrix}\rho\\J^i\end{bmatrix}.$$",
+            r"""
+            $$
+            \left\{
+            \begin{aligned}
+            \underbrace{\partial_iB^i}_{\nabla\cdot B} &= 0, & \qquad \underbrace{\epsilon^{ijk}\partial_jE_k}_{\nabla\times E}+\partial_0B^i &= 0,\\[6pt]
+            \partial_iE^i &= \rho, & \qquad \epsilon^{ijk}\partial_jB_k-\partial_0E^i &= J^i,
+            \end{aligned}
+            \right.
+            $$
+            """,
+            r"are not invariant under changes of Galilean inertial frames (Galilean transformations),",
+            r"but they have a very “simple” formulation in Minkowski spacetime:",
+            r"""
+            $$
+            \left\{
+            \begin{aligned}
+            \partial_\mu\tilde F^{\mu\nu} &= 0,\\[4pt]
+            \partial_\mu F^{\mu\nu} &= J^\nu,
+            \end{aligned}
+            \right.
+            $$
+            """,
+            r"which is invariant under changes of Minkowski inertial frames (Poincaré transformations), where",
+            r"$$F^{\mu\nu}=\begin{bmatrix}0&-E^1&-E^2&-E^3\\E^1&0&-B^3&B^2\\E^2&B^3&0&-B^1\\E^3&-B^2&B^1&0\end{bmatrix},\quad\tilde F^{\mu\nu}=\begin{bmatrix}0&-B^1&-B^2&-B^3\\B^1&0&E^3&-E^2\\B^2&-E^3&0&E^1\\B^3&E^2&-E^1&0\end{bmatrix},\quad J^\mu=\begin{bmatrix}\rho\\J^i\end{bmatrix}.$$",
         ]
     )
     return
