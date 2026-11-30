@@ -51,6 +51,7 @@ TITLES = {  # lecture number -> title shown on the index
     22: "Tidal forces and curvature",
     23: "The Einstein equation",
     24: "Vacuum Einstein equations and Birkhoff's theorem",
+    25: "Star interior and gravitational collapse",
 }
 
 PAGE = """<!doctype html>
