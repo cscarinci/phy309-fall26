@@ -83,13 +83,14 @@ def _(Figure, lk, np):
         return fig
 
     def collapse_three_panel_sketch():
-        fig = Figure(figsize=(7.6, 2.9), layout="constrained")
+        fig = Figure(figsize=(7.6, 3.0), layout="constrained")
         axes = fig.subplots(1, 3)
 
         titles = ["static star", "evolving star", "black hole!"]
         colors = [lk.BLUE, lk.GREEN, lk.GREEN]
         for ax, title, col in zip(axes, titles, colors):
             ax.axis("off")
+            ax.set_aspect("equal")
             lk.arrow(ax, (0, -0.25), (0, 2.45), "black", lw=1.0)
             lk.arrow(ax, (-0.25, 0), (2.45, 0), "black", lw=1.0)
             ax.text(-0.1, 2.42, r"$\tilde{t}$", fontsize=12.5, ha="right", va="center")
@@ -103,31 +104,40 @@ def _(Figure, lk, np):
         t = np.linspace(-0.2, 2.25, 160)
 
         # Panel 1: static star
-        r_stat = np.full_like(t, 1.42)
+        r_stat = np.full_like(t, 1.48)
         axes[0].fill_betweenx(t, 0, r_stat, color=lk.LIGHT, alpha=0.45)
-        for y0 in np.linspace(-0.1, 1.9, 5):
-            axes[0].plot([0.04, 1.38], [y0, y0 + 0.28], color=lk.BLUE, lw=0.85, alpha=0.6)
+        for y0 in np.linspace(-0.18, 1.95, 7):
+            axes[0].plot([0.04, 1.44], [y0, y0 + 0.18], color=lk.BLUE, lw=0.85, alpha=0.6)
         axes[0].plot(r_stat, t, color=lk.BLUE, lw=2.0)
-        axes[0].text(1.5, -0.18, "$r = r_0$", color=lk.BLUE, fontsize=10, ha="left", va="top")
+        axes[0].text(1.56, -0.18, "$r = r_0$", color=lk.BLUE, fontsize=10, ha="left", va="top")
 
-        # Panel 2: evolving star
-        r_evol = 1.42 + 0.16 * np.sin(2.5 * t)
+        # Panel 2: evolving star (strictly timelike in (t~, r) light cones)
+        def r_evol_fn(tau):
+            return 1.48 + 0.11 * np.sin(1.7 * tau)
+
+        r_evol = r_evol_fn(t)
         axes[1].fill_betweenx(t, 0, r_evol, color="#d8eedb", alpha=0.55)
-        for y0 in np.linspace(0.0, 2.0, 6):
-            r_at = 1.42 + 0.16 * np.sin(2.5 * y0)
-            axes[1].plot([0.04, r_at - 0.03], [y0, y0 + 0.08], color=lk.GREEN, lw=0.85, alpha=0.6)
+        for y0 in np.linspace(-0.18, 2.02, 7):
+            y1 = y0 + 0.12
+            r_end = float(r_evol_fn(y1)) - 0.04
+            axes[1].plot([0.04, r_end], [y0, y1], color=lk.GREEN, lw=0.85, alpha=0.6)
         axes[1].plot(r_evol, t, color=lk.GREEN, lw=2.0)
-        axes[1].text(1.62, 2.15, "$r(t)$", color=lk.GREEN, fontsize=10.5, ha="left", va="center")
-        axes[1].text(1.48, -0.18, "$r = r_0$", color=lk.BLUE, fontsize=10, ha="left", va="top")
+        axes[1].text(1.56, 2.08, r"$r(\tilde{t})$", color=lk.GREEN, fontsize=10.5, ha="left", va="center")
 
-        # Panel 3: collapsing star -> black hole
-        t_col = np.linspace(-0.2, 2.0, 160)
-        r_bh = 1.55 * np.sqrt(np.clip(1.0 - ((t_col + 0.2) / 2.2) ** 2, 0.0, 1.0))
+        # Panel 3: collapsing star -> black hole (strictly timelike, -1 < dr/dt~ <= 0)
+        t_col = np.linspace(-0.2, 2.15, 160)
+
+        def r_bh_fn(tau):
+            s = (tau + 0.2) / 2.35
+            return 1.42 * np.clip(1.0 - 0.55 * s - 0.45 * s**2, 0.0, None)
+
+        r_bh = r_bh_fn(t_col)
         axes[2].fill_betweenx(t_col, 0, r_bh, color="#d8eedb", alpha=0.55)
-        for y0 in np.linspace(0.0, 1.75, 6):
-            r_at = 1.55 * np.sqrt(max(0.0, 1.0 - ((y0 + 0.2) / 2.2) ** 2))
-            if r_at > 0.1:
-                axes[2].plot([0.04, r_at - 0.03], [y0, y0 + 0.06], color=lk.GREEN, lw=0.85, alpha=0.6)
+        for y0 in np.linspace(-0.18, 1.82, 7):
+            y1 = y0 + 0.10
+            r_end = float(r_bh_fn(y1)) - 0.04
+            if r_end > 0.08:
+                axes[2].plot([0.04, r_end], [y0, y1], color=lk.GREEN, lw=0.85, alpha=0.6)
         axes[2].plot(r_bh, t_col, color=lk.GREEN, lw=2.0)
 
         return fig
@@ -412,7 +422,10 @@ def _(collapse_three_panel_sketch, lk):
         In these coordinates, the Schwarzschild metric becomes
 
         $$
-        g_{\mathrm{Sch}} = -\left(1 - \frac{2M}{r}\right)d\tilde{t}\,d\tilde{t} + \frac{2M}{r}\big(d\tilde{t}\,dr + dr\,d\tilde{t}\big) + \left(1 + \frac{2M}{r}\right)dr\,dr + r^2 g_{\mathbb{S}^2}.
+        \begin{aligned}
+        g_{\mathrm{Sch}} &= -\left(1 - \frac{2M}{r}\right)d\tilde{t}\,d\tilde{t} + \frac{2M}{r}\big(d\tilde{t}\,dr + dr\,d\tilde{t}\big) \\
+        &\quad + \left(1 + \frac{2M}{r}\right)dr\,dr + r^2 g_{\mathbb{S}^2}.
+        \end{aligned}
         $$
         """,
     )
